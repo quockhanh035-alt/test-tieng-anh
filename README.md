@@ -2,7 +2,7 @@
 
 Bài test trình độ tiếng Anh từ A0 đến C1, làm trên điện thoại, khoảng 10 phút. 340 câu, 8 dạng bài, tự chọn câu theo trình độ người làm.
 
-**Link làm bài:** xem phần About của kho này hoặc file `nguon/dia-chi.txt`.
+**Link làm bài:** https://quockhanh035-alt.github.io/test-tieng-anh/
 
 ## Cách giao việc cho đội agent
 Mở kho này trong Claude Code rồi gõ như nhắn tin:
