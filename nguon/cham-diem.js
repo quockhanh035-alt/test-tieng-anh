@@ -2,7 +2,9 @@
 const LV=["A0","A1","A2","B1","B2","C1"], CUT=.15, SKILLS=["g","v","l","r"];
 const GRID=[];for(let t=-.6;t<=6.8;t+=.05)GRID.push(t);
 const diff=q=>q[1]+q[2];
-const GUESS={gap:.2,pic:.2,q:.2,ord:.04,dic:.04,drag:.06,mat:.06,err:.14};      // khả năng đoán mò theo dạng bài
+/* CHAT: trừ nhẹ 0,1 bậc vì không còn nút "Tôi không chắc", học sinh sẽ đoán mò. Mô phỏng: số em bị báo cao bậc giảm từ khoảng 15% còn 9% (25 câu), 13% còn 6% (40 câu). */
+const CHAT=.1;
+const GUESS={gap:.25,pic:.25,q:.25,ord:.04,dic:.04,drag:.06,mat:.06,err:.14};      // khả năng đoán mò theo dạng bài
 const pOK=(t,b,c=.2)=>c+(.97-c)/(1+Math.exp(-1.9*(t-b)));                        // .97: vẫn có thể bấm nhầm
 /* lựa chọn: 0 = đúng, 1 đến 3 = sai, 4 = bỏ qua, 5 = câu sắp xếp đúng ở lượt xem lại. Số 5 vẫn là đúng với học sinh, nhưng bộ chấm tính nửa đúng nửa sai để bậc không bị đẩy cao. */
 const LADUNG=c=>c===0||c===5;
@@ -16,10 +18,10 @@ function estimate(ans,mean,sd){                              // ans: [[số câu
 }
 const lvOf=t=>Math.max(0,Math.min(5,Math.floor(t-CUT)));
 function grade(ans){
-  const e=estimate(ans,2.8,2), lv=lvOf(e.t), skills={};
-  for(const s of SKILLS){const a=ans.filter(x=>BANK[x[0]][0]===s);if(a.length>=3){const x=estimate(a,e.t,.6);skills[s]={t:x.t,lv:lvOf(x.t),n:a.length,ok:a.filter(y=>LADUNG(y[1])).length}}}
+  const e=estimate(ans,2.8,2), t=e.t-CHAT, lv=lvOf(t), skills={};
+  for(const s of SKILLS){const a=ans.filter(x=>BANK[x[0]][0]===s);if(a.length>=3){const x=estimate(a,e.t,.6);skills[s]={t:x.t-CHAT,lv:lvOf(x.t-CHAT),n:a.length,ok:a.filter(y=>LADUNG(y[1])).length}}}
   let near=null;e.pl.forEach((p,k)=>{if(k!==lv&&p>=.25&&(near===null||p>e.pl[near]))near=k});
-  return {t:e.t,lv,near,skills};
+  return {t,lv,near,skills};
 }
 function nextItem(ans,start,active,seen,rnd=Math.random){
   const cnt=s=>ans.filter(a=>BANK[a[0]][0]===s).length;

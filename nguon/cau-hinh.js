@@ -1,13 +1,16 @@
 /* ================= PHẦN BẠN CÓ THỂ SỬA =================
-   Gợi ý lộ trình theo từng bậc. Điền link (Zalo, YouTube, trang khóa học) vào "link" thì nút sẽ tự hiện. */
-const COURSES={
- A0:{ten:"Khóa miễn phí A0 → A2",moTa:"Bắt đầu từ bài đầu tiên: câu chào, động từ to be và những từ dùng hằng ngày.",link:""},
- A1:{ten:"Khóa miễn phí A0 → A2",moTa:"Bạn đã có nền, hãy vào nửa sau của khóa: các thì cơ bản và giao tiếp hằng ngày.",link:""},
- A2:{ten:"Khóa tiền luyện thi A2 → B1",moTa:"Đủ nền để học tiền luyện thi. Lên B1 rồi hãy vào luyện IELTS, TOEIC hoặc Aptis.",link:""},
- B1:{ten:"Luyện thi IELTS",moTa:"Bạn có thể bắt đầu luyện thi, vừa học dạng bài vừa mở rộng từ vựng và ngữ pháp lên B2.",link:""},
- B2:{ten:"Luyện thi IELTS nâng cao",moTa:"Nền đã chắc. Nên tập trung vào Viết, Nói và cách xử lý câu khó.",link:""},
- C1:{ten:"Luyện thi IELTS mục tiêu 7.0 trở lên",moTa:"Trình độ đã cao. Nên luyện đề thật và nhờ chấm chi tiết bài Viết, Nói.",link:""}
+   Lộ trình gợi ý. Mỗi bước: [biểu tượng, tên, một dòng mô tả ngắn, link khóa học]. Điền link vào ô cuối thì nút "Xem khóa học" tự hiện.
+   NEN, TIEN dùng chung cho mọi chứng chỉ. Mỗi chứng chỉ có "thi" (từ B1 lên B2) và "cao" (từ B2 lên C1). */
+const NEN=["🌱","Khóa miễn phí A0 → A2","Câu chào, các thì cơ bản, từ dùng hằng ngày",""];
+const TIEN=["🧱","Khóa tiền luyện thi A2 → B1","Chắc ngữ pháp, từ vựng rồi mới luyện đề",""];
+const LOTRINH={
+ CEFR:{thi:["🚀","Lên bậc B2","Đọc nghe nhiều hơn, tập nói ra ý của mình",""],cao:["🧗","Chạm bậc C1","Dùng tiếng Anh linh hoạt khi học và làm",""],dich:["","","","B2","C1","C1"]},
+ IELTS:{thi:["🎯","Luyện thi IELTS","Quen dạng bài, nhắm 5.5 – 6.5",""],cao:["🧗","IELTS nâng cao","Luyện đề thật, nhờ chấm kỹ Viết và Nói",""],dich:["","","","6.5","7.0 +","7.0 +"]},
+ TOEIC:{thi:["🎯","Luyện thi TOEIC","Nghe và Đọc theo từng phần, nhắm 785",""],cao:["🧗","TOEIC nâng cao","Đọc nhanh hơn, bớt sai vì vội",""],dich:["","","","785 +","945 +","945 +"]},
+ APTIS:{thi:["🎯","Luyện thi APTIS","Ngữ pháp, từ vựng và đủ 4 kỹ năng",""],cao:["🧗","APTIS nâng cao","Nói và Viết gãy gọn, đúng giờ",""],dich:["","","","B2","C","C"]},
+ VSTEP:{thi:["🎯","Luyện thi VSTEP","Đủ 4 kỹ năng, nhắm bậc 4",""],cao:["🧗","VSTEP nâng cao","Luyện Viết, Nói theo đề, nhắm 8.5",""],dich:["","","","Bậc 4","Bậc 5","Bậc 5"]}
 };
+const GIOI=["💎","Giữ phong độ","Luyện đề thật mỗi tuần, sửa từng lỗi nhỏ",""];
 const NUTLINK="Xem khóa học";
 /* Nút mở thẳng Zalo của thầy: điền số điện thoại ("09...") hoặc link Zalo ("https://..."). Để trống thì nút này ẩn.
    Nút Gửi qua Zalo (bảng chia sẻ của điện thoại) không cần dòng này.
@@ -15,5 +18,6 @@ const NUTLINK="Xem khóa học";
 let ZALO="https://zaloapp.com/qr/p/i3e5k0rysjs7";
 /* Link của bài test, dùng cho nút Chia sẻ và mã QR. */
 const SITE_URL="/*URL*/";
-const LOIMOI="Thử xem tiếng Anh của bạn đang ở bậc nào, từ A0 đến C1. Bài test ngắn, khoảng 10 phút, có kết quả ngay:";
+/* Lời thách đấu gửi bạn bè: {ten}, {dung} (số câu đúng), {combo} tự điền. */
+const LOIMOI="{ten} đúng {dung} câu, combo x{combo} ở bài test tiếng Anh của thầy Khánh. Bạn làm hơn được không? 🔥";
 /* ================= HẾT PHẦN SỬA ================= */

@@ -114,9 +114,11 @@ Thoáng, ít chữ, ít màu: xanh aqua #85CED1, xanh đậm #0B3338, vàng #FFD
 - Rung máy: Android dùng `rung()`. iPhone từ iOS 26.5 chặn trang web tự rung, đừng thử lại các mẹo cũ; dùng rung lắc màn hình `lac()`.
 - Cửa sổ mở bằng `moHop()`, đóng bằng dấu X góc phải, tối đa một dòng giải thích. Thầy không thích chữ giải thích dài.
 - Màn chào (`06-mo-dau.js`): chữ ký đứng 1,5 giây rồi mờ đi, bàn tay TAP đợi học sinh chạm (cú chạm này mở tiếng cho iPhone), bảng ngủ rồi nháy mắt "tinh", hỏi tên, chọn mức, chọn số câu, đếm Ready 3 2 1 Start. Mỗi phiên chỉ chiếu một lần; bộ kiểm tra bỏ qua bằng `BOCHAO`.
-- Trang kết quả có ba màn `#r1` `#r2` `#r3` trong `reveal()`: trình độ; cầu thang CEFR, điểm tương đương (`QUYDOI`), bậc này làm được gì (`BH`, mỗi dòng phải vừa một hàng); lưu và mời bạn. Phần tử chờ hiện mang lớp `cho`. Thầy không muốn dòng giải thích nào ở đây, nên chữ "ước tính" nằm ngay trong tiêu đề.
+- Trang kết quả có bốn màn trong `reveal()`: `#r1` trình độ; `#r2` thang đo và bộ lọc CEFR, IELTS, TOEIC, APTIS, VSTEP (mỗi thang một kiểu biểu đồ, một bảng màu, vẽ trong `08-thang-do.js`); `#r3` tự chạy chậm từng ý rồi tới lộ trình theo chứng chỉ đã chọn (`LOTRINH` trong `cau-hinh.js`); `#r4` gửi thầy, mở quà, thách đấu. `#r2` và `#r4` phải vừa một màn hình, không cuộn. Phần tử chờ hiện mang lớp `cho`. Thầy không muốn dòng giải thích nào, nên chữ "ước tính" nằm ngay trong hình.
+- Hộp quà khóa tới khi học sinh gửi kết quả; chạm lần hai vẫn mở, không giữ học sinh lại. Lớp trang trí (tia sáng, sao) phải có `pointer-events:none`, từng có lần che mất nút Zalo.
+- App Claude chặn bảng chia sẻ (`navigator.share`), nên nút Gửi qua Zalo và Rủ bạn bè chỉ thử được trên link thật. Bảng chia sẻ chỉ gửi được cho người đã là bạn trên Zalo, vì vậy phải giữ nút Kết bạn với thầy.
 - Chọn câu (`nextItem`): mức học sinh tự khai chỉ là gợi ý yếu, đúng thì leo nhanh. Trước đây người giỏi chọn "Mới bắt đầu" phải qua gần 20 câu dễ. Sửa chỗ này thì mô phỏng lại cả 25 và 40 câu.
-- Không còn nút "Tôi không chắc" (thầy bỏ 18/12): học sinh không biết sẽ đoán. Mô phỏng: tỉ lệ bị báo cao bậc tăng từ khoảng 6 đến 7% lên 13 đến 16%.
+- Không còn nút "Tôi không chắc" (thầy bỏ 18/12): học sinh không biết sẽ đoán. Mô phỏng: tỉ lệ bị báo cao bậc tăng từ khoảng 6 đến 7% lên 13 đến 16%. Thầy chọn chấm khắt khe hơn (19/12): `GUESS` 0,25 và `CHAT` trừ 0,1 bậc, kéo về khoảng 9% (25 câu) và 6% (40 câu). Mã kết quả đổi sang số đầu 4.
 - Sao và hạt: `emit()` tự đổi hướng để không bay qua mép trên, vì trên iPhone mép trên trang nằm ngay dưới thanh tiêu đề.
 - Nút tròn có chiều sâu: lồng hai hình tròn (xem `.spk`), đừng dùng bóng đổ lệch xuống, nhìn sẽ thành bầu dục.
 - Đừng đưa số câu cho giám khảo: ngân hàng xếp theo bậc nên nhìn số là đoán được bậc.
