@@ -428,6 +428,9 @@ html.sm #start{padding-bottom:10px}html.sm #fs{gap:12px}html.sm #nm{min-height:4
 @media(max-height:520px){#r4{min-height:440px}#r1 .bw{height:112px}#r1 .lvl{font-size:2.7em}#r4 .bw{height:92px;margin-top:8px;margin-bottom:20px}#r4 .gui{padding:8px 12px 11px}#r4 .gui h2{font-size:15px;margin-bottom:5px}#r4 .gui .zl{min-height:46px;margin-bottom:11px}#r4 .doi .btn{min-height:44px}.o4{margin-top:12px;padding:4px 8px 8px}.qua{min-height:84px}.qua b{font-size:13px;white-space:nowrap;padding:4px 10px}}
 /* máy hẹp: mặt nhỏ ở góc bảng câu "Nghe và sắp xếp" không chạm nút loa */
 @media(max-width:380px){html .bd.side .face{left:2px;transform:scale(.5)}html .in.dic{right:14px}html .in.dic .spk{width:42px;height:42px}}
+/* nút bỏ qua của bản xem thử: chỉ hiện ở các màn trước khi làm bài */
+#boqua{position:fixed;top:calc(8px + env(safe-area-inset-top,0px));right:8px;z-index:70;display:none;border:0;border-radius:18px;padding:7px 13px;background:#0B3338;color:#FFD978;font:700 13px/1.2 inherit;font-family:inherit;box-shadow:0 3px 0 rgba(0,0,0,.3)}
+body:has(#start:not([hidden])) #boqua,body:has(#pick:not([hidden])) #boqua,body:has(#dai:not([hidden])) #boqua{display:block}
 </style>
 <script>
 /* Có lỗi thì hiện ra màn hình, không để trang im lặng. */
@@ -1682,6 +1685,11 @@ if(location.hash==="#tieng"){const d=document.createElement("dialog");d.id="kt";
  d.onclick=async e=>{const b=e.target.closest("[data-d]");if(!b)return;const k=b.dataset.d;if(k==="hu"){keu("vao");ghi("Hiệu ứng: đã gửi");return}
   stopAudio();const me=turn,t=Date.now();try{await PHAT[k]("check",me,()=>{});ghi((k==="the"?"Cách 1":"Cách 2")+": máy báo đang phát ("+(Date.now()-t)+" ms)")}catch(x){ghi((k==="the"?"Cách 1":"Cách 2")+": hỏng, "+x.name+" "+x.message)}};
  ghi("Sẵn sàng");moHop(d)}
+/* ---------- nút "Bỏ qua tới kết quả B2": chỉ có ở bản xem thử (kiem-tra/test.html), bản học sinh không có ----------
+   Hiện ở góc trên các màn trước khi làm bài. Chạm vào là vào thẳng màn kết quả với một bài làm giả ở bậc B2, để thầy xem nhanh các màn cuối. */
+if(ONEFILE&&!window.__khongBoQua){const b=document.createElement("button");b.id="boqua";b.type="button";b.textContent="Bỏ qua tới kết quả B2 ⏭";document.body.append(b);
+ b.onclick=()=>{try{stopAudio()}catch(_){}const D=BANK.map((q,i)=>i).filter(i=>BANK[i][1]===4).slice(0,60),a=[];for(let i=0;i<25;i++)a.push([D[(i*7)%D.length],i%5?0:1]);
+  const ten=(($("#nm")&&$("#nm").value)||"").trim()||store.get("kb_name","")||"Khánh";S={name:ten,total:25,start:3,active:SKILLS.slice(),ans:[...new Map(a)],ms:7.2e5,st:0,at:Date.now()};keu("bam");finish()}}
 window.__ok=1;
 })();
 </script>
