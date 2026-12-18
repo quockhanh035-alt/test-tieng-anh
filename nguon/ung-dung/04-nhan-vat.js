@@ -9,12 +9,13 @@ const EYE={dot:'<circle class="eye" cx="42" cy="20" r="6.5" fill="#fff"/><circle
 const CHEEK='<circle cx="22" cy="35" r="6" fill="#F59CA6" opacity=".85"/><circle cx="110" cy="35" r="6" fill="#F59CA6" opacity=".85"/>';
 const FACE={hi:EYE.dot+CHEEK+`<path d="M54 32q12 14 24 0" ${W}/>`,
  gap:EYE.dot+`<path d="M58 37h16M33 7q9-6 18-1M81 4q9-6 18-1" ${W}/>`,
- read:EYE.glass+`<path d="M60 42q6 4 12 0" ${W}/>`,
+ read:EYE.glass+`<path d="M60 39q6 4 12 0" ${W}/>`,
  listen:EYE.up+CHEEK+`<circle cx="66" cy="36" r="5" ${W}/>`,
  win:EYE.up+CHEEK+'<path class="mom" d="M52 30h28q-2 17-14 17T52 30z" fill="#fff"/>',
+ yay:EYE.up+CHEEK+'<path class="mom" d="M54 28h24q-1.5 14-12 14T54 28z" fill="#fff"/>',   /* như win nhưng miệng gọn, để không chạm chữ trên bảng */
  ngu:`<path d="M33 18q9 11 18 0M81 18q9 11 18 0" ${W}/><circle cx="66" cy="37" r="5" ${W}/>`+CHEEK,
  nhay:'<circle cx="42" cy="20" r="6.5" fill="#fff"/>'+CHEEK+`<path d="M80 24q10-13 20 0" ${W}/><path d="M52 31h28q-2 17-14 17T52 31z" fill="#fff"/>`,
- sad:EYE.dot+`<path d="M54 42q12-12 24 0M32 8l14-4M100 8l-14-4" ${W}/>`};
+ sad:EYE.dot+`<path d="M54 41q12-11 24 0M32 8l14-4M100 8l-14-4" ${W}/>`};
 const ARM=s=>`<svg class="arm ${s}" viewBox="0 0 60 100" preserveAspectRatio="none" aria-hidden="true"><g class="dn"><path d="M60 20Q16 30 24 80"/><path class="h" d="M24 84h.01"/></g><g class="up"><path class="c" d="M22 8L10-12"/><path d="M60 62Q12 62 22 14"/><path class="h" d="M22 10h.01"/></g></svg>`;
 const SPK='<svg viewBox="0 0 46 46" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 18v10h7l10 8V10l-10 8z" fill="currentColor"/><path class="w" d="M30 17q4 6 0 12"/><path class="w w2" d="M36 11q8 12 0 24"/></svg>';
 function board(w,m,a,html,size,cls){      // w: khung, m: nét mặt, a: tay (dn, one, up, hold), size: "cỡ chữ iPad, cỡ chữ điện thoại"

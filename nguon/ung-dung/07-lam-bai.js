@@ -159,8 +159,8 @@ const motCham=()=>{if(phase==="ask"&&Q&&Q.mot&&Q.mot())check()};
 const YES=["Đúng rồi!","Chuẩn luôn!","Quá tốt!","Xuất sắc!","Tuyệt vời!","Giỏi lắm!"];let lock=0;
 /* rung lắc màn hình khi sai hoặc đạt mốc combo */
 function lac(){if(CALM)return;[$("#qb .bd"),$("#work")].forEach(e=>e&&e.animate([0,-9,8,-7,5,-3,0].map((x,i)=>({transform:`translateX(${x}px) rotate(${x*.09}deg)`})),{duration:380,easing:"ease-out"}))}
-/* bài đọc và câu dài chiếm hết bảng nên không có mặt: chấm xong thì cất chữ đi, hiện lại mặt và một câu khen hoặc động viên */
-const KHEN=["Very good!","Very nice!","Well done!","Great job!"],DONG=["Not quite!","Nice try!","So close!"];
+/* chỉ bài đọc hoặc câu quá dài (bảng phải ẩn mặt mới đủ chỗ): chấm xong thì cất chữ đi, hiện lại mặt và một câu khen hoặc động viên. Còn lại giữ nguyên chữ trên bảng. */
+const KHEN=["Well done!","Very good!","Great job!","Excellent!"],DONG=["Nice effort!","Try again!","Nice try!"];
 function thayChu(w,ok){const e=w.querySelector(".in"),L=ok?KHEN:DONG;w._lay=null;w.querySelectorAll(".nf").forEach(x=>x.classList.remove("nf"));e.className="in";e.dataset.f="60,42";e.innerHTML=`<div class="nice${ok?"":" hong"}" lang="en">${L[Math.floor(Math.random()*L.length)]}</div>`;fit(w)}
 function check(skip){if(phase!=="ask")return;
  /* câu sắp xếp chỉ lệch chỗ một từ: cho xem lại một lượt, chưa tính sai. Nút Kiểm tra khóa tới khi học sinh đổi gì đó. */
@@ -168,7 +168,7 @@ function check(skip){if(phase!=="ask")return;
  const q=BANK[cur.i],k=q[4],ok=!skip&&Q.right(),code=skip?4:ok&&cur.lai?5:Q.code(),w=$("#qb");phase="done";lock=Date.now();stopAudio();
  if(!ok&&Date.now()-hien<(CHOICE[k]?2500:4500))S.voi=(S.voi||0)+1;   /* sai mà bấm quá nhanh: dấu hiệu nghịch, xem finish() */
  const had=S.st||0;S.ans.push([cur.i,code]);S.cur=null;S.st=ok?had+1:0;keep();Q.reveal(ok,skip);
- const big=ok&&S.st%5===0;if(q[0]==="r"&&k==="q"||k!=="dic"&&w.querySelector(".bd.nf"))thayChu(w,ok);mood(w,ok?"win":"sad",ok?"up":"dn");w.classList.remove("ok","no");void w.offsetWidth;w.classList.add(ok?"ok":"no");
+ const big=ok&&S.st%5===0;if(k!=="dic"&&w.querySelector(".bd.nf"))thayChu(w,ok);mood(w,ok?"yay":"sad",ok?"up":"dn");w.classList.remove("ok","no");void w.offsetWidth;w.classList.add(ok?"ok":"no");
  if(ok){burst(big,TIER(S.st));keu(big?"moc":"dung",S.st)}else if(!skip)keu("sai");
  rung(ok?big?[25,40,25,40,70]:18:skip?0:[45,50,45]);if(!skip&&(!ok||big))lac();
  const p=[],B=(a,b)=>p.push(`<p>${a?`<b>${a}</b> `:""}${b}</p>`);
