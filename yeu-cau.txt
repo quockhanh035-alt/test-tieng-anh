@@ -1,0 +1,7 @@
+playwright
+pillow
+segno
+numpy
+soundfile
+kokoro-onnx
+sherpa-onnx

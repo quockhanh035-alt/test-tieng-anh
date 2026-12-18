@@ -14,7 +14,7 @@ for i,q in enumerate(B):
         n=len(L[0]);tb=sum(map(len,L[1:]))/3
         if k=='q' and n>=1.4*tb and n-tb>=8:nhac.append(t+': đáp án đúng dài hơn hẳn, dễ đoán')
         if k=='q' and max(map(len,L))>44:loi.append(t+': đáp án quá dài, tối đa 44 ký tự')
-    elif k in('ord','dic','drag') and (len(L)!=2 or not L[0]):loi.append(t+': cần [từ đúng, từ thừa]')
+    elif k in('ord','dic','drag') and (len(L) not in(2,3) or not L[0]):loi.append(t+': cần [từ đúng, từ thừa]')
     elif k=='drag' and q[5].count('___')!=len(L[0]):loi.append(t+': số chỗ trống khác số từ đúng')
     elif k=='mat' and (len(L)!=5):loi.append(t+': cần 5 cặp')
     elif k=='err' and not re.search(r'\[.+?\]',q[5]):loi.append(t+': cần [từ sai] trong ngoặc vuông')
