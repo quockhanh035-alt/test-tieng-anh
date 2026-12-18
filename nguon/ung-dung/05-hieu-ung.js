@@ -3,7 +3,10 @@ const PT=[];let fxOn=false;
 const TIER=s=>s>=20?3:s>=10?2:s>=5?1:0;
 const PAL=[["#FFD978","#fff","#F59CA6","#FF8A00","#9FF0BE"],["#FFC21A","#FFE98A","#fff","#FF8A00"],["#FF6A00","#FFC04D","#E5194B","#fff"],["#7A2BF0","#FF6AD5","#2F6BFF","#fff","#FFD978"]];
 /* tỏa hạt từ một điểm. a0..a1: góc, v: quãng bay, T: thời gian ms, star: toàn sao */
-function emit(x,y,n,o){if(CALM)return;const t=performance.now()+(o.wait||0);for(let i=0;i<n;i++)PT.push({x:x+(Math.random()-.5)*(o.w||0),y:y+(Math.random()-.5)*(o.h||0),a:o.a0+(o.a1-o.a0)*Math.random(),v:o.v*(.35+Math.random()*.75),s:(o.s||9)*(.6+Math.random()*.8),q:o.star?2:i%3,c:o.c[i%o.c.length],w:Math.random()*9-4.5,g:o.g===undefined?70:o.g,t,T:o.T*(.75+Math.random()*.35)});if(!fxOn)run()}
+function emit(x,y,n,o){if(CALM)return;const t=performance.now()+(o.wait||0);for(let i=0;i<n;i++){const py=y+(Math.random()-.5)*(o.h||0);let a=o.a0+(o.a1-o.a0)*Math.random(),v=o.v*(.35+Math.random()*.75);
+  /* sắp bay qua mép trên thì đổi hướng xuống, phần còn lại bay ngắn lại, để sao không bị cắt */
+  const len=-Math.sin(a)*v,cho=Math.max(4,py-20);if(len>cho){if(Math.random()<.75)a=-a;else v*=cho/len}
+  PT.push({x:x+(Math.random()-.5)*(o.w||0),y:py,a,v,s:(o.s||9)*(.6+Math.random()*.8),q:o.star?2:i%3,c:o.c[i%o.c.length],w:Math.random()*9-4.5,g:o.g===undefined?70:o.g,t,T:o.T*(.75+Math.random()*.35)})}if(!fxOn)run()}
 function run(){fxOn=true;const c=$("#fx"),d=Math.min(devicePixelRatio||1,2),x=c.getContext("2d");c.width=innerWidth*d;c.height=innerHeight*d;c.classList.add("on");
  (function f(){const now=performance.now();x.setTransform(d,0,0,d,0,0);x.clearRect(0,0,innerWidth,innerHeight);for(let i=PT.length-1;i>=0;i--){const o=PT[i],p=(now-o.t)/o.T;if(p>=1){PT.splice(i,1);continue}if(p<0)continue;const e=1-(1-p)**3;
    x.globalAlpha=p<.6?1:(1-p)/.4;x.save();x.translate(o.x+Math.cos(o.a)*o.v*e,o.y+Math.sin(o.a)*o.v*e+o.g*p*p);x.rotate(o.w*p);x.fillStyle=o.c;

@@ -113,7 +113,10 @@ Thoáng, ít chữ, ít màu: xanh aqua #85CED1, xanh đậm #0B3338, vàng #FFD
 - Đổi bậc hoặc độ khó nhiều câu: tăng `THANG` (`03-am-thanh.js`) và số đầu mã trong `pack()`. Đổi số ô chữ của một câu: tăng `v` trong `draw()` và `06-mo-dau.js`. Quên thì học sinh mất tiếng, thấy ô hỏng hoặc bị so điểm hai thang khác nhau.
 - Rung máy: Android dùng `rung()`. iPhone từ iOS 26.5 chặn trang web tự rung, đừng thử lại các mẹo cũ; dùng rung lắc màn hình `lac()`.
 - Cửa sổ mở bằng `moHop()`, đóng bằng dấu X góc phải, tối đa một dòng giải thích. Thầy không thích chữ giải thích dài.
-- Màn chào (`06-mo-dau.js`): chữ ký, bảng ngủ trong lúc tải tiếng (1,1 đến 4 giây), tỉnh dậy nháy mắt, hỏi tên, chọn mức, chọn số câu. Mỗi phiên chỉ chiếu một lần; bộ kiểm tra bỏ qua bằng `BOCHAO`. iPhone không cho kêu trước cú chạm đầu, nên tiếng "tinh" được để dành tới lúc chạm ô tên.
-- Trang kết quả có ba màn `#r1` `#r2` `#r3` trong `reveal()`: trình độ, báo cáo CEFR, lưu và mời bạn. Phần tử chờ hiện mang lớp `cho`.
+- Màn chào (`06-mo-dau.js`): chữ ký đứng 1,5 giây rồi mờ đi, bàn tay TAP đợi học sinh chạm (cú chạm này mở tiếng cho iPhone), bảng ngủ rồi nháy mắt "tinh", hỏi tên, chọn mức, chọn số câu, đếm Ready 3 2 1 Start. Mỗi phiên chỉ chiếu một lần; bộ kiểm tra bỏ qua bằng `BOCHAO`.
+- Trang kết quả có ba màn `#r1` `#r2` `#r3` trong `reveal()`: trình độ; cầu thang CEFR, điểm tương đương (`QUYDOI`), bậc này làm được gì (`BH`, mỗi dòng phải vừa một hàng); lưu và mời bạn. Phần tử chờ hiện mang lớp `cho`. Thầy không muốn dòng giải thích nào ở đây, nên chữ "ước tính" nằm ngay trong tiêu đề.
+- Chọn câu (`nextItem`): mức học sinh tự khai chỉ là gợi ý yếu, đúng thì leo nhanh. Trước đây người giỏi chọn "Mới bắt đầu" phải qua gần 20 câu dễ. Sửa chỗ này thì mô phỏng lại cả 25 và 40 câu.
+- Không còn nút "Tôi không chắc" (thầy bỏ 18/12): học sinh không biết sẽ đoán. Mô phỏng: tỉ lệ bị báo cao bậc tăng từ khoảng 6 đến 7% lên 13 đến 16%.
+- Sao và hạt: `emit()` tự đổi hướng để không bay qua mép trên, vì trên iPhone mép trên trang nằm ngay dưới thanh tiêu đề.
 - Nút tròn có chiều sâu: lồng hai hình tròn (xem `.spk`), đừng dùng bóng đổ lệch xuống, nhìn sẽ thành bầu dục.
 - Đừng đưa số câu cho giám khảo: ngân hàng xếp theo bậc nên nhìn số là đoán được bậc.

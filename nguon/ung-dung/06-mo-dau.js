@@ -14,22 +14,21 @@ const chon=(b,fn)=>{if(chon.ban)return;chon.ban=true;keu("muc");b.classList.add(
 [["Mới bắt đầu",1],["Biết cơ bản",2],["Giao tiếp được",3],["Khá tốt",4]].forEach(([t,v])=>{const b=document.createElement("button");b.className="op";b.innerHTML=`<span class="lvb" aria-hidden="true">${[1,2,3,4].map(x=>`<i class="${x<=v?"o":""}" style="height:${x*6}px"></i>`).join("")}</span><span>${t}</span>`;b.onclick=()=>chon(b,()=>{S.start=v;show("dai")});$("#pk").append(b)});
 document.querySelectorAll(".len button").forEach(b=>b.onclick=()=>chon(b,()=>{S.total=+b.dataset.n;leave("dai",begin)}));
 
-/* ---------- màn chào: chữ ký, bảng ngủ trong lúc tải, tỉnh dậy nháy mắt, rồi hỏi tên ----------
-   Tiếng của câu nghe được tải ngay từ lúc chữ ký hiện. Bảng ngủ ít nhất 1,1 giây, lâu nhất 4 giây: mạng chậm thì cứ vào, phần còn lại tải tiếp trong lúc học sinh gõ tên và chọn mức.
-   Chạm vào màn hình là bỏ qua. Vào lại trong cùng phiên (Làm lại, Dừng, từ Zalo về) thì hỏi tên luôn. */
+/* ---------- màn chào: chữ ký, bàn tay mời chạm, bảng ngủ rồi tỉnh dậy nháy mắt, hỏi tên ----------
+   Tiếng của câu nghe được tải ngay từ lúc chữ ký hiện. Phải có một cú chạm thì iPhone mới cho kêu, nên cú chạm theo bàn tay cũng là lúc mở tiếng.
+   Chạm xong bảng ngủ ít nhất 0,7 giây, lâu nhất 4 giây: mạng chậm thì cứ vào, phần còn lại tải tiếp. Vào lại trong cùng phiên thì hỏi tên luôn. */
 const tai=Promise.all([1,2,3,4,5].map(v=>loadPack(v).catch(()=>{})).concat(document.fonts?document.fonts.ready:[]));
 const nghi=ms=>new Promise(r=>setTimeout(r,ms));
-/* nháy mắt kèm tiếng "tinh". Trả về false nếu máy chưa cho kêu: iPhone chỉ cho trang web kêu sau cú chạm đầu tiên. */
-function nhayMat(w,xong){const keuDuoc=!!ac;mood(w,"nhay","up");if(keuDuoc)keu("nhay");const r=w.querySelector(".face").getBoundingClientRect();emit(r.left+r.width*.74,r.top+r.height*.4,9,{a0:3.6,a1:6.6,v:95,T:620,c:PAL[1],s:11,star:true});setTimeout(()=>{if(w.isConnected)mood(w,"hi",xong||"one")},620);return keuDuoc}
+/* nháy mắt kèm tiếng "tinh" */
+function nhayMat(w){mood(w,"nhay","up");keu("nhay");const r=w.querySelector(".face").getBoundingClientRect();emit(r.left+r.width*.74,r.top+r.height*.4,9,{a0:3.6,a1:6.6,v:95,T:620,c:PAL[1],s:11,star:true});setTimeout(()=>{if(w.isConnected)mood(w,"hi","one")},620)}
 (async()=>{const m=$("#start"),w=m.querySelector(".bw"),pha=p=>{m.classList.remove("ky","ngu","day");if(p)m.classList.add(p)},hoi=()=>{pha();mood(w,"hi","one")};
  let cu=false;try{cu=sessionStorage.getItem("kb_vao")==="1";sessionStorage.setItem("kb_vao","1")}catch(e){}
  if(cu||location.hash){hoi();return}
  w.insertAdjacentHTML("beforeend",'<div class="zz" aria-hidden="true"><i>z</i><i>z</i><i>z</i></div>');
- let qua;const cham=new Promise(r=>qua=r);m.addEventListener("click",qua);
- const ve=m.querySelector(".ck");await Promise.race([cham,Promise.all(ve.getAnimations?ve.getAnimations({subtree:true}).map(a=>a.finished.catch(()=>{})):[]).then(()=>nghi(CALM?900:380))]);
- if(!CALM){pha("ngu");await Promise.race([cham,Promise.all([nghi(1100),Promise.race([tai,nghi(4000)])])]);m.removeEventListener("click",qua);
-  if(!m.hidden){pha("day");mood(w,"listen","dn");await nghi(300);mood(w,"win","up");w.classList.add("ok");await nghi(380);
-   /* chưa kêu được thì để dành: học sinh chạm ô tên là bảng nháy mắt lại, lần này có tiếng */
-   if(!nhayMat(w))["touchend","click"].forEach(t=>$("#nm").addEventListener(t,function f(){if(nhayMat.roi)return;nhayMat.roi=true;wake();nhayMat(w)}));
-   await nghi(640)}}
+ const ve=m.querySelector(".ck");
+ if(CALM)await nghi(900);else{let qua;const cham=new Promise(r=>qua=r),T=["touchend","click","keydown"];T.forEach(t=>addEventListener(t,qua));
+  await Promise.race([cham,Promise.all(ve.getAnimations?ve.getAnimations({subtree:true}).map(a=>a.finished.catch(()=>{})):[]).then(()=>nghi(1500))]);
+  m.classList.add("mo");await Promise.race([cham,nghi(750)]);m.classList.remove("ky");m.classList.add("tap");await cham;T.forEach(t=>removeEventListener(t,qua));
+  if(m.hidden)return;keu("cham");m.classList.remove("tap","mo");pha("ngu");await Promise.all([nghi(700),Promise.race([tai,nghi(4000)])]);
+  pha("day");mood(w,"listen","dn");await nghi(300);mood(w,"win","up");w.classList.add("ok");await nghi(380);nhayMat(w);await nghi(660)}
  hoi()})();

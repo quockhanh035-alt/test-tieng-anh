@@ -24,7 +24,8 @@ function grade(ans){
 function nextItem(ans,start,active,seen,rnd=Math.random){
   const cnt=s=>ans.filter(a=>BANK[a[0]][0]===s).length;
   const sk=active.reduce((a,b)=>cnt(b)<cnt(a)?b:a);
-  const t=estimate(ans,start,1.1).t-.05, used=new Set(ans.map(a=>a[0])), use={};
+  /* mức tự khai chỉ là gợi ý yếu (2): làm đúng thì độ khó leo nhanh, mỗi câu cao hơn câu khó nhất đã gặp tối đa 1,1 bậc. Trước đây để 1,1 nên người giỏi chọn "Mới bắt đầu" phải qua gần 20 câu dễ. */
+  const t=Math.min(estimate(ans,start,2).t+.1,ans.length?Math.max(...ans.map(a=>diff(BANK[a[0]])))+1.1:start+.1), used=new Set(ans.map(a=>a[0])), use={};
   ans.forEach(([i])=>{const q=BANK[i];if(q[0]===sk)use[q[4]]=(use[q[4]]||0)+1});
   const last=ans.length?BANK[ans[ans.length-1][0]][4]:"";                        // đổi dạng bài cho đỡ nhàm
   const c=BANK.map((q,i)=>i).filter(i=>BANK[i][0]===sk&&!used.has(i)).map(i=>{const q=BANK[i];

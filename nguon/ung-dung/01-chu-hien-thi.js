@@ -1,10 +1,12 @@
 
 const IELTS=["Dưới 4.0","Dưới 4.0","Dưới 4.0","4.0 – 5.0","5.5 – 6.5","7.0 trở lên"];
-/* Biểu hiện thường thấy của người ở mỗi bậc, viết gọn theo bảng mô tả chung của CEFR (A0 không có trong CEFR). Đây là mô tả BẬC, không phải điều bài test đo được ở từng người. */
-const BH=[["Nhận ra một số từ quen thuộc","Chào hỏi được bằng vài câu học sẵn","Cần người nói thật chậm, có hình minh họa"],
-["Giới thiệu được tên, nơi ở, người quen","Hiểu câu ngắn khi người khác nói chậm và rõ","Đọc được biển báo, tin nhắn rất đơn giản"],
-["Mua sắm, hẹn giờ, hỏi đường được","Hiểu ý chính của thông báo ngắn, rõ ràng","Kể được vài câu về bản thân và việc quen thuộc"],
-["Xoay xở được khi đi du lịch","Kể được trải nghiệm, nêu ý kiến kèm lý do ngắn","Hiểu ý chính khi nghe nói rõ về chuyện quen thuộc"],
-["Hiểu ý chính của bài phức tạp","Nói chuyện khá tự nhiên với người bản ngữ","Viết rõ ràng, nêu được mặt lợi và mặt hại"],
-["Hiểu bài dài, khó và nhận ra hàm ý","Diễn đạt trôi chảy, ít phải dừng tìm từ","Dùng tiếng Anh linh hoạt khi học và làm việc"]];
+/* Điểm tương đương để vẽ ở trang báo cáo. IELTS theo bảng của ielts.org; TOEIC Nghe Đọc theo điểm tối thiểu của ETS (cộng nghe với đọc); Aptis báo thẳng bậc CEFR, trên B2 ghi là C. */
+const QUYDOI=[["IELTS","#E5194B",["< 4.0","< 4.0","< 4.0","4.0 – 5.0","5.5 – 6.5","7.0 +"]],["TOEIC","#2F74D0",["< 120","120 – 220","225 – 545","550 – 780","785 – 940","945 +"]],["APTIS","#8348C9",["A0","A1","A2","B1","B2","C"]]];
+/* Mỗi bậc làm được gì: 3 dòng thật ngắn, mỗi dòng phải vừa một hàng trên điện thoại. Viết gọn theo bảng mô tả CEFR (A0 không có trong CEFR). */
+const BH=[["Biết vài từ quen thuộc","Chào hỏi được vài câu","Cần nghe thật chậm"],
+["Nói được tên, nơi ở","Hiểu câu ngắn, nói chậm","Đọc được tin nhắn dễ"],
+["Mua đồ, hỏi đường được","Hiểu thông báo ngắn","Kể được việc hằng ngày"],
+["Tự xoay xở khi du lịch","Kể chuyện, nêu ý kiến","Nghe hiểu chuyện quen"],
+["Đọc hiểu bài khó","Nói chuyện khá tự nhiên","Viết rõ ý, có lý lẽ"],
+["Hiểu bài dài và khó","Hiểu cả ý nói ngầm","Nói trôi chảy, ít ngập ngừng"]];
 const SN={g:"Ngữ pháp",v:"Từ vựng",l:"Nghe",r:"Đọc"}, TOTAL=25, N=()=>S&&S.total||TOTAL;

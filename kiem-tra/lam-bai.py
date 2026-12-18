@@ -16,7 +16,7 @@ async def main():
             await p.route('http://t.test/*',r);await p.goto('http://t.test/');await p.wait_for_timeout(300);f=p.frames[1]
             tap=(lambda s:f.tap(s,timeout=3000)) if m else (lambda s:f.click(s,timeout=3000))
             await tap('#nm');await p.keyboard.type('An');
-            await tap('#st');await tap('#pk .op:nth-child(3)');await tap('.len button:nth-child(%d)'%(2 if w==834 else 1));await p.wait_for_timeout(2000);T=collections.Counter();bad=0;drags=0;N=await f.evaluate('N()')
+            await tap('#st');await tap('#pk .op:nth-child(3)');await tap('.len button:nth-child(%d)'%(2 if w==834 else 1));await p.wait_for_timeout(3900);T=collections.Counter();bad=0;drags=0;N=await f.evaluate('N()')
             async def drag(a,bx,by):
                 r=await f.evaluate("s=>{const e=document.querySelector(s);e.scrollIntoView({block:'nearest'});const r=e.getBoundingClientRect();return [r.left+r.width/2,r.top+r.height/2]}",a)
                 await p.mouse.move(*r);await p.mouse.down();await p.mouse.move((r[0]+bx)/2,(r[1]+by)/2,steps=3);await p.mouse.move(bx,by,steps=3);await p.mouse.up()
