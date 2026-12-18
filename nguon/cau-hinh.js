@@ -16,4 +16,6 @@ let ZALO="https://zaloapp.com/qr/p/i3e5k0rysjs7";
 /* Link của bài test, dùng cho nút Chia sẻ và mã QR. */
 const SITE_URL="/*URL*/";
 const LOIMOI="Thử xem tiếng Anh của bạn đang ở bậc nào, từ A0 đến C1. Bài test ngắn, khoảng 10 phút, có kết quả ngay:";
+/* Link Google Apps Script nhận kết quả ẩn danh (không có tên), xem cong-cu/thu-ket-qua.gs. Để trống thì không gửi gì. */
+const THU_KET_QUA="";
 /* ================= HẾT PHẦN SỬA ================= */
