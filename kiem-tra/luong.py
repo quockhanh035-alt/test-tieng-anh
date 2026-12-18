@@ -34,5 +34,19 @@ async def main():
         er=[];p=await mo(b,430,775,'#giaovien',loi=er);print('TRANG GIÁO VIÊN')
         m=await p.evaluate("pack({name:'An Bình',date:Date.now(),ms:6e5,ans:BANK.map((q,i)=>i).filter(i=>i%14===0).map(i=>[i,i%3?0:1])})");await p.fill('#tc','em gửi thầy '+m);dung('đọc được mã kết quả','An Bình' in await p.inner_text('#to'),m)
         dung('mã bị sửa thì báo',await p.evaluate("unpack(arguments[0])||1" if 0 else "m=>unpack(m.slice(0,-3)+'AAA')===null",m));dung('không có lỗi mã',not er,er)
+        await p.context.close();er=[];p=await mo(b,430,775,loi=er);V=p.evaluate;print('CÂU HỎI VÀ BẢN CŨ')
+        x=await V("""async()=>{wake();const o=[];for(let i=0;i<BANK.length;i++)if(BANK[i][0]==='l')try{const d=(await decode(i)).duration;if(d<.8)o.push(i+' ngắn '+d)}catch(e){o.push(i+' '+e)}return o}""");dung('mọi câu nghe giải mã được tiếng',not x,x)
+        # xếp từng câu viết ở ô "cũng đúng" bằng chính các ô chữ trên màn hình, kể cả từ đặt sẵn
+        x=await V("""()=>{S={name:'x',total:25,start:1,active:SKILLS.slice(),ans:[],ms:0,st:0};show('quiz');const o=[];BANK.forEach((q,i)=>{if(q[4]!=='ord'&&q[4]!=='dic')return;const all=[...q[6][0],...q[6][1]].map(t=>t.toLowerCase()),pre=preOf(q).toLowerCase();
+          const tim=(r,u)=>{if(!r)return u;for(let t=0;t<all.length;t++)if(!u.includes(t)&&(r===all[t]||r.startsWith(all[t]+' '))){const z=tim(r.slice(all[t].length+1),[...u,t]);if(z)return z}return null};
+          (q[6][2]||[]).forEach(c=>{let r=c.toLowerCase();if(pre){if(!r.startsWith(pre+' ')){o.push(i+' thiếu từ đặt sẵn: '+c);return}r=r.slice(pre.length+1)}const u=tim(r,[]);if(!u){o.push(i+' không xếp được từ các ô: '+c);return}
+            cur={i,p:shuf(all.length),plays:1,v:2};render();u.forEach(t=>Q.tap(t));if(!Q.right())o.push(i+' chấm oan: '+c)})});return o}""");dung('mọi cách xếp "cũng đúng" đều xếp được và được chấm đúng',not x,x)
+        # học sinh đang dở câu sắp xếp ở bản cũ, bản mới gộp hai ô làm một: ô thừa từng hiện chữ "undefined"
+        await V("""()=>{S=null;const i=BANK.findIndex(q=>q[4]==='ord'),n=BANK[i][6][0].length+BANK[i][6][1].length;localStorage.setItem('kb_cur',JSON.stringify({name:'An',total:25,start:2,active:SKILLS,ans:[[0,0],[1,1]],ms:9e3,st:0,at:Date.now(),cur:{i,p:[...Array(n+1).keys()].reverse(),plays:0,v:2}}))}""")
+        await p.reload();await p.wait_for_timeout(400);await p.tap('#resume');await p.wait_for_timeout(2100);dung('bài dở từ bản cũ: không hiện ô chữ "undefined"',await V("phase==='ask'&&S.ans.length===2&&!/undefined/.test($('#quiz').innerText)"),await p.inner_text('#work'))
+        # lịch sử lưu từ bản cũ (chỉ có d, t, lv) dùng thang độ khó cũ, không được đem so thành cao hơn hay thấp hơn
+        await V("""()=>{localStorage.clear();localStorage.setItem('kb_hist',JSON.stringify({an:[{d:Date.now()-864e6,t:4.5,lv:4}]}));const a=[];while(a.length<25)a.push([nextItem(a,2,SKILLS,new Set()),a.length%2]);S={name:'An',total:25,start:2,active:SKILLS.slice(),ans:a,ms:6e5,st:0};finish()}""")
+        dung('điểm lần trước ở thang cũ: không báo "Lần này thấp hơn"',not await V("/Lần này (thấp|cao) hơn/.test($('#res').innerText)"));x=await V("""()=>{const o=[];for(const st of [1,2,3,4])for(let n=0;n<6;n++){const a=[];while(a.length<25)a.push([nextItem(a,st,SKILLS,new Set()),4]);const r={name:'An',date:Date.now(),ms:6e5,ans:a};result(r,grade(a));if([...document.querySelectorAll('#res .card')].some(e=>!e.innerText.trim())){o.push('bắt đầu ở mức '+st);break}}return o}""")
+        dung('không đúng câu nào: trang kết quả không có ô trắng rỗng',not x,x);dung('không có lỗi mã',not er,er)
         await b.close()
 asyncio.run(main());print('TỔNG LỖI',LOI);raise SystemExit(1 if LOI else 0)

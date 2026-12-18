@@ -1,6 +1,6 @@
 """Kiểm tra ngân hàng câu hỏi: cấu trúc, trùng lặp, và không được đổi câu cũ (mã kết quả cũ phụ thuộc thứ tự).
    python3 kiem-tra/cau-hoi.py [mốc git để so, mặc định origin/main hoặc HEAD]"""
-import collections,json,os,re,subprocess,sys
+import base64,collections,json,os,re,subprocess,sys
 G=os.path.dirname(os.path.dirname(os.path.abspath(__file__)));os.chdir(G);F='nguon/ngan-hang-cau-hoi.js'
 doc=lambda js,ten:json.loads(subprocess.run(['node','-e',re.sub(r'\bconst (BANK|VI|TIP)\b',r'var \1',js)+f';console.log(JSON.stringify({ten}))'],capture_output=True,text=True,check=True).stdout)
 B=doc(open(F,encoding='utf-8').read(),'BANK');X=open('nguon/nghia-va-meo.js',encoding='utf-8').read();VI=doc(X,'VI');TIP=doc(X,'TIP')
@@ -23,6 +23,11 @@ for i,q in enumerate(B):
     if q[0]=='l' and not os.path.exists(f'nguon/am-thanh/{i}.mp3'):loi.append(t+': thiếu file âm thanh')
     if k=='gap' and q[0] in 'gv' and str(i) not in VI:nhac.append(t+': chưa có nghĩa tiếng Việt')
     if q[0]=='g' and q[3] not in TIP:nhac.append(t+f': chủ điểm "{q[3]}" chưa có mẹo')
+# trang tải tiếng theo bậc của câu: đổi bậc mà quên ghép lại trang thì học sinh mất tiếng
+GOI={v:json.load(open(f'audio-{v}.json')) for v in range(1,6)}
+for i,q in enumerate(B):
+    f=f'nguon/am-thanh/{i}.mp3'
+    if q[0]=='l' and os.path.exists(f) and GOI[q[1]].get(str(i))!=base64.b64encode(open(f,'rb').read()).decode():loi.append(f'câu {i}: tiếng thiếu hoặc khác trong audio-{q[1]}.json, chạy lại python3 xay.py')
 c=collections.Counter((q[0],q[4],str(q[5]).lower(),str(q[6]).lower(),str(q[7:]).lower()) for q in B);loi+=[f'trùng câu: {k[2][:60]}' for k,n in c.items() if n>1]
 if len(B)>8191:loi.append('quá 8191 câu, mã kết quả không chứa nổi')
 moc=sys.argv[1] if len(sys.argv)>1 else next((m for m in('origin/main','HEAD') if subprocess.run(['git','cat-file','-e',m+':'+F],capture_output=True).returncode==0),None)

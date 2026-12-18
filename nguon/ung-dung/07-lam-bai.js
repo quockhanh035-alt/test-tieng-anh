@@ -29,7 +29,7 @@ function draw(){const i=nextItem(S.ans,S.start,S.active,seenOf(S.name)),q=BANK[i
  if(CHOICE[k]){p=shuf(4);const nv=o.map(x=>/^[£$]?\d+([:.]\d+)?$/.test(x)?+x.replace(/[£$]/,"").replace(":","."):NaN);if(nv.every(x=>!isNaN(x)))p.sort((a,b)=>nv[a]-nv[b])}   // đáp án là số: xếp tăng dần
  else if(k==="mat")p=[shuf(5),shuf(5)];
  else if(k!=="err"){const n=o[0].length;do p=shuf(n+o[1].length);while(n>2&&p.filter(x=>x<n).every((x,j)=>x===j))}
- cur=S.cur={i,p,plays:0,v:2};keep()}
+ cur=S.cur={i,p,plays:0,v:3};keep()}
 function keep(){const n=Date.now();S.ms+=Math.min(n-t0,3e5);t0=n;S.at=n;if(!SAMPLE)store.set("kb_cur",S)}
 
 const TITLE={gap:"Điền vào chỗ trống",pic:"Chọn hình đúng",r:"Đọc và trả lời",l:"Nghe và trả lời",ord:"Sắp xếp thành câu",dic:"Nghe và sắp xếp",err:"Chạm vào chỗ sai",drag:"Kéo từ vào chỗ trống",mat:"Ghép cặp"};

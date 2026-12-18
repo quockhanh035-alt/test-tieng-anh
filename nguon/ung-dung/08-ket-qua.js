@@ -11,9 +11,10 @@ function unpack(code){try{const s=atob(code.slice(4).replace(/-/g,"+").replace(/
 const posText=(t,lv)=>{if(lv===0)return"";const f=t-CUT-lv;return lv===5?"":f<.33?"mức đầu":f<.67?"mức giữa":"mức cuối"};
 const fullLv=g=>{const p=posText(g.t,g.lv);return p?`${LV[g.lv]}, ${p}`:g.lv===5?"C1 trở lên":"A0"};
 const pct=t=>Math.max(2,Math.min(98,(t-CUT)/6*100));
+const THANG=2;   // tăng lên mỗi khi đổi bậc hoặc độ khó cả ngân hàng, để không so điểm hai thang khác nhau
 function finish(){
- const r={name:S.name,date:Date.now(),ms:S.ms,ans:S.ans},g=grade(S.ans),hk="kb_hist",H=store.get(hk,{}),k=key(S.name),prev=(H[k]||[]).slice(-1)[0];
- (H[k]=H[k]||[]).push({d:r.date,t:g.t,lv:g.lv});store.set(hk,H);
+ const r={name:S.name,date:Date.now(),ms:S.ms,ans:S.ans},g=grade(S.ans),hk="kb_hist",H=store.get(hk,{}),k=key(S.name),prev=(H[k]||[]).filter(x=>x.th===THANG).slice(-1)[0];
+ (H[k]=H[k]||[]).push({d:r.date,t:g.t,lv:g.lv,th:THANG});store.set(hk,H);
  const sn=store.get("kb_seen",{});sn[k]=[...new Set([...(sn[k]||[]),...S.ans.map(a=>a[0])])];if(sn[k].length>230)sn[k]=sn[k].slice(-150);store.set("kb_seen",sn);store.del("kb_cur");
  result(r,g,prev);tone([[523,0,.12],[659,.08,.12],[784,.16,.12],[1047,.24,.35,.1]]);}
 function tags(r,g){const w=[],o=[];r.ans.slice().sort((a,b)=>diff(BANK[a[0]])-diff(BANK[b[0]])).forEach(([i,c])=>{const q=BANK[i];if(c!==0&&diff(q)<=g.t+.75&&!w.includes(q[3]))w.push(q[3])});
@@ -29,7 +30,7 @@ function result(r,g,prev){
  <section class="card">${ladder(g)}<p class="note">Kết quả tham khảo, có thể lệch một bậc.</p>${g.near!==null?`<p class="note">Sát ranh giới ${LV[Math.min(g.lv,g.near)]} và ${LV[Math.max(g.lv,g.near)]}.</p>`:""}${g.lv===5?`<p class="note">Bậc cao nhất của bài test.</p>`:""}${cmp}</section>
  <section class="card"><h2>Từng kỹ năng</h2>${skillRows(g)}<p class="note">Tham khảo, mỗi kỹ năng chỉ ${Math.min(...Object.values(g.skills).map(x=>x.n))} đến ${Math.max(...Object.values(g.skills).map(x=>x.n))} câu.${noL?" Chưa làm phần nghe.":""}</p></section>
  <section class="card"><h2>IELTS ${IELTS[g.lv]}</h2><p>Ước tính, chưa đo Nói và Viết.</p></section>
- <section class="card two-l ${tg.o.length&&tg.w.length?"b":""}">${tg.o.length?`<div><h2>Bạn làm tốt</h2><ul>${tg.o.map(x=>`<li>${esc(x)}</li>`).join("")}</ul></div>`:""}${tg.w.length?`<div><h2>Nên ôn lại</h2><ul>${tg.w.map(x=>`<li>${esc(x)}</li>`).join("")}</ul></div>`:""}</section>
+ ${tg.o.length||tg.w.length?`<section class="card two-l ${tg.o.length&&tg.w.length?"b":""}">${tg.o.length?`<div><h2>Bạn làm tốt</h2><ul>${tg.o.map(x=>`<li>${esc(x)}</li>`).join("")}</ul></div>`:""}${tg.w.length?`<div><h2>Nên ôn lại</h2><ul>${tg.w.map(x=>`<li>${esc(x)}</li>`).join("")}</ul></div>`:""}</section>`:""}
  <section class="card path"><div>Lộ trình phù hợp</div><h2>${esc(c.ten)}</h2><p>${esc(c.moTa)}</p>${c.link?`<a class="btn" href="${esc(c.link)}" target="_blank" rel="noopener">${esc(NUTLINK)}</a>`:""}</section>
  <section class="card"><h2>Gửi cho thầy Khánh</h2><div class="acts" ><button class="btn" id="cp">Sao chép</button><button class="btn sec" id="im">Lưu ảnh</button></div></section>
  <button class="btn sec shr">Rủ bạn bè</button>
