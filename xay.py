@@ -27,6 +27,7 @@ if url:
 for k,v in(('/*CSS*/',R('giao-dien.css').rstrip('\n')),('/*CAUHINH*/',R('cau-hinh.js').rstrip('\n')),('/*CHU*/',R('ung-dung/01-chu-hien-thi.js').rstrip('\n')),('/*UNGDUNG*/',app),('/*HELP*/',R('nghia-va-meo.js')),('/*FONTS*/',ff),('/*BANK*/',bank),('/*ENGINE*/',R('cham-diem.js')),('/*AUDIO*/{}',json.dumps({'check':A['check']}))):
     assert s.count(k)==1,k;s=s.replace(k,v)
 s=s.replace('/*URL*/',url).replace('<!--QR-->',q)
+assert s.count('/*LOGOZALO*/')==1;s=s.replace('/*LOGOZALO*/',b('nguon/hinh/zalo.png'))   # logo Zalo trên nút gửi kết quả
 inl='\n'.join(f'<script type="application/json" id="au-{v}" data-ok>{P[v]}</script>' for v in P)+'\n<i hidden></i>'
 def make(one,packs,wrap):
     t=s.replace('/*ONE*/',one).replace('<!--PACKS-->',packs)
