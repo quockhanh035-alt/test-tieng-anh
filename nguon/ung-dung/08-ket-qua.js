@@ -4,7 +4,7 @@ function pack(r){const nb=new TextEncoder().encode(r.name),m=Math.floor(r.date/6
  const b=[3,m>>>24&255,m>>>16&255,m>>>8&255,m&255,sec>>8,sec&255,r.ans.length];r.ans.forEach(([i,c])=>{const v=i<<3|c;b.push(v>>8,v&255)});b.push(...nb);const h=sum(b);
  return "KB2-"+btoa(String.fromCharCode(h>>8,h&255,...b)).replace(/\+/g,"-").replace(/\//g,"_").replace(/=+$/,"")}
 function unpack(code){try{const s=atob(code.slice(4).replace(/-/g,"+").replace(/_/g,"/")),a=[...s].map(c=>c.charCodeAt(0)),b=a.slice(2);
- if((a[0]<<8|a[1])!==sum(b)||![1,2,3].includes(b[0]))return null;const n=b[7],ans=[];for(let k=0;k<n;k++){const x=b[8+2*k],y=b[9+2*k];ans.push(b[0]===1?[x,y]:[(x<<8|y)>>3,y&7])}if(ans.some(x=>!BANK[x[0]]||x[1]>4))return null;
+ if((a[0]<<8|a[1])!==sum(b)||![1,2,3].includes(b[0]))return null;const n=b[7],ans=[];for(let k=0;k<n;k++){const x=b[8+2*k],y=b[9+2*k];ans.push(b[0]===1?[x,y]:[(x<<8|y)>>3,y&7])}if(ans.some(x=>!BANK[x[0]]||x[1]>5))return null;
  return {cu:b[0]<3,date:((b[1]*16777216)+(b[2]<<16)+(b[3]<<8)+b[4])*6e4,ms:(b[5]<<8|b[6])*1000,ans,name:new TextDecoder().decode(new Uint8Array(b.slice(8+2*n)))}}catch(e){return null}}
 
 /* ---------- kết quả ---------- */
@@ -16,7 +16,7 @@ function finish(){
  (H[k]=H[k]||[]).push({d:r.date,t:g.t,lv:g.lv,th:THANG});store.set(hk,H);
  const sn=store.get("kb_seen",{});sn[k]=[...new Set([...(sn[k]||[]),...S.ans.map(a=>a[0])])];if(sn[k].length>230)sn[k]=sn[k].slice(-150);store.set("kb_seen",sn);store.del("kb_cur");
  result(r,g,prev)}
-function tags(r,g){const w=[],o=[];r.ans.slice().sort((a,b)=>diff(BANK[a[0]])-diff(BANK[b[0]])).forEach(([i,c])=>{const q=BANK[i];if(c!==0&&diff(q)<=g.t+.75&&!w.includes(q[3]))w.push(q[3])});
+function tags(r,g){const w=[],o=[];r.ans.slice().sort((a,b)=>diff(BANK[a[0]])-diff(BANK[b[0]])).forEach(([i,c])=>{const q=BANK[i];if(!LADUNG(c)&&diff(q)<=g.t+.75&&!w.includes(q[3]))w.push(q[3])});
  r.ans.slice().sort((a,b)=>diff(BANK[b[0]])-diff(BANK[a[0]])).forEach(([i,c])=>{const q=BANK[i];if(c===0&&!o.includes(q[3])&&!w.includes(q[3]))o.push(q[3])});return{w:w.slice(0,4),o:o.slice(0,4)}}
 /* mỗi kỹ năng một màu, một hình: dùng chung cho trang kết quả và ảnh */
 const KN={g:{c:"#2F74D0",n:"#DCE9FA",p:"M4 20l1-4.5L16 4.5l3.5 3.5L8.5 19z"},v:{c:"#C9610A",n:"#FCE6D2",p:"M4 9h10v11H4zM9 5.5V4h11v11h-2.5"},l:{c:"#8348C9",n:"#ECE0F9",p:"M4 14v-2a8 8 0 0 1 16 0v2M4 14h3.5v6H4zM20 14h-3.5v6H20z"},r:{c:"#12855A",n:"#D5F2E5",p:"M12 6.5C10 5 7 4.5 3.5 4.5v14c3.5 0 6.5.5 8.5 2 2-1.5 5-2 8.5-2v-14C17 4.5 14 5 12 6.5zM12 6.5v14"}};
@@ -25,7 +25,7 @@ const ladder=g=>`<div class="lad">${LV.map((l,k)=>`<span style="--lc:${LC[k]}"><
 function result(r,g,prev){
  const c=COURSES[LV[g.lv]],tg=tags(r,g),noL=!g.skills.l,code=pack(r);let cmp="";
  if(prev){const d=g.t-prev.t;cmp=`<p style="margin-top:10px">Lần trước (${dstr(prev.d)}): <b>${LV[prev.lv]}</b>, lần này: <b>${LV[g.lv]}</b>. ${Math.abs(d)<.4?"Hai lần gần như ngang nhau.":d>0?"Lần này cao hơn.":"Lần này thấp hơn."}</p>`}
- let run=0,best=0;r.ans.forEach(a=>{run=a[1]===0?run+1:0;best=Math.max(best,run)});const ok=r.ans.filter(a=>a[1]===0).length,sec=Math.round(r.ms/1000);
+ let run=0,best=0;r.ans.forEach(a=>{run=LADUNG(a[1])?run+1:0;best=Math.max(best,run)});const ok=r.ans.filter(a=>LADUNG(a[1])).length,sec=Math.round(r.ms/1000);
  const TAY=matchMedia("(pointer:coarse)").matches,SHR=!!navigator.share&&TAY,MO=!!ZALO&&(TAY||!/zaloapp\.com/.test(ZALO)); /* SHR: bảng chia sẻ của điện thoại. MO: mở thẳng Zalo thầy; link mã QR mở trên máy tính chỉ ra trang chủ Zalo nên ẩn */
  $("#res").innerHTML=`<div class="top"><div class="brand">Thầy Khánh IELTS</div></div><div class="ti"><h1>Kết quả của ${esc(r.name)}</h1></div><div class="bw"></div><div class="cards">
  <div class="st"><div class="wait">Đúng<b>0</b></div><div class="wait">Combo<b>x0</b></div><div class="wait">Thời gian<b>0:00</b></div></div>

@@ -4,9 +4,11 @@ const GRID=[];for(let t=-.6;t<=6.8;t+=.05)GRID.push(t);
 const diff=q=>q[1]+q[2];
 const GUESS={gap:.2,pic:.2,q:.2,ord:.04,dic:.04,drag:.06,mat:.06,err:.14};      // khả năng đoán mò theo dạng bài
 const pOK=(t,b,c=.2)=>c+(.97-c)/(1+Math.exp(-1.9*(t-b)));                        // .97: vẫn có thể bấm nhầm
-function estimate(ans,mean,sd){                              // ans: [[số câu, lựa chọn]], lựa chọn 0 = đúng
+/* lựa chọn: 0 = đúng, 1 đến 3 = sai, 4 = bỏ qua, 5 = câu sắp xếp đúng ở lượt xem lại. Số 5 vẫn là đúng với học sinh, nhưng bộ chấm tính nửa đúng nửa sai để bậc không bị đẩy cao. */
+const LADUNG=c=>c===0||c===5;
+function estimate(ans,mean,sd){                              // ans: [[số câu, lựa chọn]]
   let w=GRID.map(t=>-((t-mean)**2)/(2*sd*sd));
-  for(const [i,c] of ans){const b=diff(BANK[i]),g=GUESS[BANK[i][4]];w=w.map((x,k)=>{const p=pOK(GRID[k],b,g);return x+Math.log(c===0?p:1-p)})}
+  for(const [i,c] of ans){const b=diff(BANK[i]),g=GUESS[BANK[i][4]];w=w.map((x,k)=>{const p=pOK(GRID[k],b,g);return x+(c===5?(Math.log(p)+Math.log(1-p))/2:Math.log(c===0?p:1-p))})}
   const m=Math.max(...w);w=w.map(x=>Math.exp(x-m));const s=w.reduce((a,b)=>a+b,0);w=w.map(x=>x/s);
   const t=w.reduce((a,x,k)=>a+x*GRID[k],0), pl=[0,0,0,0,0,0];
   w.forEach((x,k)=>pl[lvOf(GRID[k])]+=x);
@@ -15,7 +17,7 @@ function estimate(ans,mean,sd){                              // ans: [[số câu
 const lvOf=t=>Math.max(0,Math.min(5,Math.floor(t-CUT)));
 function grade(ans){
   const e=estimate(ans,2.8,2), lv=lvOf(e.t), skills={};
-  for(const s of SKILLS){const a=ans.filter(x=>BANK[x[0]][0]===s);if(a.length>=3){const x=estimate(a,e.t,.6);skills[s]={t:x.t,lv:lvOf(x.t),n:a.length,ok:a.filter(y=>y[1]===0).length}}}
+  for(const s of SKILLS){const a=ans.filter(x=>BANK[x[0]][0]===s);if(a.length>=3){const x=estimate(a,e.t,.6);skills[s]={t:x.t,lv:lvOf(x.t),n:a.length,ok:a.filter(y=>LADUNG(y[1])).length}}}
   let near=null;e.pl.forEach((p,k)=>{if(k!==lv&&p>=.25&&(near===null||p>e.pl[near]))near=k});
   return {t:e.t,lv,near,skills};
 }

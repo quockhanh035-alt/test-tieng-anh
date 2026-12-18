@@ -90,7 +90,7 @@ python3 cong-cu/chup-man-hinh.py iphone-max     # ảnh 13 màn hình vào kiem-
 2. Đáp án đúng luôn đứng đầu danh sách; trang tự xáo trộn.
 3. Khi làm bài không được phải cuộn, trên mọi cỡ máy.
 4. Bảng đen cùng một cỡ, một vị trí ở mọi câu. Chọn từ thì chữ trong câu không được nhảy.
-5. Đúng hoặc sai hiện ngay sau khi bấm Kiểm tra.
+5. Đúng hoặc sai hiện ngay. Dạng chọn một đáp án: chạm là chấm, không có nút Kiểm tra. Ghép cặp: xong là chấm. Sắp xếp, kéo từ, chạm chỗ sai: có nút Kiểm tra (từ trong câu quá nhỏ, dễ chạm nhầm).
 6. Không dùng hình, âm thanh hay nhân vật của Duolingo hoặc thương hiệu khác.
 7. Mã kết quả có tên học sinh: chỉ để trong `ma-hoc-sinh/` (không lên GitHub), không chép tên ra báo cáo.
 8. Kho này công khai: không để mật khẩu, dữ liệu học sinh, kế hoạch kinh doanh. Không gửi học sinh link có `#giaovien`.
@@ -101,6 +101,8 @@ Thoáng, ít chữ, ít màu: xanh aqua #85CED1, xanh đậm #0B3338, vàng #FFD
 ## Bài học cũ
 - Tiếng có hai đường độc lập trong `03-am-thanh.js`: thẻ audio (iPhone dùng trước cho câu nghe) và Web Audio (hiệu ứng, Android dùng trước). Đừng tin `state==="running"`: Safari có lúc báo vậy mà câm, phải xem đồng hồ có chạy. Thẻ audio phải được phát trong cú chạm đầu thì sau này mới tự phát được. Sửa tiếng thì chạy `kiem-tra/tieng.py`. Học sinh mất tiếng: gửi link kèm `#tieng` để khám. Không nhét âm thanh vào mã chính, vì nút Bắt đầu sẽ chết nhiều giây trên mạng chậm.
 - Hiệu ứng: gọi `keu("tên", combo)` trong `03-bo-tieng.js`, không tự tạo tiếng ở chỗ khác. Sửa tiếng xong chạy `cong-cu/do-tieng.py ghi` để cân độ to, rồi `kiem-tra/tieng.py`. Bộ vang chỉ tạo một lần, tạo mỗi tiếng một bộ thì hết bộ nhớ.
+- Nút Kiểm tra, Tiếp tục không có tiếng riêng, để chuỗi combo liền tai.
+- Câu sắp xếp lệch chỗ đúng một từ: cho xem lại một lượt, giữ combo, ghi lựa chọn số 5, bộ chấm tính nửa điểm. Tính đủ điểm thì số học sinh bị báo cao bậc tăng từ 9% lên 15% (mô phỏng).
 - Đo "chữ không nhảy" và "không cuộn" bằng bộ kiểm tra, đừng tin mắt.
 - Không có iPhone thật để thử. Nói rõ điều này khi báo cáo thay đổi về cảm ứng, âm thanh hoặc mép màn hình.
 - Độ khó hiện là ước lượng, chưa hiệu chỉnh bằng học sinh thật. Giám khảo AI giúp bắt câu sai bậc, không thay được người thật.

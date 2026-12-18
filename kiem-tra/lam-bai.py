@@ -50,7 +50,10 @@ async def main():
                     for x in range(5):
                         await tap(f'[data-k=L{x}]');await tap(f'[data-k=R{x}]')
                     await p.wait_for_timeout(260)
-                if k!='mat':
+                if k in('gap','pic','q'):
+                    sc=await f.evaluate('[document.querySelector("#stage").scrollTop,scrollY]')
+                    if sc!=[0,0]:LOI+=1;print('  CUỘN',i,sc)
+                elif k!='mat':
                     sc=await f.evaluate('[document.querySelector("#stage").scrollTop,scrollY]')
                     if sc!=[0,0]:LOI+=1;print('  CUỘN',i,sc)
                     if not await f.evaluate("!document.querySelector('#go').disabled"):
