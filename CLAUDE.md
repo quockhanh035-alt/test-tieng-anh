@@ -85,6 +85,10 @@ python3 kiem-tra/tat-ca.py              # đủ 11 cỡ máy, bắt buộc trư�
 python3 cong-cu/chup-man-hinh.py iphone-max     # ảnh 13 màn hình vào kiem-tra/anh/
 ```
 
+## Khi sửa mã (cả trưởng nhóm lẫn agent)
+- Làm cách đơn giản nhất đủ giải quyết việc, không thêm thứ thầy chưa yêu cầu, nhưng giữ các lớp phòng lỗi iPhone.
+- Chỉ sửa đúng chỗ cần. Thấy lỗi khác thì báo, không tiện tay sửa.
+
 ## Luật không được phá
 1. **Không đổi thứ tự, không xóa câu cũ.** Câu mới chỉ thêm vào CUỐI ngân hàng. Mã kết quả ghi số thứ tự câu, đổi là mã cũ đọc sai. Câu hỏng thì sửa lỗi tại chỗ.
 2. Đáp án đúng luôn đứng đầu danh sách; trang tự xáo trộn.
