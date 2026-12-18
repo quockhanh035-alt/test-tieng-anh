@@ -878,7 +878,7 @@ const SILENT=(()=>{const n=800,u=new Uint8Array(44+n),d=new DataView(u.buffer),w
 /* cham = true: đang ở trong cú chạm của học sinh, lúc duy nhất iPhone cho tạo bộ phát mới và mở khóa thẻ audio */
 function wake(cham){try{const now=Date.now();
  if(cham&&ac){if(ac.state==="running"){const t=ac.currentTime;if(nhip&&now-nhip.at>500&&t===nhip.t)stale=true;nhip={t,at:now}}
-  if(ac.state==="closed"||ac.state==="interrupted"||now-born>12e4)stale=true;
+  if(ac.state==="closed"||ac.state==="interrupted"||now-born>12e4&&now>huDen)stale=true;
   if(stale&&!node){const o=ac;ac=null;try{const p=o.close();if(p&&p.catch)p.catch(()=>{})}catch(e){}}}
  if(!ac){try{if(navigator.audioSession)navigator.audioSession.type="playback"}catch(e){}
   const c=new (window.AudioContext||window.webkitAudioContext)();ac=c;stale=false;born=now;nhip=null;c.onstatechange=()=>{if(c===ac&&c.state==="interrupted"){stale=true;if(node)stopAudio()}}}
@@ -922,17 +922,16 @@ function stopAudio(){turn++;if(node){const n=node;node=null;try{n.stop()}catch(e
 /* GIOT(ctx, ra, luc, t, n): luc = thời điểm (khóa của TO), t = lúc kêu theo đồng hồ ctx, n = combo thứ mấy. Chỉnh độ to: chạy cong-cu/do-tieng.py ghi */
 const GIOT=(()=>{
  const not=s=>523.25*2**(s/12);   // s = số nửa cung tính từ nốt Đô
- const TANG=[0,2,4,5];            // mỗi chặng 5 câu: cả bài nâng giọng lên
- /* combo 1 đến 4: hợp âm căng dần, dừng ở chỗ "chưa xong"; mốc 5 giải quyết về hợp âm chủ, nên nghe đã */
- const NAC=[[0,7],[0,5,9],[4,7,12],[7,11,14,19]],CHU=[12,16,19,24],MOC=[[CHU],[[11,14,19,23],CHU],[[9,12,17,21],[11,14,19,23],CHU]];
- const TO=/*TO*/{bam:0.5,vao:0.52,muc:0.75,canh:0.99,cham:1.01,tha:0.48,cap:1.14,nham:0.63,dung:0.65,moc:0.36,sai:0.68,ketqua:0.43,moi:0.54}/*HET*/;
+ /* Combo 1 đến 4: bản thầy thích, leo từng nốt. Từ 6 trở đi: hợp âm căng dần rồi giải quyết ở mốc 10, 15, 20; mỗi chặng 5 câu nâng giọng thêm. */
+ const LEO=[0,2,4,7,9,12],TANG=[0,2,4,5,7,9,9],NAC=[[0,7],[0,5,9],[4,7,12],[7,11,14,19]],CHU=[12,16,19,24],MOC=[[CHU],[[11,14,19,23],CHU],[[9,12,17,21],[11,14,19,23],CHU]];
+ const TO=/*TO*/{bam:0.5,vao:0.52,muc:0.75,canh:0.98,cham:1.02,tha:0.48,cap:1.14,nham:0.64,dung:0.66,moc:0.44,sai:0.67,ketqua:0.44,bac:0.72,moi:0.54}/*HET*/;
  const kho=new WeakMap(),phong=new WeakMap();   // phong: một bộ vang dùng chung cho mọi tiếng, tạo mỗi tiếng một bộ thì hết bộ nhớ
  /* tiếng gió và tiếng vang: tính một lần cho mỗi bộ phát */
- function vat(c){let v=kho.get(c);if(v)return v;const s=c.sampleRate,m=Math.round(s*.4),gio=c.createBuffer(1,s>>1,s),vang=c.createBuffer(2,m,s);let x=7;const r=()=>(x=x*16807%2147483647)/1073741823-1;
+ function vat(c){let v=kho.get(c);if(v)return v;const s=c.sampleRate,m=Math.round(s*.45),gio=c.createBuffer(1,s>>1,s),vang=c.createBuffer(2,m,s);let x=7;const r=()=>(x=x*16807%2147483647)/1073741823-1;
   const d=gio.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=r();for(let k=0;k<2;k++){const e=vang.getChannelData(k);let y=0;for(let i=0;i<m;i++){y+=(r()-y)*.45;e[i]=y*Math.exp(-i/s*11)}}
   v={gio,vang};kho.set(c,v);return v}
  return Object.assign((c,ra,luc,t,n=1)=>{
-  const V=vat(c),g=c.createGain();g.gain.value=(TO[luc]||1)*(luc==="dung"?[1,.9,.92,.84][(n-1)%5]:luc==="moc"&&n%10===0?1.1:1);g.connect(ra);let cv=phong.get(ra);if(!cv){const u=c.createGain();cv=c.createConvolver();cv.buffer=V.vang;u.gain.value=.32;cv.connect(u).connect(ra);phong.set(ra,cv)}g.connect(cv);
+  const V=vat(c),g=c.createGain();g.gain.value=(TO[luc]||1)*(luc==="dung"?n<5?1:[1,.9,.92,.84][(n-1)%5]:1);g.connect(ra);let cv=phong.get(ra);if(!cv){const u=c.createGain();cv=c.createConvolver();cv.buffer=V.vang;u.gain.value=.35;cv.connect(u).connect(ra);phong.set(ra,cv)}g.connect(cv);
   const bao=(at,len,v,att)=>{const e=c.createGain(),b=t+at;e.gain.setValueAtTime(0,b);e.gain.linearRampToValueAtTime(v,b+att);e.gain.exponentialRampToValueAtTime(v*.004,b+Math.max(len,att+.01));e.gain.linearRampToValueAtTime(0,b+Math.max(len,att+.01)+.01);e.connect(g);return e};
   const keo=(kieu,tu,den,nhanh,at,len,v,att=.004)=>{const s=c.createOscillator(),b=t+at;s.type=kieu;s.frequency.setValueAtTime(tu,b);s.frequency.exponentialRampToValueAtTime(den,b+nhanh);s.connect(bao(at,len,v,att));s.start(b);s.stop(b+len+.04)};
   const gio=(tu,den,at,len,v,att=.002,q=1)=>{const s=c.createBufferSource(),l=c.createBiquadFilter(),b=t+at;s.buffer=V.gio;s.loop=true;l.type="bandpass";l.Q.value=q;l.frequency.setValueAtTime(tu,b);l.frequency.exponentialRampToValueAtTime(den,b+len);s.connect(l).connect(bao(at,len,v,att));s.start(b,at*3%.4);s.stop(b+len+.04)};
@@ -940,7 +939,13 @@ const GIOT=(()=>{
   const em=(f,at,len,v)=>keo("sine",f,f,.01,at,len,v,.03);
   const lanh=(f,at,v)=>{keo("sine",f*.8,f,.02,at,.16,v*.2,.002);keo("sine",f*2,f*2,.01,at,.05,v*.05,.002)};   // bọt nhỏ lấp lánh
   const bup=(at,v)=>{keo("sine",330,88,.09,at,.2,v*.5,.002);keo("triangle",520,170,.06,at,.09,v*.22,.002);gio(1800,900,at,.012,v*.3,.001)};   // cú nảy trầm, loa điện thoại vẫn ra được
-  const k=TANG[Math.min(3,Math.floor((n-1)/5))];
+  /* chuông: hai sóng lệch nhau một chút cho óng, ngân dài */
+  const chuong=(f,at,len,v)=>{keo("sine",f,f,.01,at,len,v*.3,.003);keo("sine",f*1.004,f*1.004,.01,at,len*.9,v*.22,.003);keo("sine",f*2,f*2,.01,at,len*.6,v*.12,.002);keo("sine",f*3,f*3,.01,at,len*.3,v*.05,.002)};
+  /* cú nổ của mốc combo: nảy trầm, hợp âm chuông ngân, bọt bay lên rồi vọng lại, hai giọt chốt */
+  const no=(at,H,k)=>{bup(at,1.7);gio(2600,8000,at,.5,.3,.003,.7);H.forEach((s,i)=>{giot(not(s+k),at+i*.012,.8,.5);chuong(not(s+k),at+i*.012,2.3,.62)});em(not(k),at,1.5,.2);
+   [24,28,31,36,31,36,40].forEach((s,i)=>{const f=not(Math.min(44,s+k));lanh(f,at+.16+i*.07,1-.06*i);lanh(f,at+.72+i*.07,.5-.04*i)});
+   giot(not(H[2]+k),at+.42,.75,.5);giot(not(H[3]+k),at+.56,.85,.9);chuong(not(H[3]+k),at+.56,1.7,.4)};
+  const chang=Math.max(0,Math.floor((n-1)/5)-1),k=TANG[Math.min(TANG.length-1,chang)],j=(n-1)%5;
   ({bam(){giot(not(0),0);giot(not(4),.075);giot(not(12),.15,1.1,.3)},
    vao(){giot(not(7),0);giot(not(12),.08,1,.2);giot(not(16),.16,1,.35);bup(.16,.5)},
    muc(){giot(not(7),0,1,.16)},
@@ -950,28 +955,31 @@ const GIOT=(()=>{
    cap(){giot(not([0,4,7,12,16][n-1]),0,.9,.2);lanh(not([12,16,19,24,28][n-1]),.05,.5)},
    nham(){keo("sine",440,349,.12,0,.16,.5);keo("triangle",440,349,.12,0,.12,.14)},
    sai(){keo("sine",466,392,.16,0,.16,.5);keo("triangle",466,392,.12,0,.12,.12);keo("sine",370,294,.28,.15,.28,.5);keo("triangle",370,294,.22,.15,.22,.16)},
-   dung(){const j=(n-1)%5,A=NAC[j]||NAC[3],d=[.075,.055,.052,.042][j]||.042,z=(A.length-1)*d;
+   bac(){giot(not([0,4,7,12,16,19][n]),0,.9,.24);em(not([0,4,7,12,16,19][n]),.01,.4,.08)},
+   dung(){
+    if(n<5){const a=not(LEO[j]),b=not(LEO[j+2]);giot(a,0,.9);giot(b,.08,1.1,.3);em(b,.09,.4,.1);return}
+    const A=NAC[j],d=[.075,.055,.052,.042][j],z=(A.length-1)*d;
     A.forEach((s,i)=>giot(not(s+k),i*d,.8+.1*i,i===A.length-1?.34:.16));em(not(A[A.length-1]+k),z,.4,.1);bup(z,.3+.17*j);
     for(let i=0;i<j*2;i++)lanh(not(A[i%A.length]+12+(i>=A.length?12:0)+k),z+.06+i*.038,.5+.1*j);
     if(j===3)gio(500,3600,0,.34,.2,.24,1.6)},
-   /* mốc 5, 10, 15: lao lên, nổ "bùm" vào hợp âm sáng, bọt bay lên rồi vọng lại. Mốc càng cao càng nhiều nhịp. */
-   moc(){const M=MOC[Math.min(2,Math.floor(n/5)-1)],Z=.15,B=.17;[0,4,7,12].forEach((s,i)=>giot(not(s+k),i*.036,.6+.1*i,.1));gio(500,5200,0,.17,.5,.14,1.2);
-    M.forEach((H,h)=>{const at=Z+h*B,cuoi=h===M.length-1;bup(at,cuoi?1.5:1);H.forEach((s,i)=>{giot(not(s+k),at+i*.011,cuoi?.8:.6,cuoi?.75:.22);if(cuoi)em(not(s+k),at+.02,1,.07)})});
-    const at=Z+(M.length-1)*B;gio(2600,7500,at,.4,.22,.004,.7);em(not(k),at,.9,.16);
-    [24,28,31,36,31,36,40].forEach((s,i)=>{lanh(not(s+k-(s>36?4:0)),at+.1+i*.05,1-.07*i);lanh(not(s+k-(s>36?4:0)),at+.42+i*.05,.42-.04*i)})},
-   ketqua(){[0,4,2,7,4,9,7,12,9,16].forEach((s,i)=>giot(not(s),i*.075*(1-i*.02),.5+.05*i,.14));bup(.74,1.1);[-12,0,4,7,12,16].forEach((s,i)=>{giot(not(s),.74+i*.014,.62,.9);em(not(s),.76,1.5,.06)});[24,28,31,36].forEach((s,i)=>{lanh(not(s),.9+i*.06,.9);lanh(not(s),1.22+i*.06,.4)})},
-   moi(){giot(not(9),0,.9);giot(not(14),.09,.9);giot(not(19),.18,.8,.28);lanh(not(26),.26,.6)}})[luc]()},{LUC:["bam","vao","muc","canh","cham","tha","cap","nham","dung","moc","sai","ketqua","moi"]})})();
+   /* trước cú nổ có một nhịp lặng rất ngắn để cú nổ bật lên */
+   moc(){if(n<10){LEO.forEach((s,i)=>giot(not(s),i*.05,.45+.06*i,.11));no(.34,CHU,0);return}
+    const M=MOC[Math.min(2,chang)],B=.19;[0,4,7,12].forEach((s,i)=>giot(not(s+k),i*.042,.45+.08*i,.1));gio(500,5200,0,.18,.4,.14,1.2);
+    M.forEach((H,h)=>{const at=.22+h*B;if(h===M.length-1)no(at,H,k);else{bup(at,1);H.forEach((s,i)=>giot(not(s+k),at+i*.01,.6,.2))}})},
+   /* bậc đã đếm xong từng nốt, đây là hợp âm chốt */
+   ketqua(){bup(0,1.5);[-12,0,4,7,12,16,19].forEach((s,i)=>{giot(not(s),i*.03,.6,.8);chuong(not(s),i*.03,2.6,.4)});[24,28,31,36].forEach((s,i)=>{lanh(not(s),.35+i*.11,.8);lanh(not(s),.95+i*.11,.35)})},
+   moi(){giot(not(9),0,.9);giot(not(14),.09,.9);giot(not(19),.18,.8,.28);lanh(not(26),.26,.6)}})[luc]()},{LUC:["bac","bam","vao","muc","canh","cham","tha","cap","nham","dung","moc","sai","ketqua","moi"]})})();
 /* ---------- phát hiệu ứng trong app ---------- */
-let huBat=store.get("kb_hu",true)!==false,huRa=null;
+let huBat=store.get("kb_hu",true)!==false,huRa=null,huDen=0;   // huDen: lúc đuôi vang gần nhất tắt hẳn
 /* đang đọc câu nghe thì im lặng hoàn toàn */
 const dangDoc=()=>!!document.querySelector(".spk.play");
-function keu(luc,n){if(!huBat||dangDoc())return;try{wake();const c=ac,t=Date.now(),f=()=>{
-  if(!huRa||huRa.context!==c){const g=c.createGain(),e=c.createDynamicsCompressor();e.threshold.value=-8;e.ratio.value=8;e.attack.value=.002;e.release.value=.12;g.connect(e).connect(c.destination);huRa=g}
-  GIOT(c,huRa,luc,c.currentTime+.005,n)};
+function keu(luc,n){if(!huBat||document.hidden||dangDoc())return;try{wake();const c=ac,t=Date.now(),f=()=>{
+  if(!huRa||huRa.context!==c){const g=c.createGain(),e=c.createDynamicsCompressor();e.threshold.value=-4;e.ratio.value=12;e.attack.value=.002;e.release.value=.12;g.connect(e).connect(c.destination);huRa=g}
+  GIOT(c,huRa,luc,c.currentTime+.005,n);huDen=Math.max(huDen,t+(luc==="moc"||luc==="ketqua"?3200:700))};
  /* bộ phát chưa chạy: đợi tối đa 0,4 giây rồi bỏ, không để dồn lại rồi kêu một lúc */
  if(c.state==="running")f();else c.resume().then(()=>{if(c===ac&&Date.now()-t<400&&!dangDoc())f()}).catch(()=>{})}catch(e){}}
-/* tắt nhanh phần đuôi còn vang, gọi trước khi đọc câu nghe */
-function imHu(){const g=huRa;huRa=null;if(g)try{g.gain.setTargetAtTime(0,g.context.currentTime,.015);setTimeout(()=>g.disconnect(),300)}catch(e){}}
+/* cho phần đuôi còn vang lịm dần trong khoảng 0,3 giây, gọi trước khi đọc câu nghe */
+function imHu(){const g=huRa;huRa=null;if(g)try{g.gain.setTargetAtTime(0,g.context.currentTime,.08);setTimeout(()=>g.disconnect(),700)}catch(e){}}
 /* ---------- bố cục trang làm bài: a, b hoặc c ---------- */
 const QS=new URLSearchParams(location.search),DEMO=QS.has("chon");
 let LAY=/^[abc]$/.test(QS.get("bc"))?QS.get("bc"):DEMO&&store.get("kb_lay")||"a",SAMPLE=false;   // SAMPLE: đang xem câu mẫu, không tính là bài làm
@@ -1129,7 +1137,7 @@ $("#quiz").addEventListener("touchmove",e=>{if(innerHeight>460&&e.cancelable)e.p
 const HEAR=`<div class="hear"><button class="spk" aria-label="Nghe">${SPK}</button><div><div class="lf"></div><button id="nol" type="button"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8v4h3l4 3.4V4.6L6 8z" fill="currentColor"/><path d="M13.5 8l4 4M17.5 8l-4 4"/></svg>Không nghe được</button></div></div>`;
 function speaker(w){const sp=w.querySelector(".spk"),lf=w.querySelector(".lf"),my=cur,upd=()=>{const r=3-my.plays;lf.textContent=my.plays===0?"Bấm để nghe":r?`Còn ${r} lần nghe`:"Hết lượt nghe";sp.disabled=r<=0&&phase==="ask"};
  const go=()=>{if(my.plays>=3&&phase==="ask")return;play(my.i,sp).then(ok=>{if(ok&&phase==="ask"){my.plays++;keep()}if(sp.isConnected)upd()}).catch(()=>{sp.classList.remove("play");if(sp.isConnected){upd();lf.textContent="Chưa tải được tiếng, bấm để thử lại"}});if(!AUDIO[my.i])lf.textContent="Đang tải tiếng…"};
- sp.onclick=()=>{if(!sp.classList.contains("play"))go()};upd();if(my.plays===0)setTimeout(()=>{if(sp.isConnected&&cur===my&&phase==="ask"&&!sp.classList.contains("play")&&my.plays===0&&!document.querySelector("dialog[open]"))go()},250)}
+ sp.onclick=()=>{if(!sp.classList.contains("play"))go()};upd();if(my.plays===0)imHu();if(my.plays===0)setTimeout(()=>{if(sp.isConnected&&cur===my&&phase==="ask"&&!sp.classList.contains("play")&&my.plays===0&&!document.querySelector("dialog[open]"))go()},250)}
 
 /* 1. chọn đáp án (điền từ, chọn hình, đọc, nghe) */
 function choiceQ(q,w,work){const [s,,,,k,stem,op,body]=q;let sel=null;
@@ -1264,7 +1272,7 @@ function finish(){
  const r={name:S.name,date:Date.now(),ms:S.ms,ans:S.ans},g=grade(S.ans),hk="kb_hist",H=store.get(hk,{}),k=key(S.name),prev=(H[k]||[]).filter(x=>x.th===THANG).slice(-1)[0];
  (H[k]=H[k]||[]).push({d:r.date,t:g.t,lv:g.lv,th:THANG});store.set(hk,H);
  const sn=store.get("kb_seen",{});sn[k]=[...new Set([...(sn[k]||[]),...S.ans.map(a=>a[0])])];if(sn[k].length>230)sn[k]=sn[k].slice(-150);store.set("kb_seen",sn);store.del("kb_cur");
- result(r,g,prev);keu("ketqua");}
+ result(r,g,prev)}
 function tags(r,g){const w=[],o=[];r.ans.slice().sort((a,b)=>diff(BANK[a[0]])-diff(BANK[b[0]])).forEach(([i,c])=>{const q=BANK[i];if(c!==0&&diff(q)<=g.t+.75&&!w.includes(q[3]))w.push(q[3])});
  r.ans.slice().sort((a,b)=>diff(BANK[b[0]])-diff(BANK[a[0]])).forEach(([i,c])=>{const q=BANK[i];if(c===0&&!o.includes(q[3])&&!w.includes(q[3]))o.push(q[3])});return{w:w.slice(0,4),o:o.slice(0,4)}}
 /* mỗi kỹ năng một màu, một hình: dùng chung cho trang kết quả và ảnh */
@@ -1300,14 +1308,20 @@ async function copy(t,m){let ok=false;try{await navigator.clipboard.writeText(t)
 /* kết quả hiện dần: bậc, ba ô đếm số, rồi chữ Bạn chạy tới điểm của học sinh */
 const LC=["#B9DADC","#8FE0B0","#FFD45E","#FF9A3C","#E5194B","#7A2BF0"];
 function anim(ms,fn,end){if(CALM){fn(1);end&&end();return}const t=performance.now();(function f(){const p=Math.min(1,(performance.now()-t)/ms);fn(1-(1-p)**3);p<1?requestAnimationFrame(f):end&&end()})()}
-function reveal(g,ok,n,best,sec){const lv=$("#res .lvl"),box=[...document.querySelectorAll("#res .st div")],say=[v=>Math.round(ok*v)+"/"+n,v=>"x"+Math.round(best*v),v=>{const s=Math.round(sec*v);return Math.floor(s/60)+":"+String(s%60).padStart(2,"0")}],rb=$("#res .bw"),can=$("#res .can");let tiles=false,wait=null;can.classList.add("off");
- let last=-1;anim(CALM?0:700,v=>{const k=Math.min(g.lv,Math.floor(v*(g.lv+.999)));if(k!==last){last=k;lv.textContent=LV[k];lv.classList.remove("pp");void lv.offsetWidth;lv.classList.add("pp")}},()=>{lv.textContent=LV[g.lv];can.classList.remove("off");rb.classList.add("ok");confetti();rung([30,50,30,50,90]);const r=rb.getBoundingClientRect();emit(r.left+r.width/2,r.top+r.height*.45,40,{a0:0,a1:6.283,v:230,T:700,c:PAL[1],s:12,star:true})});
- const go=i=>{if(i>2){tiles=true;wait&&wait();return}const e=box[i],b=e.querySelector("b");e.classList.remove("wait");e.classList.add("run");anim(380,v=>b.textContent=say[i](v),()=>{e.classList.remove("run");e.classList.add("fin");const r=e.getBoundingClientRect();emit(r.left+r.width/2,r.top+r.height/2,16,{a0:0,a1:6.283,v:90,T:520,c:PAL[i===0?1:i===1?2:0],star:true});keu("cap",i+1);go(i+1)})};setTimeout(()=>go(0),CALM?0:760);
+function reveal(g,ok,n,best,sec){const lv=$("#res .lvl"),box=[...document.querySelectorAll("#res .st div")],say=[v=>Math.round(ok*v)+"/"+n,v=>"x"+Math.round(best*v),v=>{const s=Math.round(sec*v);return Math.floor(s/60)+":"+String(s%60).padStart(2,"0")}],rb=$("#res .bw"),can=$("#res .can");can.classList.add("off");
+ /* mỗi lúc chỉ một thứ chạy: bậc, từng ô số, thang bậc, từng kỹ năng. Việc xong mới tới việc sau, nên các tiếng không chồng lên nhau. */
+ const cho=(ms,f)=>CALM?f():setTimeout(f,ms),kt=(l,n)=>CALM||keu(l,n),hang=[];let ban=true;
+ const tiep=()=>{if(!rb.isConnected)return;const j=hang.shift();ban=!!j;if(j)j(nghi=>cho(nghi,tiep))},xep=j=>{hang.push(j);if(!ban)tiep()};
+ const no=(e,y,n,o)=>{const r=e.getBoundingClientRect();emit(r.left+r.width/2,r.top+r.height*y,n,{a0:0,a1:6.283,star:true,...o})};
+ lv.textContent=LV[0];
+ const buoc=k=>{if(!rb.isConnected)return;if(k>g.lv){can.classList.remove("off");rb.classList.add("ok");confetti();keu("ketqua");rung([30,50,30,50,90]);no(rb,.45,40,{v:230,T:700,c:PAL[1],s:12});return cho(1300,tiep)}
+  lv.textContent=LV[k];lv.classList.remove("pp");void lv.offsetWidth;lv.classList.add("pp");kt("bac",k);cho(k===g.lv?420:330,()=>buoc(k+1))};cho(350,()=>buoc(0));
+ box.forEach((e,i)=>hang.push(xong=>{const b=e.querySelector("b");e.classList.remove("wait");e.classList.add("run");anim(600,v=>b.textContent=say[i](v),()=>{e.classList.remove("run");e.classList.add("fin");no(e,.5,16,{v:90,T:520,c:PAL[i===0?1:i===1?2:0]});kt("cap",i+1);xong(380)})}));
  const lad=$("#res .lad"),pin=lad.querySelector(".pin"),sg=[...lad.querySelectorAll("span i")],nm=[...lad.querySelectorAll("em")],end=pct(g.t),put=x=>{const k=Math.min(5,Math.floor(x/100*6));pin.style.left=`clamp(26px,${x}%,calc(100% - 26px))`;pin.style.background=k?["","#12804A","#8A5A00","#B34700","#E5194B","#7A2BF0"][k]:"";sg.forEach((e,i)=>e.style.setProperty("--p",Math.max(0,Math.min(1,x/100*6-i))));nm.forEach((e,i)=>e.classList.toggle("f",i===k))};
  const sk=[...document.querySelectorAll("#res .sk i")],wd=sk.map(e=>e.style.width);sk.forEach(e=>e.style.width="0");put(0);
  const see=(e,fn)=>{if(CALM||!window.IntersectionObserver)return fn();const o=new IntersectionObserver(x=>{if(x.some(y=>y.isIntersecting)){o.disconnect();fn()}},{threshold:.6});o.observe(e)};
- see(lad,()=>{const f=()=>anim(500+g.lv*230,v=>put(end*v),()=>{put(end);pin.classList.add("end");const r=pin.getBoundingClientRect();emit(r.left+r.width/2,r.top+r.height/2,26,{a0:0,a1:6.283,v:130,T:620,c:PAL[TIER(0)],star:true,s:11});keu("vao")});tiles?f():wait=f});
- sk.forEach((e,i)=>see(e.parentNode,()=>setTimeout(()=>e.style.width=wd[i],i*90)))}
+ see(lad,()=>xep(xong=>anim(700+g.lv*300,v=>put(end*v),()=>{put(end);pin.classList.add("end");no(pin,.5,26,{v:130,T:620,c:PAL[TIER(0)],s:11});kt("vao");xong(800)})));
+ if(sk[0])see(sk[0].parentNode,()=>sk.forEach((e,i)=>xep(xong=>{e.style.width=wd[i];cho(420,()=>{kt("cap",i+1);xong(300)})})))}
 function confetti(){if(matchMedia("(prefers-reduced-motion:reduce)").matches)return;const c=["#FFD978","#fff","#17474C","#F59CA6"];for(let i=0;i<48;i++){const e=document.createElement("i");e.className="cf";e.style.cssText=`left:${Math.random()*100}vw;background:${c[i%4]};animation-duration:${.9+Math.random()*.7}s;animation-delay:${Math.random()*.2}s`;document.body.append(e);setTimeout(()=>e.remove(),2200)}}
 
 const DL=window.claude&&window.claude.use?window.claude.use("downloads").catch(()=>null):null;

@@ -8,8 +8,8 @@ def loc(x):
     return np.fft.irfft(X*A/np.sqrt(1+(350/f)**6),len(x))
 def to(x,w=.06):
     y=loc(x)**2;k=int(SR*w);c=np.convolve(y,np.ones(k)/k,'same');return 10*np.log10(c.max()+1e-12)
-JS="""async([l,n])=>{const c=new OfflineAudioContext(1,44100*2.8,44100);GIOT(c,c.destination,l,.02,n);const r=await c.startRendering();return Array.from(r.getChannelData(0))}"""
-MUC={'bam':-19,'vao':-18,'muc':-21,'canh':-27,'cham':-25,'tha':-24,'cap':-21,'nham':-23,'dung':-19,'moc':-14.5,'sai':-22,'ketqua':-16,'moi':-20}
+JS="""async([l,n])=>{const c=new OfflineAudioContext(1,44100*4,44100);GIOT(c,c.destination,l,.02,n);const r=await c.startRendering();return Array.from(r.getChannelData(0))}"""
+MUC={'bam':-19,'vao':-18,'muc':-21,'canh':-27,'cham':-25,'tha':-24,'cap':-21,'nham':-23,'dung':-19,'moc':-12.5,'sai':-22,'ketqua':-14,'bac':-21,'moi':-20}
 F='nguon/ung-dung/03-bo-tieng.js'
 async def main():
     s=open(F,encoding='utf-8').read().split('/* ---------- phát hiệu ứng trong app')[0];ghi='ghi' in sys.argv
@@ -20,7 +20,7 @@ async def main():
             x=np.array(await p.evaluate(JS,[l,n]));e=np.abs(x);i=np.where(e>e.max()*.02)[0];return to(x),e.max(),i[-1]/SR-.02
         for l in MUC:
             d,e,g=await do(l,5 if l=='moc' else 1);T[l]=round(float(10**((MUC[l]-d)/20)),2);print(f'{l:7} to {d:6.1f} dB  đỉnh {e:.2f}  dài {g:.2f}s')
-        for n in range(1,21):
+        for n in range(1,36):
             d,e,g=await do('moc' if n%5==0 else 'dung',n);print(f'combo {n:2} to {d:6.1f}  đỉnh {e:.2f}  dài {g:.2f}s')
         await b.close()
     if ghi:

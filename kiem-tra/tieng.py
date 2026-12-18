@@ -1,5 +1,5 @@
 """Tiếng: giả các kiểu hỏng của iPhone rồi xem trang có tự cứu được không. python3 kiem-tra/tieng.py"""
-import asyncio
+import asyncio,re
 from playwright.async_api import async_playwright
 from chung import *
 LOI=0
@@ -45,6 +45,11 @@ async def main():
             await V('stopAudio()');x=await V("()=>{OS=0;keu('dung',3);return OS}");dung('đọc xong: hiệu ứng kêu lại',x>0,x)
             await p.tap('#quiz .hu');x=await V("()=>{OS=0;GIOT.LUC.forEach(l=>keu(l,5));return [OS,store.get('kb_hu'),[...document.querySelectorAll('.hu')].every(b=>b.getAttribute('aria-pressed')==='false')]}");dung('tắt hiệu ứng: im hết và được nhớ',x==[0,False,True],x)
             x=await V(P);dung('tắt hiệu ứng: câu nghe vẫn đọc',x==True,x);await V('stopAudio()');await p.tap('#quiz .hu');dung('bật lại được',await V('huBat'))
+            # trang kết quả: từng tiếng một, không chồng
+            await V("""()=>{stopAudio();window.NK=[];const k0=keu;keu=(l,n)=>{NK.push([l,performance.now()]);k0(l,n)};S={name:'An',total:25,start:2,active:SKILLS.slice(),ans:[],ms:512000,st:0,at:Date.now()};const by=SKILLS.map(k=>BANK.map((q,i)=>i).filter(i=>BANK[i][0]===k&&BANK[i][1]<=4));for(let i=0;i<25;i++)S.ans.push([by[i%4][(i*7)%by[i%4].length],i%4===3&&i>8?1:0]);finish()}""")
+            await p.wait_for_timeout(5500);await V("$('#res .lad').scrollIntoView({block:'center'})");await p.wait_for_timeout(2600);await V("$('#res .sk').scrollIntoView({block:'center'})");await p.wait_for_timeout(4800)
+            x=await V("NK.map(a=>a[0]).join(' ')");dung('trang kết quả: đủ tiếng, đúng thứ tự',re.fullmatch(r'(bac )+ketqua cap cap cap vao cap cap cap cap',x),x)
+            x=await V("Math.min(...NK.slice(1).map((a,i)=>a[1]-NK[i][1]))");dung('trang kết quả: hai tiếng cách nhau ít nhất 0,3 giây',x>295,x);dung('trang kết quả: mọi thanh đã chạy xong',await V("!$('#res .wait')&&[...document.querySelectorAll('#res .sk i')].every(e=>parseFloat(e.style.width)>0)"))
             dung('không có lỗi mã',not er,er);await cx.close()
         er=[];p=await mo(b,393,700,'#tieng',loi=er);await p.tap('[data-d=the]');await p.wait_for_timeout(900);await p.tap('[data-d=web]');await p.wait_for_timeout(900);x=await p.inner_text('#kt .note');dung('trang khám tiếng: cả hai cách đều báo đang phát',x.count('đang phát')==2 and not er,(x,er));await p.screenshot(path=ANH+'/kham-tieng.png')
         await b.close()

@@ -14,7 +14,7 @@ const SILENT=(()=>{const n=800,u=new Uint8Array(44+n),d=new DataView(u.buffer),w
 /* cham = true: đang ở trong cú chạm của học sinh, lúc duy nhất iPhone cho tạo bộ phát mới và mở khóa thẻ audio */
 function wake(cham){try{const now=Date.now();
  if(cham&&ac){if(ac.state==="running"){const t=ac.currentTime;if(nhip&&now-nhip.at>500&&t===nhip.t)stale=true;nhip={t,at:now}}
-  if(ac.state==="closed"||ac.state==="interrupted"||now-born>12e4)stale=true;
+  if(ac.state==="closed"||ac.state==="interrupted"||now-born>12e4&&now>huDen)stale=true;
   if(stale&&!node){const o=ac;ac=null;try{const p=o.close();if(p&&p.catch)p.catch(()=>{})}catch(e){}}}
  if(!ac){try{if(navigator.audioSession)navigator.audioSession.type="playback"}catch(e){}
   const c=new (window.AudioContext||window.webkitAudioContext)();ac=c;stale=false;born=now;nhip=null;c.onstatechange=()=>{if(c===ac&&c.state==="interrupted"){stale=true;if(node)stopAudio()}}}

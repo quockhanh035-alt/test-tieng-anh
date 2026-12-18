@@ -62,7 +62,7 @@ $("#quiz").addEventListener("touchmove",e=>{if(innerHeight>460&&e.cancelable)e.p
 const HEAR=`<div class="hear"><button class="spk" aria-label="Nghe">${SPK}</button><div><div class="lf"></div><button id="nol" type="button"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8v4h3l4 3.4V4.6L6 8z" fill="currentColor"/><path d="M13.5 8l4 4M17.5 8l-4 4"/></svg>Không nghe được</button></div></div>`;
 function speaker(w){const sp=w.querySelector(".spk"),lf=w.querySelector(".lf"),my=cur,upd=()=>{const r=3-my.plays;lf.textContent=my.plays===0?"Bấm để nghe":r?`Còn ${r} lần nghe`:"Hết lượt nghe";sp.disabled=r<=0&&phase==="ask"};
  const go=()=>{if(my.plays>=3&&phase==="ask")return;play(my.i,sp).then(ok=>{if(ok&&phase==="ask"){my.plays++;keep()}if(sp.isConnected)upd()}).catch(()=>{sp.classList.remove("play");if(sp.isConnected){upd();lf.textContent="Chưa tải được tiếng, bấm để thử lại"}});if(!AUDIO[my.i])lf.textContent="Đang tải tiếng…"};
- sp.onclick=()=>{if(!sp.classList.contains("play"))go()};upd();if(my.plays===0)setTimeout(()=>{if(sp.isConnected&&cur===my&&phase==="ask"&&!sp.classList.contains("play")&&my.plays===0&&!document.querySelector("dialog[open]"))go()},250)}
+ sp.onclick=()=>{if(!sp.classList.contains("play"))go()};upd();if(my.plays===0)imHu();if(my.plays===0)setTimeout(()=>{if(sp.isConnected&&cur===my&&phase==="ask"&&!sp.classList.contains("play")&&my.plays===0&&!document.querySelector("dialog[open]"))go()},250)}
 
 /* 1. chọn đáp án (điền từ, chọn hình, đọc, nghe) */
 function choiceQ(q,w,work){const [s,,,,k,stem,op,body]=q;let sel=null;
