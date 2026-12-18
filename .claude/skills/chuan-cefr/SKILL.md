@@ -19,6 +19,16 @@ Câu có độ khó 3,0 nghĩa là: **người vừa chạm B1 làm đúng kho�
 
 CEFR mô tả **người học làm được gì**, không phải danh sách ngữ pháp. Danh sách ngữ pháp và từ là do các dự án khác gắn vào. Vì vậy "câu này là B1 vì có hiện tại hoàn thành" là lập luận yếu: phải hỏi câu này BẮT người làm phải biết gì.
 
+## Quy tắc xếp bậc (thầy Khánh chốt 18/12/2026)
+Bậc của câu lấy theo **thành phần quan trọng nhất**, không chấm theo cảm giác:
+- Ngữ pháp, kể cả sắp xếp câu và tìm lỗi: bậc mà điểm ngữ pháp đó **bắt đầu được dạy**. Lấy trung vị các nguồn, nửa bậc thì lấy bậc trên.
+- Nghe: bảng mô tả kỹ năng nghe CEFR (nói thẳng hay ngầm, quen hay trừu tượng).
+- Đọc: bậc từ vựng, tức bậc thấp nhất biết từ 95% số chữ; phải suy ra ý không viết ra thì cộng một bậc.
+- Từ vựng: bậc của từ hoặc cụm cần điền.
+- Đáp án dễ hay khó loại chỉ chỉnh tối đa 0,4 trong cùng bậc.
+
+Làm bằng `python3 cong-cu/xep-bac.py` (xem) và `... ghi` (ghi vào ngân hàng). Nguồn và chỗ người quyết: `hoc-thuat/xep-bac-nguon.json`. Lý do từng câu: `hoc-thuat/xep-bac.csv`. Thêm câu mới thì bổ sung vào file nguồn trước rồi mới ghi. Không sửa tay cột bậc.
+
 ## Tra bằng máy, đừng nhớ theo cảm giác
 ```
 python3 cong-cu/doi-chieu-cefr.py              # soát cả ngân hàng, in câu đáng xem lại

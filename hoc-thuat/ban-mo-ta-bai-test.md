@@ -6,7 +6,7 @@
 - **Không để làm gì:** cấp chứng chỉ, tuyển sinh, kết luận học sinh tiến bộ hay không.
 - **Đo:** ngữ pháp, từ vựng, đọc hiểu ngắn, nghe hiểu ngắn. Mỗi phần chiếm khoảng một phần tư số câu.
 - **Không đo:** nói, viết, đọc bài dài, nghe bài dài, phát âm, tốc độ.
-- **Dài:** 25 hoặc 40 câu, máy chọn câu theo sức người làm. Ngân hàng 340 câu, mỗi bậc A1 đến C1 có 68 câu.
+- **Dài:** 25 hoặc 40 câu, máy chọn câu theo sức người làm. Ngân hàng 340 câu: A1 89, A2 69, B1 73, B2 58, C1 51.
 - **Dạng:** điền chỗ trống, chọn hình, đọc hoặc nghe rồi chọn, sắp xếp câu, nghe rồi sắp xếp, kéo từ, ghép cặp, tìm lỗi.
 - **Chấm:** mô hình xác suất (IRT) với độ khó ước lượng trước, cùng một độ phân biệt cho mọi câu.
 - **Ranh giới bậc:** người ở sát ngưỡng một bậc làm đúng câu trắc nghiệm điển hình của bậc đó khoảng 64% số lần.

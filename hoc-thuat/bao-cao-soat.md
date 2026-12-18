@@ -32,3 +32,13 @@ Dấu trừ: câu dễ hơn nhãn, nên app dễ báo bậc **cao hơn** thực 
 **Trang kết quả.** Bỏ câu "Bạn đã tiến bộ" vì bài test chưa đo được tiến bộ. Thêm "Kết quả tham khảo, có thể lệch một bậc".
 
 **Chưa biết.** Độ khó thật, độ phân biệt thật, câu nghe chỉ được soát qua lời thoại chứ chưa nghe lại file âm thanh.
+
+## 18/12/2026, lần hai: xếp lại bậc theo quy tắc của thầy
+
+Thầy chấm kín 24 câu: ở B2, C1 thấy dễ hơn nhãn khoảng nửa bậc (giống giám khảo AI), ở A1, A2 thấy khó hơn hơn một bậc. Sau đó thầy chọn cách xếp theo thành phần chính của câu thay cho chấm cảm nhận.
+
+- 99/340 câu đổi bậc: 93 câu xuống, 6 câu lên, không câu nào đổi quá một bậc. Chữ trong câu không đổi.
+- Mô phỏng 25 câu (độ phân biệt 1,6): nếu quy tắc mới đúng, chấm bằng nhãn cũ đúng bậc 67%, nhãn mới 79%. Nếu nhãn cũ mới là đúng thì ngược lại: 79% và 60%.
+- Nhãn mới tương quan 0,85 với 24 điểm thầy chấm (nhãn cũ 0,84), nhưng thấp hơn thầy trung bình nửa bậc, chủ yếu ở A1, A2.
+- Câu nghe và chuyện "phải suy ra ý" do hai AI phân loại độc lập, khớp 76/80 và 69/70. Cao bất thường, không thay được người.
+- Mã kết quả cũ khi đọc lại sẽ được chấm theo nhãn mới, nên có thể ra bậc khác lúc học sinh làm.

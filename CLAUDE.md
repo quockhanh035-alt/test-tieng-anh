@@ -68,7 +68,7 @@ Kỹ năng học thuật (agent đọc trước khi làm, phiên chính đọc k
 - `nguon/`: mã gốc, CHỈ sửa ở đây. `ngan-hang-cau-hoi.js`, `nghia-va-meo.js` (nghĩa tiếng Việt và mẹo), `cham-diem.js`, `cau-hinh.js` (khóa học, link), `giao-dien.css`, `trang.html`, `ung-dung/01..10-*.js`, `am-thanh/<số câu>.mp3`
 - `index.html`, `audio-1..5.json`: máy tạo ra bằng `python3 xay.py`. Không sửa tay.
 - `kiem-tra/`: bộ kiểm tra. `cong-cu/`: tạo âm thanh, chụp màn hình, in đề kín, phiếu giám khảo, đối chiếu CEFR, đọc kết quả.
-- `hoc-thuat/`: bản mô tả bài test, tài liệu tham khảo, báo cáo soát, dữ liệu từ vựng và ngữ pháp CEFR-J.
+- `hoc-thuat/`: bản mô tả bài test, tài liệu tham khảo, báo cáo soát, dữ liệu từ vựng và ngữ pháp CEFR-J, `xep-bac.csv` (bậc và lý do từng câu, do `cong-cu/xep-bac.py` tạo).
 
 ## Lệnh
 ```

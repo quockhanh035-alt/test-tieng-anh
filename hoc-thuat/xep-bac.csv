@@ -1,0 +1,341 @@
+﻿Câu,Kỹ năng,Dạng,Chủ điểm,Bậc,Chỉnh trong bậc,Chắc chắn,Vì sao
+0,Ngữ pháp,gap,Động từ to be,A1,-0.2,cao,CEFR-J A1; Core Inventory A1; English Grammar Profile A1; GSE A1; CEFR-J A1; Core Inventory A1; English Grammar Profile A1; GSE A1
+1,Ngữ pháp,gap,Hiện tại đơn,A1,0.0,cao,CEFR-J A1; Core Inventory A1; English Grammar Profile A1; GSE A1; CEFR-J A1; Core Inventory A1; English Grammar Profile A1; GSE A1
+2,Ngữ pháp,gap,There is / there are,A1,0.1,cao,CEFR-J A1+; Core Inventory A1; English Grammar Profile A1; GSE A1
+3,Ngữ pháp,gap,Câu phủ định hiện tại đơn,A1,0.2,cao,CEFR-J A1; Core Inventory A1; English Grammar Profile A1; GSE A1
+4,Ngữ pháp,gap,"Tính từ sở hữu (my, his, her...)",A1,0.1,cao,CEFR-J A1; Core Inventory A1; English Grammar Profile A1; GSE A1
+5,Ngữ pháp,gap,"Từ để hỏi (what, where, when...)",A1,-0.1,cao,CEFR-J A1+; English Grammar Profile A2; GSE A1; CEFR-J A1; Core Inventory A1; English Grammar Profile A2; GSE A1
+6,Ngữ pháp,gap,Quá khứ đơn,A1,0.2,cao,Test-English A1; CEFR-J A1+; Core Inventory A1; English Grammar Profile A1
+7,Ngữ pháp,gap,Hiện tại tiếp diễn,A1,0.2,cao,Test-English A1; CEFR-J A1+; Core Inventory A1; English Grammar Profile A1; GSE A1
+8,Ngữ pháp,gap,So sánh hơn,A2,-0.2,cao,Test-English A1; CEFR-J A1+; Core Inventory A1; English Grammar Profile A2; GSE A1; CEFR-J A2+; Core Inventory A2; English Grammar Profile A2; GSE A2
+9,Ngữ pháp,gap,"Some, any, many",A1,0.3,cao,"any sau isn't: CEFR-J A1, Core Inventory A1, English Grammar Profile A1, GSE A2"
+10,Ngữ pháp,gap,Tương lai với be going to,A2,-0.2,cao,CEFR-J A2+; Core Inventory A1; English Grammar Profile A2
+11,Ngữ pháp,gap,"Must, can, might",A2,-0.1,cao,Core Inventory A2; English Grammar Profile A2; GSE A2
+12,Ngữ pháp,gap,Hiện tại hoàn thành,A2,0.2,vừa,Test-English A2; CEFR-J A2; Core Inventory A2; English Grammar Profile B1; GSE A1
+13,Ngữ pháp,gap,Câu điều kiện loại 1,A2,0.2,cao,Test-English A2; CEFR-J A2; Core Inventory A2; English Grammar Profile A2
+14,Ngữ pháp,gap,Câu bị động,A2,0.2,cao,Test-English A2; CEFR-J A1+; English Grammar Profile A2; GSE A2
+15,Ngữ pháp,gap,Quá khứ tiếp diễn,A2,0.3,cao,Test-English A2; CEFR-J A2; Core Inventory A2; English Grammar Profile A2
+16,Ngữ pháp,gap,"Mệnh đề quan hệ (who, which, whose)",A2,0.1,vừa,Test-English A2; CEFR-J A1+; Core Inventory B2; English Grammar Profile A2; GSE B1
+17,Ngữ pháp,gap,Used to,B1,-0.3,cao,Test-English A2; English Profile B1; CEFR-J B1; Core Inventory A2; English Grammar Profile B1; GSE B1
+18,Ngữ pháp,gap,Câu điều kiện loại 3,B1,0.2,vừa,Test-English B1; English Profile B1; Core Inventory B1; English Grammar Profile C1; GSE B2
+19,Ngữ pháp,gap,Quá khứ hoàn thành,B1,0.1,cao,Test-English A2; English Profile B1; CEFR-J B1+; Core Inventory B1; English Grammar Profile B1
+20,Ngữ pháp,gap,Câu tường thuật,B1,0.0,cao,Test-English B1; CEFR-J B2; English Grammar Profile B1; GSE B2; CEFR-J B1; English Grammar Profile B1; GSE B1
+21,Ngữ pháp,gap,Be used to + V-ing,B1,0.0,thấp,Test-English B1
+22,Ngữ pháp,gap,Suy đoán về quá khứ (must have...),B2,-0.3,vừa,Test-English B1+; CEFR-J B2; Core Inventory B1; English Grammar Profile B1; GSE C1
+23,Ngữ pháp,gap,"Nhờ, thuê ai làm gì (have something done)",B2,-0.4,cao,Test-English B1+; English Profile B2; CEFR-J B2+; English Grammar Profile B2; GSE B1
+24,Ngữ pháp,gap,Đảo ngữ,C1,-0.4,cao,Test-English B2; British Council C1; Core Inventory C1; English Grammar Profile B2
+25,Ngữ pháp,gap,Đảo ngữ trong câu điều kiện,C1,-0.4,cao,Test-English B2; British Council C1; English Grammar Profile C1
+26,Ngữ pháp,gap,Cấu trúc It's high time,C1,-0.4,vừa,Test-English B2; British Council C1
+27,Ngữ pháp,gap,Mệnh đề phân từ,B2,0.1,vừa,Test-English B2; British Council C1; CEFR-J B1; English Grammar Profile B2; GSE C1; English Grammar Profile B1
+28,Ngữ pháp,gap,Rút gọn mệnh đề quan hệ,B2,0.0,thấp,"""the only candidate to be invited"": không nguồn nào ghi riêng; xếp theo giám khảo"
+29,Ngữ pháp,gap,Cấu trúc nhượng bộ,C1,-0.1,vừa,Test-English B2; British Council C1
+30,Từ vựng,pic,Đồ ăn,A1,-0.2,cao,apple A1
+31,Từ vựng,pic,Phương tiện đi lại,A1,-0.2,cao,bicycle A1
+32,Từ vựng,gap,Gia đình,A1,0.2,cao,uncle A1
+33,Từ vựng,gap,Cảm giác,A2,-0.3,cao,thirsty A2
+34,Từ vựng,gap,Ngày trong tuần,A1,-0.1,cao,Tuesday A1
+35,Từ vựng,pic,Thời tiết,A1,-0.2,cao,rain A1
+36,Từ vựng,gap,Mua sắm,A2,-0.3,vừa,"credit card; từ điển không có cụm này, AI xếp"
+37,Từ vựng,gap,Đi lại và du lịch,A2,0.1,vừa,"miss a flight, nghĩa ""lỡ""; từ điển không có cụm này, AI xếp"
+38,Từ vựng,gap,Từ trái nghĩa,A1,0.2,cao,quiet A1
+39,Từ vựng,gap,"Cặp từ dễ nhầm (lend, borrow)",A2,0.0,cao,lend A2
+40,Từ vựng,gap,Sức khỏe,A2,0.0,cao,toothache A2
+41,Từ vựng,gap,Cụm từ về đi lại,A1,0.3,cao,take A1
+42,Từ vựng,gap,Cụm động từ (phrasal verbs),B1,-0.2,cao,giáo trình dựng từ English Profile: give up B1
+43,Từ vựng,gap,"Kết hợp từ (make, do)",B1,-0.4,vừa,"make a decision; từ điển không có cụm này, AI xếp"
+44,Từ vựng,gap,"Khách sạn, đặt chỗ",B1,-0.1,cao,reservation B1
+45,Từ vựng,gap,Tính cách,B1,0.0,cao,reliable B1
+46,Từ vựng,gap,Công việc,B1,-0.2,cao,hire B1
+47,Từ vựng,gap,Cụm từ thường gặp,B1,-0.2,vừa,giáo trình dựng từ English Profile: look forward to A2 đến B1
+48,Từ vựng,gap,Môi trường và chính sách,B1,0.2,cao,discourage B1
+49,Từ vựng,gap,Dạng từ và sắc thái,B1,0.2,cao,convincing B1
+50,Từ vựng,gap,Cụm động từ (phrasal verbs),B1,0.0,cao,giáo trình dựng từ English Profile: put off B1
+51,Từ vựng,gap,Kinh doanh,B1,0.0,cao,compete B1
+52,Từ vựng,gap,"Miêu tả xu hướng, số liệu",B1,0.2,cao,dramatic B1
+53,Từ vựng,gap,"Tiền tố under-, over-",B2,-0.1,cao,underestimate B2
+54,Từ vựng,gap,Miêu tả phong cách diễn đạt,B2,0.1,cao,ambiguous B2
+55,Từ vựng,gap,Động từ học thuật,C1,0.0,cao,reconcile C1
+56,Từ vựng,gap,Kết hợp từ nâng cao,C1,-0.2,vừa,"cast doubt on, cast B2; từ điển không có cụm này, AI xếp"
+57,Từ vựng,gap,Cụm động từ nâng cao,B2,0.0,vừa,"break down nghĩa ""đổ vỡ""; nghĩa ""hỏng"" là B1; từ điển không có cụm này, AI xếp"
+58,Từ vựng,gap,Tính từ học thuật,C1,-0.2,cao,counterproductive C1
+59,Từ vựng,gap,Từ đời thường nâng cao,C1,-0.2,cao,knack C1
+60,Đọc,q,Đọc biển báo,A1,0.2,vừa,"từ vựng A1 (95% của 25 chữ), ý nói thẳng"
+61,Đọc,q,Đọc lời giới thiệu bản thân,A1,-0.2,vừa,"từ vựng A1 (95% của 25 chữ), ý nói thẳng"
+62,Đọc,q,Đọc về thói quen hằng ngày,A1,0.0,vừa,"từ vựng A1 (95% của 32 chữ), ý nói thẳng"
+63,Đọc,q,Đọc tin nhắn ngắn,A1,0.1,vừa,"từ vựng A1 (95% của 23 chữ), ý nói thẳng"
+64,Đọc,q,Đọc giá tiền,A1,-0.2,vừa,"từ vựng A1 (95% của 18 chữ), ý nói thẳng"
+65,Đọc,q,Đọc về nghề nghiệp,A1,0.0,vừa,"từ vựng A1 (95% của 23 chữ), ý nói thẳng"
+66,Đọc,q,Đọc email để nắm ý chính,A1,0.4,vừa,"từ vựng A1 (95% của 42 chữ), ý nói thẳng"
+67,Đọc,q,"Đọc thông báo, tìm lý do",A2,0.0,vừa,"từ vựng A2 (95% của 51 chữ), ý nói thẳng"
+68,Đọc,q,"Đọc nhận xét, đánh giá",A2,-0.2,vừa,"từ vựng A2 (95% của 34 chữ), ý nói thẳng"
+69,Đọc,q,Đọc tìm chi tiết,A2,-0.2,vừa,"từ vựng A2 (95% của 36 chữ), ý nói thẳng"
+70,Đọc,q,Đọc quảng cáo,A2,-0.1,vừa,"từ vựng A2 (95% của 32 chữ), ý nói thẳng"
+71,Đọc,q,Đọc hiểu trình tự thời gian,A2,0.0,vừa,"từ vựng A2 (95% của 44 chữ), ý nói thẳng"
+72,Đọc,q,"Đọc quy định, đối chiếu thông tin",A2,0.2,vừa,"từ vựng A2 (95% của 51 chữ), ý nói thẳng"
+73,Đọc,q,Đọc tìm ý chính,B1,-0.1,vừa,"từ vựng B1 (95% của 55 chữ), ý nói thẳng"
+74,Đọc,q,Đọc email công việc,B1,0.0,vừa,"từ vựng B1 (95% của 57 chữ), ý nói thẳng"
+75,Đọc,q,Đọc hiểu cảm xúc người viết,B1,-0.1,vừa,"từ vựng A2 (95% của 53 chữ), cộng một bậc: cảm xúc hài lòng không nêu tên, chỉ ngầm hiểu"
+76,Đọc,q,Đọc tìm chi tiết được viết lại,B2,-0.4,vừa,"từ vựng B2 (95% của 50 chữ), ý nói thẳng"
+77,Đọc,q,Đọc quy định rồi áp dụng,A2,0.4,vừa,"từ vựng A2 (95% của 56 chữ), ý nói thẳng"
+78,Đọc,q,Đọc tìm lập luận,B2,0.0,vừa,"từ vựng B2 (95% của 60 chữ), ý nói thẳng"
+79,Đọc,q,Đọc hiểu ý chê kín đáo,B2,-0.1,thấp,"từ vựng B2 (95% của 46 chữ), cộng một bậc: chê món ăn bằng nói giảm, không nói thẳng; giám khảo chấm 3.8, lấy ở giữa"
+80,Đọc,q,Đọc suy luận,C1,-0.4,vừa,"từ vựng B2 (95% của 57 chữ), cộng một bậc: cautious và hết trợ giá, dự đoán không nói thẳng"
+81,Đọc,q,Đọc tìm chi tiết được viết lại,B1,0.1,vừa,"từ vựng B1 (95% của 41 chữ), ý nói thẳng"
+82,Đọc,q,Đọc hiểu hàm ý,B2,0.1,vừa,"từ vựng B1 (95% của 44 chữ), cộng một bậc: another matter ngầm nói dân đảo chưa chắc hưởng"
+83,Đọc,q,Đọc hiểu mục đích người viết,B2,0.0,vừa,"từ vựng B1 (95% của 53 chữ), cộng một bậc: hỏi mục đích chi tiết, bài không nói ra"
+84,Đọc,q,Đọc hiểu quan điểm tinh tế,C1,-0.2,vừa,"từ vựng B2 (95% của 54 chữ), cộng một bậc: nói giảm might wish to reconsider, đánh giá ngầm"
+85,Đọc,q,Đọc phê bình sách,B2,0.4,vừa,"từ vựng B2 (95% của 55 chữ), ý nói thẳng"
+86,Đọc,q,Đọc đánh giá lập luận,C1,-0.3,vừa,"từ vựng B2 (95% của 62 chữ), cộng một bậc: tội phạm giảm từ trước, kết luận bỏ ngỏ"
+87,Đọc,q,Đọc văn nghị luận,C1,-0.2,vừa,"từ vựng C1 (95% của 46 chữ), ý nói thẳng"
+88,Đọc,q,Đọc hiểu giọng mỉa mai,C1,-0.1,vừa,"từ vựng B2 (95% của 33 chữ), cộng một bậc: giọng mỉa mai, thái độ người viết không nói ra"
+89,Đọc,q,Đọc câu phức,B2,0.1,vừa,"từ vựng B2 (95% của 46 chữ), ý nói thẳng"
+90,Nghe,q,Nghe tên nước,A1,-0.1,cao,"tự giới thiệu, tên nước nói thẳng"
+91,Nghe,q,Nghe giờ,A1,0.0,cao,"giờ nói thẳng, câu rất ngắn"
+92,Nghe,q,"Nghe giá tiền, phân biệt -teen và -ty",A1,0.1,cao,"giá tiền nói thẳng, phân biệt fifteen fifty"
+93,Nghe,q,Nghe về gia đình,A1,-0.1,cao,"số và từ gia đình, nói thẳng"
+94,Nghe,q,Nghe gọi món,A1,-0.1,cao,"gọi món quen thuộc, tên đồ uống nói thẳng"
+95,Nghe,q,Nghe số điện thoại,A1,0.0,cao,"từng chữ số đọc chậm, rõ"
+96,Nghe,q,Nghe hẹn giờ,A2,-0.2,cao,"hẹn giờ, đổi half past seven sang 7:30"
+97,Nghe,q,Nghe chỉ đường,A2,-0.3,cao,"chỉ đường đơn giản, vị trí nói rõ"
+98,Nghe,q,Nghe kể về chuyến đi,A2,-0.1,cao,"rained every day nói rõ, nối sang weather"
+99,Nghe,q,Nghe thông báo ở nhà ga,A2,-0.1,cao,"thông báo ga ngắn, lọc số sân ga đúng"
+100,Nghe,q,Nghe lý do từ chối,A2,0.0,vừa,"lời mời quen, lý do nói rõ sau but"
+101,Nghe,q,Nghe tin nhắn thoại,A2,-0.1,cao,"lời nhắn gia đình, yêu cầu nói rõ ràng"
+102,Nghe,q,Nghe tìm nguyên nhân,B1,-0.3,vừa,"lời kể mua sắm, lọc lý do khỏi chuyện giá"
+103,Nghe,q,Nghe hiểu ý kiến,B1,-0.1,vừa,"chê sau lời khen, nearly fell asleep rất rõ"
+104,Nghe,q,Nghe tổng đài tự động,B1,-0.1,vừa,"tổng đài nhiều lựa chọn, nối existing với đơn cũ"
+105,Nghe,q,Nghe tìm lý do thay đổi,B1,-0.2,cao,"lý do nói rõ, có chi tiết thừa nhanh hơn"
+106,Nghe,q,Nghe hiểu ý gián tiếp,B1,0.0,vừa,"would have nói lược, nhưng two more days rõ"
+107,Nghe,q,Nghe thông báo có thay đổi,A2,0.1,vừa,"thông báo rõ, một địa điểm, có nhiễu market"
+108,Nghe,q,Nghe hiểu thái độ người nói,B2,-0.1,cao,"tâm trạng hoài nghi qua I suppose, never good sign"
+109,Nghe,q,Nghe tìm lý do,B2,-0.2,vừa,"turning down, hardly ever, lời nói tự nhiên có nhượng bộ"
+110,Nghe,q,Nghe phân biệt nguyên nhân chính,B2,-0.1,vừa,phân biệt nguyên nhân thật với điều người ta tưởng
+111,Nghe,q,Nghe lời từ chối khéo,B1,-0.1,vừa,"từ chối lịch sự, lý do đau lưng rất rõ"
+112,Nghe,q,Nghe bài giảng ngắn,B2,-0.1,cao,"nội dung khoa học, mệnh đề dài, tốc độ tự nhiên"
+113,Nghe,q,Nghe hiểu hàm ý,B2,-0.2,vừa,"câu hỏi phủ định, lời khuyên chờ nói gián tiếp"
+114,Nghe,q,Nghe hiểu cách nói giảm,C1,-0.4,cao,"nói giảm nhiều lớp, chê sách bằng ý ngầm"
+115,Nghe,q,Nghe tranh luận,C1,-0.3,cao,"giả định mỉa nhẹ, lập trường không nói thẳng"
+116,Nghe,q,"Nghe hiểu mỉa mai, thành ngữ",C1,-0.2,vừa,mỉa mai bằng thành ngữ pigs will be flying
+117,Nghe,q,Nghe bài giảng học thuật,C1,-0.3,cao,"chủ đề trừu tượng, phản bác khéo, từ học thuật"
+118,Nghe,q,Nghe suy luận cảm xúc,C1,-0.3,vừa,"ghép hai tỉ lệ, thái độ hài lòng không nói ra"
+119,Nghe,q,Nghe tìm luận điểm chính,B2,-0.1,cao,"lập luận dài, gạt ý chi phí để lấy ý chính"
+120,Ngữ pháp,gap,"Mạo từ a, an",A1,0.0,cao,CEFR-J A1; Core Inventory A1; English Grammar Profile A1; GSE A1
+121,Ngữ pháp,gap,"Giới từ chỉ thời gian (in, on, at)",A1,0.1,cao,CEFR-J A1; Core Inventory A1; English Grammar Profile A1; GSE A1
+122,Ngữ pháp,gap,Can và can't,A1,0.0,cao,CEFR-J A1+; Core Inventory A1; English Grammar Profile A1; GSE A1
+123,Ngữ pháp,gap,Danh từ số nhiều,A1,0.1,vừa,Test-English A1; English Profile A1
+124,Ngữ pháp,gap,"This, that, these, those",A1,0.1,vừa,CEFR-J A1; Core Inventory A1; English Grammar Profile A2; GSE A1; Core Inventory A1; English Grammar Profile B1; GSE A1; CEFR-J A2; Core Inventory A1; English Grammar Profile A1; GSE A1; CEFR-J B1+; Core Inventory A1; English Grammar Profile A2
+125,Ngữ pháp,gap,"Đại từ làm tân ngữ (me, him, her...)",A1,0.2,cao,CEFR-J A1; Core Inventory A1; English Grammar Profile A1; GSE A1
+126,Ngữ pháp,gap,Câu hỏi quá khứ đơn,A1,0.3,cao,Test-English A1; CEFR-J A1+; Core Inventory A1; English Grammar Profile A1
+127,Ngữ pháp,gap,So sánh nhất,A2,-0.2,cao,Test-English A1; CEFR-J A1; Core Inventory A1; English Grammar Profile A2; GSE A2; CEFR-J A2; Core Inventory A2; English Grammar Profile A2; GSE A2
+128,Ngữ pháp,gap,Trạng từ chỉ cách thức,A2,0.0,vừa,Test-English A1; English Profile A2
+129,Ngữ pháp,gap,"Have to, don't have to",A2,0.0,cao,CEFR-J A2+; Core Inventory A2; English Grammar Profile A2; GSE A2
+130,Ngữ pháp,gap,Động từ + V-ing,A1,0.4,vừa,Test-English A1; CEFR-J A1+; Core Inventory A1; English Grammar Profile B2
+131,Ngữ pháp,gap,"Too much, too many",A2,-0.1,thấp,Test-English A2
+132,Ngữ pháp,gap,Câu điều kiện loại 2,B1,-0.1,vừa,Test-English A2; CEFR-J B1+; Core Inventory B1; English Grammar Profile A2; GSE B2
+133,Ngữ pháp,gap,Bị động quá khứ,A2,0.3,cao,Test-English A2; CEFR-J A2; Core Inventory B1; English Grammar Profile A2
+134,Ngữ pháp,gap,Mệnh đề quan hệ với where,A2,0.3,cao,Test-English A2; CEFR-J A2; English Grammar Profile B1
+135,Ngữ pháp,gap,"Already, yet, still",B1,-0.4,vừa,"Test-English B1+, học cùng hiện tại hoàn thành (A2); lấy B1"
+136,Ngữ pháp,gap,Too và enough,B1,-0.4,vừa,Test-English A2; CEFR-J B2; English Grammar Profile B1; GSE A2; Core Inventory B1; English Grammar Profile B1; GSE A2
+137,Ngữ pháp,gap,Câu hỏi đuôi,A2,0.4,cao,Test-English B1; English Profile A2; Core Inventory B1; English Grammar Profile A2; GSE A2
+138,Ngữ pháp,gap,Câu ước với wish,B2,-0.4,cao,Test-English B1+; English Profile B2; Core Inventory B2; English Grammar Profile B1; GSE B2; Core Inventory B2; English Grammar Profile B2
+139,Ngữ pháp,gap,Tương lai hoàn thành,B2,-0.2,cao,Test-English B1+; Core Inventory B2; English Grammar Profile B2
+140,Ngữ pháp,gap,Despite và although,B1,0.0,vừa,Test-English B1; English Profile B1
+141,Ngữ pháp,gap,Bị động với động từ tường thuật,B2,-0.2,vừa,Test-English B1+; British Council C1
+142,Ngữ pháp,gap,Mệnh đề quan hệ không xác định,B1,0.0,vừa,Test-English B1; CEFR-J B1; Core Inventory B2; English Grammar Profile A2; GSE B2
+143,Ngữ pháp,gap,"Regret, remember + V-ing",B2,-0.2,thấp,Test-English B1+
+144,Ngữ pháp,gap,Câu nhấn mạnh với what,C1,-0.4,vừa,Test-English B2; British Council C1
+145,Ngữ pháp,gap,Đảo ngữ với hardly,C1,-0.3,cao,Test-English B2; British Council C1; Core Inventory C1; English Grammar Profile B2
+146,Ngữ pháp,gap,Đảo ngữ trong câu điều kiện,C1,-0.2,cao,Test-English B2; British Council C1; English Grammar Profile C1
+147,Ngữ pháp,gap,Would rather + chủ ngữ khác,C1,-0.4,vừa,Test-English B2; British Council C1
+148,Ngữ pháp,gap,Đảo ngữ với so,C1,-0.2,vừa,Test-English B2; British Council C1
+149,Ngữ pháp,gap,Danh động từ hoàn thành,C1,-0.4,vừa,English Grammar Profile B2; GSE C1
+150,Từ vựng,pic,Con vật,A1,-0.2,cao,dog A1
+151,Từ vựng,pic,Hoạt động,A1,-0.2,cao,swim A1
+152,Từ vựng,gap,Nhà cửa,A1,-0.1,cao,bedroom A1
+153,Từ vựng,gap,Từ trái nghĩa,A1,-0.1,cao,small A1
+154,Từ vựng,gap,"Watch, look, see",A1,0.0,cao,watch A1
+155,Từ vựng,gap,Thời tiết,A1,-0.1,cao,cold A1
+156,Từ vựng,gap,Nghề nghiệp,A1,0.1,cao,waitress A1
+157,Từ vựng,gap,Cụm động từ trong nhà,A2,-0.1,cao,giáo trình dựng từ English Profile: turn off A2
+158,Từ vựng,gap,Việc nhà,A1,0.3,cao,wash A1
+159,Từ vựng,gap,Nhà cửa,A1,0.3,cao,floor A1
+160,Từ vựng,gap,Tính từ đi với giới từ,A2,-0.1,vừa,"afraid of; từ điển không có cụm này, AI xếp"
+161,Từ vựng,gap,Cụm từ về đi lại,A2,-0.1,vừa,"on foot; từ điển không có cụm này, AI xếp"
+162,Từ vựng,gap,"Kết hợp từ (make, do)",B1,-0.1,vừa,"do someone a favour; từ điển không có cụm này, AI xếp"
+163,Từ vựng,gap,"Du lịch, máy bay",B1,-0.3,cao,delay (động từ) B1
+164,Từ vựng,gap,Tiền bạc,B1,-0.2,cao,afford B1
+165,Từ vựng,gap,Cụm động từ (phrasal verbs),B1,-0.2,cao,giáo trình dựng từ English Profile: run out B1
+166,Từ vựng,gap,"Tính từ đuôi -ed, -ing",B1,-0.3,cao,"tính từ -ed, -ing: Test-English B1"
+167,Từ vựng,gap,"Giấy tờ, thủ tục",A2,0.2,cao,giáo trình dựng từ English Profile: fill in A2
+168,Từ vựng,gap,"Tin tức, điều tra",B1,0.0,thấp,"investigating B2; giám khảo chấm 3.0, lấy ở giữa"
+169,Từ vựng,gap,Cụm động từ ba phần,B2,-0.3,cao,giáo trình dựng từ English Profile: put up with B2
+170,Từ vựng,gap,Cụm từ cố định,B1,0.0,vừa,"have in common; từ điển không có cụm này, AI xếp"
+171,Từ vựng,gap,Công việc,B2,-0.2,cao,demanding B2
+172,Từ vựng,gap,Khoa học,B1,0.4,thấp,"breakthrough B1; giám khảo chấm 3.9, lấy ở giữa"
+173,Từ vựng,gap,Tiền tố dis-,B2,-0.1,cao,disqualified B2
+174,Từ vựng,gap,Cụm động từ nâng cao,C1,0.1,vừa,"gloss over; từ điển không có cụm này, AI xếp"
+175,Từ vựng,gap,Cụm từ cố định nâng cao,B2,-0.2,vừa,"take out of context; từ điển không có cụm này, AI xếp"
+176,Từ vựng,gap,Kết hợp từ nâng cao,C1,0.0,cao,dire C1
+177,Từ vựng,gap,Tính từ học thuật,C1,0.0,cao,fortuitous C1
+178,Từ vựng,gap,Kết hợp từ nâng cao,B2,0.1,thấp,"find fault with; từ điển không có cụm này, AI xếp"
+179,Từ vựng,gap,Động từ học thuật,B2,0.3,cao,coincide B2
+180,Đọc,q,Đọc thực đơn,A1,-0.2,vừa,"từ vựng A1 (95% của 10 chữ), ý nói thẳng"
+181,Đọc,q,Đọc về gia đình,A1,-0.2,vừa,"từ vựng A1 (95% của 33 chữ), ý nói thẳng"
+182,Đọc,q,Đọc tin nhắn ngắn,A1,0.0,vừa,"từ vựng A1 (95% của 26 chữ), ý nói thẳng"
+183,Đọc,q,Đọc biển báo,A1,0.0,vừa,"từ vựng A1 (95% của 23 chữ), ý nói thẳng"
+184,Đọc,q,Đọc về thói quen hằng ngày,A1,0.3,vừa,"từ vựng A1 (95% của 30 chữ), ý nói thẳng"
+185,Đọc,q,Đọc về thời tiết,A2,-0.4,vừa,"từ vựng A2 (95% của 31 chữ), ý nói thẳng"
+186,Đọc,q,"Đọc tin nhắn, tìm yêu cầu",A1,0.4,vừa,"từ vựng A1 (95% của 43 chữ), ý nói thẳng"
+187,Đọc,q,Đọc thông báo,A1,0.4,vừa,"từ vựng A1 (95% của 29 chữ), ý nói thẳng"
+188,Đọc,q,Đọc tìm lý do,A2,-0.1,vừa,"từ vựng A2 (95% của 43 chữ), ý nói thẳng"
+189,Đọc,q,Đọc tìm chi tiết,A1,0.3,vừa,"từ vựng A1 (95% của 29 chữ), ý nói thẳng"
+190,Đọc,q,Đọc bảng giá vé,A2,-0.4,vừa,"từ vựng A2 (95% của 29 chữ), ý nói thẳng"
+191,Đọc,q,Đọc hiểu xưa và nay,A2,-0.1,vừa,"từ vựng A2 (95% của 42 chữ), ý nói thẳng"
+192,Đọc,q,Đọc tin công việc,A2,0.3,vừa,"từ vựng A2 (95% của 53 chữ), ý nói thẳng"
+193,Đọc,q,Đọc hiểu cảm xúc người viết,B1,-0.1,thấp,"từ vựng B2 (95% của 58 chữ), ý nói thẳng; giám khảo chấm 2.8, lấy ở giữa"
+194,Đọc,q,Đọc hướng dẫn sử dụng,B1,-0.3,vừa,"từ vựng B1 (95% của 51 chữ), ý nói thẳng"
+195,Đọc,q,Đọc tìm nguyên nhân,A2,0.1,vừa,"từ vựng A2 (95% của 51 chữ), ý nói thẳng"
+196,Đọc,q,Đọc tìm chi tiết được viết lại,B1,-0.1,vừa,"từ vựng B1 (95% của 46 chữ), ý nói thẳng"
+197,Đọc,q,Đọc nhận xét sản phẩm,A2,0.4,vừa,"từ vựng A2 (95% của 49 chữ), ý nói thẳng"
+198,Đọc,q,Đọc suy luận,B2,0.1,vừa,"từ vựng B1 (95% của 57 chữ), cộng một bậc: lời hứa cũ không giữ chỉ được ngầm hiểu"
+199,Đọc,q,Đọc tìm lập luận,B2,-0.3,vừa,"từ vựng B2 (95% của 62 chữ), ý nói thẳng"
+200,Đọc,q,Đọc câu điều kiện đảo ngữ,B2,0.0,vừa,"từ vựng B2 (95% của 42 chữ), ý nói thẳng"
+201,Đọc,q,Đọc tin tuyển dụng,B2,-0.2,vừa,"từ vựng B2 (95% của 37 chữ), ý nói thẳng"
+202,Đọc,q,Đọc hiểu số liệu bằng lời,C1,-0.4,vừa,"từ vựng B2 (95% của 53 chữ), cộng một bậc: từ con số một phần năm mươi suy ra mất hứng"
+203,Đọc,q,Đọc phê bình sách,B1,0.4,vừa,"từ vựng B1 (95% của 59 chữ), ý nói thẳng"
+204,Đọc,q,Đọc hiểu cách nói hình ảnh,B2,0.0,vừa,"từ vựng B1 (95% của 40 chữ), cộng một bậc: phải hiểu ẩn dụ né câu hỏi; thầy chọn 18/12"
+205,Đọc,q,Đọc phê bình phim,B2,0.4,vừa,"từ vựng B1 (95% của 63 chữ), cộng một bậc: giọng hài, ý không quan trọng chỉ ngầm hiểu"
+206,Đọc,q,Đọc văn học thuật,B2,0.4,thấp,"từ vựng B1 (95% của 56 chữ), ý nói thẳng; giám khảo chấm 4.8, lấy ở giữa"
+207,Đọc,q,Đọc hiểu mục đích ví dụ,B2,0.1,vừa,"từ vựng B1 (95% của 63 chữ), cộng một bậc: hỏi mục đích nhắc tiểu thuyết, phải tự suy"
+208,Đọc,q,Đọc hiểu hàm ý,C1,-0.1,vừa,"từ vựng B2 (95% của 56 chữ), cộng một bậc: khen hệ thống cũ để ngầm chê hệ thống mới"
+209,Đọc,q,Đọc hiểu cách nói giảm,C1,0.0,vừa,"từ vựng B2 (95% của 54 chữ), cộng một bậc: từ việc sa thải ban lãnh đạo suy ra thâu tóm"
+210,Nghe,q,Nghe về màu sắc,A1,-0.1,cao,"màu sắc nói thẳng, hai câu rất ngắn"
+211,Nghe,q,Nghe vị trí đồ vật,A1,0.0,cao,"đồ vật và vị trí quen, nói thẳng"
+212,Nghe,q,Nghe ngày tháng,A1,0.1,cao,"ngày tháng nói thẳng, câu rất ngắn"
+213,Nghe,q,Nghe về thời tiết,A1,0.0,cao,"từ thời tiết quen, lặp nguyên đáp án"
+214,Nghe,q,Nghe nghề nghiệp,A1,-0.1,cao,"tên nghề nói thẳng, câu rất ngắn"
+215,Nghe,q,Nghe giờ,A1,0.0,cao,"hai giờ nói thẳng, việc hằng ngày"
+216,Nghe,q,Nghe khi mua sắm,A2,-0.3,vừa,"mua sắm quen, món đồ nói rõ, có nhiễu wedding"
+217,Nghe,q,Nghe kể về hôm qua,A2,-0.2,cao,"việc hôm qua nói rõ, câu ngắn có lý do"
+218,Nghe,q,"Nghe giá tiền, phân biệt -teen và -ty",A2,-0.2,cao,"mua vé đoán trước được, giá nói rõ"
+219,Nghe,q,Nghe về đi lại,A2,-0.4,vừa,"phương tiện quen, phải gạt bus để lấy bike"
+220,Nghe,q,Nghe thông báo có sửa thông tin,A2,-0.2,cao,"số phòng nói rõ, có twenty và nine nhiễu"
+221,Nghe,q,Nghe lời từ chối,A1,0.0,vừa,"từ đồ uống quen, chỉ cần nghe water"
+222,Nghe,q,Nghe kế hoạch thay đổi,B1,-0.2,vừa,"đổi kế hoạch, nối camping với sleep in a tent"
+223,Nghe,q,Nghe tìm nguyên nhân,B1,-0.2,cao,nối hai câu để ra nguyên nhân ngủ ngon
+224,Nghe,q,Nghe tin nhắn thoại,B1,-0.3,vừa,"lời nhắn dài, đổi higher thành more than expected"
+225,Nghe,q,Nghe hiểu ý gián tiếp,B1,-0.1,vừa,"trả lời gián tiếp, từ dễ, suy một bước"
+226,Nghe,q,Nghe tìm lý do,B1,-0.1,vừa,phải nối tiệc hàng xóm với tiếng ồn
+227,Nghe,q,Nghe hiểu ý kiến,B1,-0.3,vừa,"lọc điều chê sau lời khen, never got used to"
+228,Nghe,q,Nghe hiểu hàm ý,B2,-0.1,vừa,"ý nghỉ việc gián tiếp, dấu hiệu updating my CV"
+229,Nghe,q,Nghe hiểu cảm xúc,B1,0.1,thấp,"giọng trách rõ, could have told me là dấu hiệu; hai người phân loại lệch nhau"
+230,Nghe,q,Nghe lập luận,B2,-0.1,cao,"lập luận phản đối, hardly save a penny"
+231,Nghe,q,Nghe hiểu mong muốn,B2,-0.4,vừa,"It's not that, sở thích nói vòng qua giả định"
+232,Nghe,q,Nghe bài giảng ngắn,B2,-0.2,vừa,"Contrary to mở đầu, phải hiểu ý bác bỏ"
+233,Nghe,q,Nghe câu điều kiện loại 3,B2,-0.1,cao,"điều kiện ngược thực tế, wrong turn hàm ý tình cờ"
+234,Nghe,q,Nghe hiểu mỉa mai,C1,-0.1,cao,"mỉa mai qua curious, nghi động cơ chỉ ngầm hiểu"
+235,Nghe,q,Nghe hiểu ý chê kín đáo,C1,-0.3,vừa,"mỉa mai đạo diễn, ý chê không nói ra"
+236,Nghe,q,Nghe suy luận,C1,-0.3,cao,"mỉa mai, tiền lương thấp chỉ được ngầm hiểu"
+237,Nghe,q,Nghe bài giảng học thuật,C1,-0.4,vừa,"chủ đề trừu tượng, ý chính qua phép ẩn dụ"
+238,Nghe,q,Nghe hiểu cách nói giảm,C1,-0.2,cao,"nói giảm distantly related, ngầm bảo sai sự thật"
+239,Nghe,q,Nghe hiểu mỉa mai,C1,-0.3,vừa,"mỉa mai, by all means mang nghĩa ngược"
+240,Ngữ pháp,ord,Câu đơn giản,A1,0.0,cao,CEFR-J A1; Core Inventory A1; English Grammar Profile A1; GSE A1
+241,Ngữ pháp,ord,Câu phủ định hiện tại đơn,A1,0.1,cao,CEFR-J A1; Core Inventory A1; English Grammar Profile A1; GSE A1
+242,Ngữ pháp,ord,Câu hỏi với to be,A1,-0.2,cao,Core Inventory A1; English Grammar Profile A1; GSE A1
+243,Ngữ pháp,ord,There is / there are,A1,0.2,cao,CEFR-J A1+; Core Inventory A1; English Grammar Profile A1; GSE A1
+244,Ngữ pháp,ord,"Tính từ sở hữu (my, his, her...)",A1,0.0,cao,CEFR-J A1; Core Inventory A1; English Grammar Profile A1; GSE A1
+245,Ngữ pháp,ord,Quá khứ đơn,A1,0.3,cao,Test-English A1; CEFR-J A1+; Core Inventory A1; English Grammar Profile A1
+246,Ngữ pháp,ord,So sánh hơn,A2,-0.1,cao,Test-English A1; CEFR-J A1+; Core Inventory A1; English Grammar Profile A2; GSE A1; CEFR-J A2+; Core Inventory A2; English Grammar Profile A2; GSE A2
+247,Ngữ pháp,ord,Câu hỏi quá khứ đơn,A1,0.4,cao,Test-English A1; CEFR-J A1+; Core Inventory A1; English Grammar Profile A1
+248,Ngữ pháp,ord,"Have to, don't have to",A2,-0.1,cao,CEFR-J A2+; Core Inventory A2; English Grammar Profile A2; GSE A2
+249,Ngữ pháp,ord,Hiện tại tiếp diễn,A1,0.3,cao,Test-English A1; CEFR-J A1+; Core Inventory A1; English Grammar Profile A1; GSE A1
+250,Ngữ pháp,ord,Hiện tại hoàn thành,A2,0.2,vừa,Test-English A2; CEFR-J A2; Core Inventory A2; English Grammar Profile B1; GSE A1
+251,Ngữ pháp,ord,Câu điều kiện loại 2,B1,-0.1,vừa,Test-English A2; CEFR-J B1+; Core Inventory B1; English Grammar Profile A2; GSE B2
+252,Ngữ pháp,ord,"Mệnh đề quan hệ (who, which, whose)",A2,0.3,vừa,Test-English A2; CEFR-J A1+; Core Inventory B2; English Grammar Profile A2; GSE B1
+253,Ngữ pháp,ord,Bị động quá khứ,A2,0.2,cao,Test-English A2; CEFR-J A2; Core Inventory B1; English Grammar Profile A2
+254,Ngữ pháp,ord,Used to,B1,-0.2,cao,Test-English A2; English Profile B1; CEFR-J B1; Core Inventory A2; English Grammar Profile B1; GSE B1
+255,Ngữ pháp,ord,Câu ước với wish,B2,-0.3,cao,Test-English B1+; English Profile B2; Core Inventory B2; English Grammar Profile B1; GSE B2; Core Inventory B2; English Grammar Profile B2
+256,Ngữ pháp,ord,Câu tường thuật,B1,0.1,cao,Test-English B1; CEFR-J B2; English Grammar Profile B1; GSE B2; CEFR-J B1; English Grammar Profile B1; GSE B1
+257,Ngữ pháp,ord,"Nhờ, thuê ai làm gì (have something done)",B2,-0.3,cao,Test-English B1+; English Profile B2; CEFR-J B2+; English Grammar Profile B2; GSE B1
+258,Ngữ pháp,ord,Should have + phân từ,B2,-0.4,vừa,Test-English B1+; CEFR-J B2; Core Inventory B1; English Grammar Profile B1; GSE C1
+259,Ngữ pháp,ord,Tương lai hoàn thành,B2,-0.2,cao,Test-English B1+; Core Inventory B2; English Grammar Profile B2
+260,Ngữ pháp,ord,Đảo ngữ,C1,-0.4,cao,Test-English B2; British Council C1; Core Inventory C1; English Grammar Profile B2
+261,Ngữ pháp,ord,Đảo ngữ,C1,-0.3,cao,Test-English B2; British Council C1; Core Inventory C1; English Grammar Profile B2
+262,Ngữ pháp,ord,Câu nhấn mạnh với what,C1,-0.4,vừa,Test-English B2; British Council C1
+263,Ngữ pháp,ord,Đảo ngữ trong câu điều kiện,C1,-0.4,cao,Test-English B2; British Council C1; English Grammar Profile C1
+264,Ngữ pháp,ord,So sánh càng... càng...,B2,-0.2,vừa,Test-English B1+; English Grammar Profile B2
+265,Ngữ pháp,err,Hiện tại đơn,A1,0.1,cao,CEFR-J A1; Core Inventory A1; English Grammar Profile A1; GSE A1; CEFR-J A1; Core Inventory A1; English Grammar Profile A1; GSE A1
+266,Ngữ pháp,err,Động từ to be,A1,0.1,cao,CEFR-J A1; Core Inventory A1; English Grammar Profile A1; GSE A1; CEFR-J A1; Core Inventory A1; English Grammar Profile A1; GSE A1
+267,Ngữ pháp,err,Danh từ số nhiều,A1,0.2,vừa,Test-English A1; English Profile A1
+268,Ngữ pháp,err,Quá khứ đơn,A1,0.4,cao,Test-English A1; CEFR-J A1+; Core Inventory A1; English Grammar Profile A1
+269,Ngữ pháp,err,So sánh hơn,A2,-0.1,cao,Test-English A1; CEFR-J A1+; Core Inventory A1; English Grammar Profile A2; GSE A1; CEFR-J A2+; Core Inventory A2; English Grammar Profile A2; GSE A2
+270,Ngữ pháp,err,Phủ định quá khứ đơn,A1,0.3,cao,Test-English A1; CEFR-J A1+; Core Inventory A1; English Grammar Profile A1
+271,Ngữ pháp,err,Hiện tại hoàn thành,A2,0.1,vừa,Test-English A2; CEFR-J A2; Core Inventory A2; English Grammar Profile B1; GSE A1
+272,Ngữ pháp,err,Giới từ đi với tính từ,B1,-0.4,thấp,Test-English B1
+273,Ngữ pháp,err,Câu điều kiện loại 1,A2,0.3,cao,Test-English A2; CEFR-J A2; Core Inventory A2; English Grammar Profile A2
+274,Ngữ pháp,err,Look forward to + V-ing,B1,0.0,vừa,English Profile A2; Test-English B1
+275,Ngữ pháp,err,Chủ ngữ và động từ,B2,-0.3,thấp,"""the number of"" + động từ số ít: chỉ Test-English ghi nhóm này ở C1, giám khảo và thầy chấm 3,5; lấy B2"
+276,Ngữ pháp,err,Suggest + V-ing,B2,-0.4,thấp,Test-English B1+
+277,Ngữ pháp,err,Đảo ngữ,C1,-0.1,cao,Test-English B2; British Council C1; Core Inventory C1; English Grammar Profile B2
+278,Ngữ pháp,err,Chủ ngữ và động từ,C1,-0.4,vừa,hòa hợp chủ ngữ nâng cao: Test-English C1
+279,Ngữ pháp,err,Đảo ngữ,C1,-0.4,cao,Test-English B2; British Council C1; Core Inventory C1; English Grammar Profile B2
+280,Từ vựng,drag,Đồ ăn,A1,-0.1,cao,"tea A1, rice A1"
+281,Từ vựng,drag,Nhà cửa,A1,0.0,cao,"house A1, bedrooms A1"
+282,Từ vựng,drag,"Kết hợp từ (make, do, have)",A2,-0.1,vừa,"do homework, have a shower: phân biệt do, make, have; từ điển không có cụm này, AI xếp"
+283,Từ vựng,drag,Cụm động từ trong nhà,A2,0.1,cao,"giáo trình dựng từ English Profile: turn off A2, put on A2"
+284,Từ vựng,drag,Tiền bạc,B1,-0.2,cao,"saves A2, afford B1"
+285,Từ vựng,drag,"Kết hợp từ (make, do)",A2,0.2,vừa,"make a mistake, do the work; từ điển không có cụm này, AI xếp"
+286,Từ vựng,drag,Kinh doanh,B1,-0.1,vừa,"make a profit; fall B1; từ điển không có cụm này, AI xếp"
+287,Từ vựng,drag,Cụm động từ (phrasal verbs),B2,-0.3,cao,"giáo trình dựng từ English Profile: turn down B1 đến B2, put up with B2"
+288,Từ vựng,drag,Kết hợp từ nâng cao,B2,-0.1,vừa,"come under pressure, take responsibility; từ điển không có cụm này, AI xếp"
+289,Từ vựng,drag,Kết hợp từ nâng cao,C1,-0.1,cao,"fierce B2, deadlock C1"
+290,Đọc,drag,Từ nối câu,A1,0.1,vừa,"từ vựng A1 (95% của 14 chữ), từ nối A1"
+291,Đọc,drag,Từ nối câu,A1,0.2,vừa,"từ vựng A1 (95% của 15 chữ), từ nối A1"
+292,Đọc,drag,"Từ nối câu (so, however)",B1,-0.3,vừa,"từ vựng A1 (95% của 13 chữ), từ nối B1"
+293,Đọc,drag,Từ nối thời gian,A2,0.1,vừa,"từ vựng A2 (95% của 14 chữ), từ nối A2"
+294,Đọc,drag,Liên kết các câu trong đoạn,B1,0.1,vừa,"từ vựng A2 (95% của 23 chữ), từ nối B1"
+295,Đọc,drag,Liên kết các câu trong đoạn,B1,-0.2,vừa,"từ vựng A2 (95% của 14 chữ), từ nối B1"
+296,Đọc,drag,Liên kết các câu trong đoạn,B2,-0.4,vừa,"từ vựng B2 (95% của 19 chữ), từ nối B1"
+297,Đọc,drag,Liên kết các câu trong đoạn,B1,0.4,vừa,"từ vựng B1 (95% của 13 chữ), từ nối B1"
+298,Đọc,drag,Liên kết các câu nâng cao,C1,0.1,vừa,"từ vựng B2 (95% của 20 chữ), từ nối C1"
+299,Đọc,drag,Liên kết các câu nâng cao,C1,0.0,vừa,"từ vựng B2 (95% của 15 chữ), từ nối C1"
+300,Từ vựng,mat,Đồ ăn,A1,-0.2,cao,"apple A1, water A1, bread A1, milk A1, egg A1"
+301,Từ vựng,mat,Con người,A1,-0.2,cao,"mother A1, brother A1, teacher A1, friend A1, doctor A1"
+302,Từ vựng,mat,Tính từ cơ bản,A1,-0.2,cao,"big A1, small A1, hot A1, cold A1, new A1"
+303,Từ vựng,mat,Hoạt động,A1,-0.2,cao,"run A1, sleep A1, read A1, write A1, listen A1"
+304,Từ vựng,mat,Tính từ,A2,-0.2,cao,"cheap A2, crowded A2, safe A2, empty A2, heavy A1"
+305,Từ vựng,mat,Từ trái nghĩa,A1,0.3,cao,"early A1, buy A1, arrive A1, remember A1, strong A1"
+306,Từ vựng,mat,Đi lại và du lịch,A2,-0.2,cao,"airport A1, ticket A1, luggage B1, passport B1, flight A2"
+307,Từ vựng,mat,"Cặp từ dễ nhầm (lend, borrow)",A1,0.4,thấp,"borrow A1, lend A2, win A1, miss A1, choose A1; giám khảo chấm 1.9, lấy ở giữa"
+308,Từ vựng,mat,Kết hợp từ,B1,-0.1,vừa,"pay attention, catch a cold, break the law; từ điển không có cụm này, AI xếp"
+309,Từ vựng,mat,Tính cách,B1,-0.1,cao,"reliable B1, generous B1, stubborn B1, confident A2, shy A1"
+310,Từ vựng,mat,Từ đồng nghĩa,A2,0.3,cao,"begin A1, repair A2, purchase B2, require B1, attempt A2"
+311,Từ vựng,mat,Cụm động từ (phrasal verbs),B1,-0.1,cao,"giáo trình dựng từ English Profile: give up B1, put off B1, turn down B1, look after A2, find out A2"
+312,Từ vựng,mat,Tính từ học thuật,B1,0.1,cao,"significant A2, reluctant B2, efficient B1, temporary B1, accurate B1"
+313,Từ vựng,mat,Cụm động từ (phrasal verbs),B2,-0.1,cao,"tolerate B2, postpone B2, investigate B2, encounter B1, abandon B1"
+314,Từ vựng,mat,Kinh doanh,B1,0.3,cao,"shortage B1, surplus C1, deadline B1, budget A2, profit B2"
+315,Từ vựng,mat,Danh từ học thuật,B1,0.0,thấp,"consequence A2, evidence A2, approach B1, concern A2, benefit B1; giám khảo chấm 3.0, lấy ở giữa"
+316,Từ vựng,mat,Tính từ học thuật,C1,-0.1,cao,"ubiquitous C1, obsolete C1, futile C1, tedious C1, candid C1"
+317,Từ vựng,mat,Động từ học thuật,C1,-0.1,cao,"mitigate C1, exacerbate C1, undermine C1, advocate C1, scrutinise C1"
+318,Từ vựng,mat,Tính từ học thuật,C1,0.0,cao,"meticulous C1, ambivalent C1, resilient C1, frugal B2, verbose C1"
+319,Từ vựng,mat,Động từ học thuật,C1,0.0,cao,"concede B2, allege C1, refute B2, elicit C1, curb C1"
+320,Nghe,dic,Nghe và ghi lại câu,A1,0.0,cao,"câu ngắn, toàn từ cơ bản nghe rõ"
+321,Nghe,dic,Nghe và ghi lại câu,A1,0.0,cao,"câu hỏi bốn từ quen, nghe rõ"
+322,Nghe,dic,Nghe và ghi lại câu,A1,0.0,cao,"bốn từ quen, phát âm rõ từng từ"
+323,Nghe,dic,Nghe và ghi lại câu,A1,0.0,cao,"năm từ quen về sinh hoạt, nghe rõ"
+324,Nghe,dic,Nghe và ghi lại câu,A1,0.2,vừa,"câu gọi món quen thuộc, a cup of nối âm"
+325,Nghe,dic,Nghe và ghi lại câu,A2,-0.2,cao,"câu hỏi quen, does lướt, close lẫn clothes"
+326,Nghe,dic,Nghe và ghi lại câu,A2,-0.2,thấp,"câu ngắn từ quen, went dễ lẫn want; hai người phân loại lệch nhau"
+327,Nghe,dic,Nghe và ghi lại câu,A2,-0.2,cao,"so sánh hơn, than dạng yếu, câu ngắn"
+328,Nghe,dic,Nghe âm nối,B1,-0.3,vừa,"I've been rút gọn, for an hour nối âm"
+329,Nghe,dic,Nghe câu hỏi gián tiếp,B1,-0.1,vừa,"câu hỏi gián tiếp tám từ, Could you nối âm"
+330,Nghe,dic,Nghe âm nối,A2,0.2,thấp,"used to đọc lướt, live dễ lẫn leave; hai người phân loại lệch nhau"
+331,Nghe,dic,Nghe câu bị động,B1,-0.1,cao,"has been moved bị động, dạng yếu been"
+332,Nghe,dic,Nghe dạng nói nhanh,B1,0.0,thấp,"Have yếu nghe như of, left it on nối âm; hai người phân loại lệch nhau"
+333,Nghe,dic,Nghe dạng nói nhanh,B2,-0.4,vừa,"I'd known rút gọn khó nghe, known about nối âm"
+334,Nghe,dic,Nghe dạng nói nhanh,B1,0.2,vừa,"hardly any room nối âm, nghĩa phủ định ngầm"
+335,Nghe,dic,Nghe dạng nói nhanh,B1,-0.1,vừa,"supposed to nuốt âm d, all weekend nối âm"
+336,Nghe,dic,Nghe câu phức nói nhanh,B2,-0.1,cao,"He'd rather rút gọn, didn't mention it nối âm"
+337,Nghe,dic,Nghe câu đảo ngữ,C1,-0.4,cao,"đảo ngữ Little did they, lay ahead hiếm gặp"
+338,Nghe,dic,Nghe âm dễ nhầm,B2,-0.2,vừa,"can't help wondering nói liền, cặp wandering gây nhiễu"
+339,Nghe,dic,Nghe dạng nói nhanh,B2,-0.3,vừa,"wouldn't have dạng yếu, have nghe như of"

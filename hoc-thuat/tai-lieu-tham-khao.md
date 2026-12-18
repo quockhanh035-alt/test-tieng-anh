@@ -17,5 +17,10 @@ Cột "Đã đọc" ghi thật: bản tóm tắt, trang giới thiệu hay toàn
 | *Unveiling the Black Box of Item Difficulty* (2026), https://doi.org/10.3390/ai7070249 | Chuyên gia người cũng chấm độ khó không đều | Tóm tắt |
 | IELTS, *IELTS and the CEFR*, https://ielts.org/organisations/ielts-for-organisations/compare-ielts/ielts-and-the-cefr | Quy đổi: B1 4.0-5.0, B2 5.5-6.5, C1 từ 7.0 (ngưỡng C1 nằm giữa 6.5 và 7) | Trang chính thức và trang IDP |
 | Dao (2008), *TESOL Working Papers*, Hawaii Pacific University; Le Thi Kim Duc (2024), *TNU Journal*; Tran (2024), *rEFLections* 31(2) | Lỗi người Việt: thì, to be, mạo từ, giới từ | Tóm tắt |
+| Test-English, bảng mục lục ngữ pháp theo bậc, https://test-english.com/?p=12973 | Bậc bắt đầu dạy từng điểm ngữ pháp | Các dòng liên quan |
+| British Council LearnEnglish, *C1 grammar* và *B1-B2 grammar* | Như trên, nhóm C1 | Danh sách bài |
+| ĐH Palermo, *English Syllabus* (2023), dựng từ English Profile | Bậc cụm động từ | Các mục liên quan |
+| Council of Europe, bảng mô tả nghe, https://rm.coe.int/168045b15e | Xếp bậc câu nghe | Phần nghe |
+| Laufer và Ravenhorst-Kalovski (2010), *Reading in a Foreign Language* 22(1) | Ngưỡng biết 95% số chữ để hiểu bài | Tóm tắt. Nghiên cứu lặp lại năm 2025 (Webb và cộng sự) không thấy khác biệt rõ giữa 90%, 95%, 98%, nên 95% là mốc quy ước |
 
 Dự án kỹ năng trên mạng đã xem: `titulartarantula/mcq-item-writer` (phần tài liệu cấm dùng thương mại, nên KHÔNG chép), `pgmj/psychometrics-skill` (dành cho bảng hỏi đã có dữ liệu, chưa hợp).
