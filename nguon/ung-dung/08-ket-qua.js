@@ -15,7 +15,11 @@ function finish(){
  const r={name:S.name,date:Date.now(),ms:S.ms,ans:S.ans},g=grade(S.ans),hk="kb_hist",H=store.get(hk,{}),k=key(S.name),prev=(H[k]||[]).filter(x=>x.th===THANG).slice(-1)[0];
  (H[k]=H[k]||[]).push({d:r.date,t:g.t,lv:g.lv,th:THANG});store.set(hk,H);
  const sn=store.get("kb_seen",{});sn[k]=[...new Set([...(sn[k]||[]),...S.ans.map(a=>a[0])])];if(sn[k].length>230)sn[k]=sn[k].slice(-150);store.set("kb_seen",sn);store.del("kb_cur");
- result(r,g,prev)}
+ guiKetQua(g,H[k].length);result(r,g,prev)}
+/* Gửi bản ẩn danh về Google Sheet của thầy: không có tên, chỉ có đáp án, thời gian, bậc. Lỗi mạng thì bỏ qua, học sinh không thấy gì. */
+function guiKetQua(g,lan){try{if(!THU_KET_QUA||SAMPLE||DEMO||location.protocol!=="https:")return;
+ const d={v:THANG,id:Math.random().toString(36).slice(2,10),n:S.total,bd:S.start,ms:S.ms,t:Math.round(g.t*100)/100,lv:g.lv,lan,a:S.ans.map(x=>x[0]+"."+x[1]).join(",")};
+ fetch(THU_KET_QUA,{method:"POST",mode:"no-cors",keepalive:true,headers:{"Content-Type":"text/plain"},body:JSON.stringify(d)}).catch(()=>{})}catch(e){}}
 function tags(r,g){const w=[],o=[];r.ans.slice().sort((a,b)=>diff(BANK[a[0]])-diff(BANK[b[0]])).forEach(([i,c])=>{const q=BANK[i];if(!LADUNG(c)&&diff(q)<=g.t+.75&&!w.includes(q[3]))w.push(q[3])});
  r.ans.slice().sort((a,b)=>diff(BANK[b[0]])-diff(BANK[a[0]])).forEach(([i,c])=>{const q=BANK[i];if(c===0&&!o.includes(q[3])&&!w.includes(q[3]))o.push(q[3])});return{w:w.slice(0,4),o:o.slice(0,4)}}
 /* mỗi kỹ năng một màu, một hình: dùng chung cho trang kết quả và ảnh */
