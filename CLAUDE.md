@@ -97,4 +97,5 @@ Thoáng, ít chữ, ít màu: xanh aqua #85CED1, xanh đậm #0B3338, vàng #FFD
 - Đo "chữ không nhảy" và "không cuộn" bằng bộ kiểm tra, đừng tin mắt.
 - Không có iPhone thật để thử. Nói rõ điều này khi báo cáo thay đổi về cảm ứng, âm thanh hoặc mép màn hình.
 - Độ khó hiện là ước lượng, chưa hiệu chỉnh bằng học sinh thật. Giám khảo AI giúp bắt câu sai bậc, không thay được người thật.
+- Đổi bậc hoặc độ khó nhiều câu: tăng `THANG` (`03-am-thanh.js`) và số đầu mã trong `pack()`. Đổi số ô chữ của một câu: tăng `v` trong `draw()` và `06-mo-dau.js`. Quên thì học sinh mất tiếng, thấy ô hỏng hoặc bị so điểm hai thang khác nhau.
 - Đừng đưa số câu cho giám khảo: ngân hàng xếp theo bậc nên nhìn số là đoán được bậc.

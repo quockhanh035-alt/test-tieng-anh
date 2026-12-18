@@ -838,6 +838,8 @@ const key=n=>n.trim().toLowerCase().replace(/\s+/g," ");
 const dstr=ms=>{const d=new Date(ms),p=x=>String(x).padStart(2,"0");return p(d.getDate())+"/"+p(d.getMonth()+1)+"/"+d.getFullYear()};
 function toast(t){const e=$("#toast");e.textContent=t;e.classList.add("on");clearTimeout(toast.t);toast.t=setTimeout(()=>e.classList.remove("on"),2600)}
 function show(id){document.querySelectorAll("main").forEach(m=>m.hidden=m.id!==id);scrollTo(0,0);if(id!=="res"&&id!=="tea")fitAll()}
+/* Tăng THANG mỗi khi đổi bậc hoặc độ khó cả ngân hàng: để tải lại gói tiếng, và không so điểm hai thang khác nhau. Khi đó tăng cả số đầu mã kết quả trong pack(). */
+const THANG=2;
 /* ---------- âm thanh ---------- */
 /* Phát qua Web Audio (chạy được cả khi trang bị nhúng trong app), hỏng thì lùi về thẻ audio thường. */
 let ac=null,node=null,fb=null,turn=0;const bufs={};
@@ -849,7 +851,7 @@ const packs={};
 function loadPack(v){if(packs[v])return packs[v];return packs[v]=(async()=>{
   const inl=()=>{const e=document.getElementById("au-"+v);return e&&e.dataset.ok!==undefined&&e.nextElementSibling?JSON.parse(e.textContent):null};
   if(ONEFILE){for(let n=0;n<600;n++){const d=inl();if(d)return Object.assign(AUDIO,d);if(document.readyState!=="loading"){const e=document.getElementById("au-"+v);if(e)return Object.assign(AUDIO,JSON.parse(e.textContent));break}await new Promise(r=>setTimeout(r,200))}throw new Error("no pack")}
-  const r=await fetch("audio-"+v+".json");if(!r.ok)throw new Error("http "+r.status);return Object.assign(AUDIO,await r.json())})().catch(e=>{delete packs[v];throw e})}
+  const r=await fetch("audio-"+v+".json?b="+THANG);if(!r.ok)throw new Error("http "+r.status);return Object.assign(AUDIO,await r.json())})().catch(e=>{delete packs[v];throw e})}
 async function preload(v){for(const x of [1,2,3,4,5].sort((a,b)=>Math.abs(a-v)-Math.abs(b-v)))try{await loadPack(x)}catch(e){}}
 const raw=async id=>{if(!AUDIO[id])await loadPack(BANK[id][1]);return AUDIO[id]};
 const decode=async id=>{if(bufs[id])return bufs[id];const b=atob(await raw(id)),u=new Uint8Array(b.length);for(let i=0;i<b.length;i++)u[i]=b.charCodeAt(i);
@@ -1131,17 +1133,16 @@ addEventListener("visibilitychange",()=>{if(S&&!$("#quiz").hidden){if(document.h
 /* ---------- mã kết quả ---------- */
 const sum=b=>{let h=0x811c;for(const x of b){h^=x;h=(h*0x0193+0x2b)&0xffff}return h};
 function pack(r){const nb=new TextEncoder().encode(r.name),m=Math.floor(r.date/6e4),sec=Math.min(65535,Math.round(r.ms/1000));
- const b=[2,m>>>24&255,m>>>16&255,m>>>8&255,m&255,sec>>8,sec&255,r.ans.length];r.ans.forEach(([i,c])=>{const v=i<<3|c;b.push(v>>8,v&255)});b.push(...nb);const h=sum(b);
+ const b=[3,m>>>24&255,m>>>16&255,m>>>8&255,m&255,sec>>8,sec&255,r.ans.length];r.ans.forEach(([i,c])=>{const v=i<<3|c;b.push(v>>8,v&255)});b.push(...nb);const h=sum(b);
  return "KB2-"+btoa(String.fromCharCode(h>>8,h&255,...b)).replace(/\+/g,"-").replace(/\//g,"_").replace(/=+$/,"")}
 function unpack(code){try{const s=atob(code.slice(4).replace(/-/g,"+").replace(/_/g,"/")),a=[...s].map(c=>c.charCodeAt(0)),b=a.slice(2);
- if((a[0]<<8|a[1])!==sum(b)||(b[0]!==1&&b[0]!==2))return null;const n=b[7],ans=[];for(let k=0;k<n;k++){const x=b[8+2*k],y=b[9+2*k];ans.push(b[0]===1?[x,y]:[(x<<8|y)>>3,y&7])}if(ans.some(x=>!BANK[x[0]]||x[1]>4))return null;
- return {date:((b[1]*16777216)+(b[2]<<16)+(b[3]<<8)+b[4])*6e4,ms:(b[5]<<8|b[6])*1000,ans,name:new TextDecoder().decode(new Uint8Array(b.slice(8+2*n)))}}catch(e){return null}}
+ if((a[0]<<8|a[1])!==sum(b)||![1,2,3].includes(b[0]))return null;const n=b[7],ans=[];for(let k=0;k<n;k++){const x=b[8+2*k],y=b[9+2*k];ans.push(b[0]===1?[x,y]:[(x<<8|y)>>3,y&7])}if(ans.some(x=>!BANK[x[0]]||x[1]>4))return null;
+ return {cu:b[0]<3,date:((b[1]*16777216)+(b[2]<<16)+(b[3]<<8)+b[4])*6e4,ms:(b[5]<<8|b[6])*1000,ans,name:new TextDecoder().decode(new Uint8Array(b.slice(8+2*n)))}}catch(e){return null}}
 
 /* ---------- kết quả ---------- */
 const posText=(t,lv)=>{if(lv===0)return"";const f=t-CUT-lv;return lv===5?"":f<.33?"mức đầu":f<.67?"mức giữa":"mức cuối"};
 const fullLv=g=>{const p=posText(g.t,g.lv);return p?`${LV[g.lv]}, ${p}`:g.lv===5?"C1 trở lên":"A0"};
 const pct=t=>Math.max(2,Math.min(98,(t-CUT)/6*100));
-const THANG=2;   // tăng lên mỗi khi đổi bậc hoặc độ khó cả ngân hàng, để không so điểm hai thang khác nhau
 function finish(){
  const r={name:S.name,date:Date.now(),ms:S.ms,ans:S.ans},g=grade(S.ans),hk="kb_hist",H=store.get(hk,{}),k=key(S.name),prev=(H[k]||[]).filter(x=>x.th===THANG).slice(-1)[0];
  (H[k]=H[k]||[]).push({d:r.date,t:g.t,lv:g.lv,th:THANG});store.set(hk,H);
@@ -1220,7 +1221,7 @@ function teacher(){show("tea");$("#tc").oninput=()=>{const m=$("#tc").value.matc
  if(!m.length){o.innerHTML=$("#tc").value.trim()?'<p class="note">Không thấy mã nào. Mã bắt đầu bằng KB2-.</p>':"";return}
  o.innerHTML=[...new Set(m)].map(c=>{const r=unpack(c);if(!r)return'<details><summary>Mã này bị thiếu hoặc đã bị sửa. Nhờ học viên gửi lại.</summary></details>';const g=grade(r.ans),ok=r.ans.filter(a=>a[1]===0).length;
  return`<details ${m.length===1?"open":""}><summary><b>${LV[g.lv]}</b><span>${esc(r.name)}</span><span>${dstr(r.date)}</span><span>${Math.max(1,Math.round(r.ms/6e4))} phút</span><span>Đúng ${ok}/${r.ans.length}</span></summary>
- <p>Chi tiết: ${fullLv(g)}. IELTS ước tính: ${IELTS[g.lv]}.${g.near!==null?` Gần ranh giới với ${LV[g.near]}.`:""}</p>${skillRows(g)}
+ ${r.cu?'<p class="note">Bài làm trước khi xếp lại bậc câu hỏi, nên bậc ở đây có thể khác tin nhắn học viên đã gửi.</p>':""}<p>Chi tiết: ${fullLv(g)}. IELTS ước tính: ${IELTS[g.lv]}.${g.near!==null?` Gần ranh giới với ${LV[g.near]}.`:""}</p>${skillRows(g)}
  <div class="tw"><table><tr><th>Câu</th><th>Kỹ năng</th><th>Bậc</th><th>Đề</th><th>Học viên chọn</th><th>Đáp án</th></tr>${r.ans.map(([i,a],k)=>{const q=BANK[i];return`<tr><td>${k+1}</td><td>${SN[q[0]]}<small>${esc(TITLE[q[4]==="q"?q[0]:q[4]])}: ${esc(q[3])}</small></td><td>${LV[q[1]]}</td><td>${esc(q[4]==="ord"?vnOf(q):q[4]==="dic"?"(nghe và sắp xếp)":q[5].replace(/[\[\]]/g,""))}${q[7]&&(q[0]==="r"||q[0]==="l")?`<small>${esc(q[7])}</small>`:""}</td><td class="${a===0?"ok":"no"}">${a===4?"Không chắc":CHOICE[q[4]]?esc(q[6][a]):a===0?"Đúng":"Sai"}</td><td>${a===0&&CHOICE[q[4]]?"Đúng":esc(CHOICE[q[4]]?q[6][0]:answerText(q))}</td></tr>`}).join("")}</table></div></details>`}).join("")}}
 function route(){if(location.hash==="#giaovien")teacher()}
 addEventListener("hashchange",route);route();

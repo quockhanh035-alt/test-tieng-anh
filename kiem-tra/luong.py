@@ -33,6 +33,7 @@ async def main():
             dung('không có lỗi mã',not er,er);await p.context.close()
         er=[];p=await mo(b,430,775,'#giaovien',loi=er);print('TRANG GIÁO VIÊN')
         m=await p.evaluate("pack({name:'An Bình',date:Date.now(),ms:6e5,ans:BANK.map((q,i)=>i).filter(i=>i%14===0).map(i=>[i,i%3?0:1])})");await p.fill('#tc','em gửi thầy '+m);dung('đọc được mã kết quả','An Bình' in await p.inner_text('#to'),m)
+        cu=await p.evaluate("m=>{const a=[...atob(m.slice(4).replace(/-/g,'+').replace(/_/g,'/'))].map(c=>c.charCodeAt(0)).slice(2);a[0]=2;const h=sum(a);return 'KB2-'+btoa(String.fromCharCode(h>>8,h&255,...a)).replace(/\\+/g,'-').replace(/\\//g,'_').replace(/=+$/,'')}",m);dung('mã mới không có lời nhắc thang cũ','trước khi xếp lại' not in await p.inner_text('#to'));await p.fill('#tc',cu);x=await p.inner_text('#to');dung('mã làm từ bản cũ: đọc được và có lời nhắc','An Bình' in x and 'trước khi xếp lại' in x,x[:200])
         dung('mã bị sửa thì báo',await p.evaluate("unpack(arguments[0])||1" if 0 else "m=>unpack(m.slice(0,-3)+'AAA')===null",m));dung('không có lỗi mã',not er,er)
         await p.context.close();er=[];p=await mo(b,430,775,loi=er);V=p.evaluate;print('CÂU HỎI VÀ BẢN CŨ')
         x=await V("""async()=>{wake();const o=[];for(let i=0;i<BANK.length;i++)if(BANK[i][0]==='l')try{const d=(await decode(i)).duration;if(d<.8)o.push(i+' ngắn '+d)}catch(e){o.push(i+' '+e)}return o}""");dung('mọi câu nghe giải mã được tiếng',not x,x)
