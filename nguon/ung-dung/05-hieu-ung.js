@@ -1,7 +1,8 @@
 /* ---------- hiệu ứng nổ: dưới 0,6 giây, không chặn thao tác ---------- */
 const PT=[];let fxOn=false;
 const TIER=s=>s>=20?3:s>=10?2:s>=5?1:0;
-const PAL=[["#FFD978","#fff","#F59CA6","#FF8A00","#9FF0BE"],["#FFC21A","#FFE98A","#fff","#FF8A00"],["#FF6A00","#FFC04D","#E5194B","#fff"],["#7A2BF0","#FF6AD5","#2F6BFF","#fff","#FFD978"]];
+/* cùng bảng màu với thanh combo: kem, vàng nắng, mật ong, san hô */
+const PAL=[["#FFD978","#fff","#F59CA6","#FFB84D","#BFEFEA"],["#FFC83D","#FFEDB0","#fff","#FFB020"],["#FFA63D","#FFE08A","#FF7E5F","#fff"],["#FF7E5F","#FFC83D","#fff","#FFA9B5","#2FB6B0"]];
 /* tỏa hạt từ một điểm. a0..a1: góc, v: quãng bay, T: thời gian ms, star: toàn sao */
 function emit(x,y,n,o){if(CALM)return;const t=performance.now()+(o.wait||0);for(let i=0;i<n;i++){const py=y+(Math.random()-.5)*(o.h||0);let a=o.a0+(o.a1-o.a0)*Math.random(),v=o.v*(.35+Math.random()*.75);
   /* sắp bay qua mép trên thì đổi hướng xuống, phần còn lại bay ngắn lại, để sao không bị cắt */

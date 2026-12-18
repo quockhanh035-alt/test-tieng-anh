@@ -64,7 +64,9 @@ async def main():
                 if sb=='allow-scripts' and T[k]==1:
                     await p.wait_for_timeout(110);await p.screenshot(path=f'{ANH}/{name}-fb-{k}-{"ok" if go else "no"}.png')
                 await p.wait_for_timeout(230);await tap('#go')
-            await p.wait_for_timeout(300);ok=await f.is_visible('#res');lv=await f.inner_text('.lvl') if ok else '-'
+            await p.wait_for_timeout(300)
+            if await f.is_visible('#van0'):await tap('#van0');await p.wait_for_timeout(300)   # robot làm nhanh hơn người nên có lúc bị nhắc làm lại
+            ok=await f.is_visible('#res');lv=await f.inner_text('.lvl') if ok else '-'
             LOI+=len(er)+(not ok);print(name,dict(T),'| kéo',drags,'| lệch',bad,'| kết quả',lv,await f.evaluate("[...document.querySelectorAll('.st b')].map(e=>e.innerText).join(' ')"),er)
             if sb=='allow-scripts':
                 await p.wait_for_timeout(1700);await f.evaluate("scrollTo(0,0)");await p.screenshot(path=f'{ANH}/{name}-res.png')

@@ -7,6 +7,9 @@ function toast(t){const e=$("#toast");e.textContent=t;e.classList.add("on");clea
 /* mở cửa sổ: không để viền chọn sẵn trên nút đầu tiên; đóng bằng dấu X hoặc chạm ra ngoài */
 function moHop(d){d.showModal();const h=d.querySelector("h2");if(h){h.tabIndex=-1;h.focus({preventScroll:true})}}
 document.addEventListener("click",e=>{const d=e.target.closest("dialog");if(d&&(e.target.closest(".dx")||e.target===d&&d.querySelector(".dx")&&e.detail))d.close()});
+/* giữ ngón tay lâu không được bôi đen chữ hay hiện kính lúp, trừ ô gõ, ảnh kết quả và trang giáo viên. Đi kèm user-select:none trong CSS. */
+const GO=e=>e.target&&e.target.closest&&e.target.closest("input,textarea,#tea,#shot");
+["selectstart","contextmenu","dragstart"].forEach(t=>document.addEventListener(t,e=>{if(!GO(e))e.preventDefault()}));
 /* rung máy: Android. iPhone không cho trang web tự rung (Safari không có navigator.vibrate) */
 const rung=p=>{try{navigator.vibrate&&navigator.vibrate(p)}catch(e){}};
 function show(id){document.querySelectorAll("main").forEach(m=>m.hidden=m.id!==id);scrollTo(0,0);if(id!=="res"&&id!=="tea")fitAll()}

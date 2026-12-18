@@ -121,4 +121,10 @@ Thoáng, ít chữ, ít màu: xanh aqua #85CED1, xanh đậm #0B3338, vàng #FFD
 - Không còn nút "Tôi không chắc" (thầy bỏ 18/12): học sinh không biết sẽ đoán. Mô phỏng: tỉ lệ bị báo cao bậc tăng từ khoảng 6 đến 7% lên 13 đến 16%. Thầy chọn chấm khắt khe hơn (19/12): `GUESS` 0,25 và `CHAT` trừ 0,1 bậc, kéo về khoảng 9% (25 câu) và 6% (40 câu). Mã kết quả đổi sang số đầu 4.
 - Sao và hạt: `emit()` tự đổi hướng để không bay qua mép trên, vì trên iPhone mép trên trang nằm ngay dưới thanh tiêu đề.
 - Nút tròn có chiều sâu: lồng hai hình tròn (xem `.spk`), đừng dùng bóng đổ lệch xuống, nhìn sẽ thành bầu dục.
+- Cấm bôi đen chữ khi giữ ngón tay: đặt `user-select:none` cho mọi phần tử, chỉ mở ở ô gõ, ảnh kết quả (giữ để lưu) và trang giáo viên. Thêm ô gõ mới thì không cần làm gì.
+- Nút giữ (`giuNut`): màu dâng do mã tính từng khung hình, không dùng transition hay animation của CSS, vì hai thứ đó từng làm nút xanh ngay lập tức.
+- Làm vội (`khoan()`, màn `#r0`): từ 40% số câu vừa sai vừa bấm dưới 2,5 giây (4,5 giây với dạng kéo thả), hoặc trung bình dưới 3,5 giây một câu mà đúng dưới nửa. Luôn cho nút "Vẫn xem kết quả".
+- "Bạn làm tốt" (`tags`) chỉ khen chủ đề làm đúng hết và không quá nửa bậc trên sức. `luong.py` kiểm tra bằng 200 bài giả.
+- Đừng đặt lớp `c0` đến `c4` cho hình vẽ: trùng với lớp có sẵn, từng làm mất chân của bảng.
+- Trang kết quả trên máy thấp (dưới 700px): luật riêng nằm CUỐI `giao-dien.css`, đặt lên trên thì bị đè.
 - Đừng đưa số câu cho giám khảo: ngân hàng xếp theo bậc nên nhìn số là đoán được bậc.

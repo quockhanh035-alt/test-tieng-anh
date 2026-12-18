@@ -166,6 +166,7 @@ function check(skip){if(phase!=="ask")return;
  /* câu sắp xếp chỉ lệch chỗ một từ: cho xem lại một lượt, chưa tính sai. Nút Kiểm tra khóa tới khi học sinh đổi gì đó. */
  if(!skip&&!cur.lai&&Q.gan&&!Q.right()&&Q.gan()){cur.lai=1;keep();ready(false);keu("nham");rung(25);lac();toast("Gần đúng! Lệch chỗ một từ");return}
  const q=BANK[cur.i],k=q[4],ok=!skip&&Q.right(),code=skip?4:ok&&cur.lai?5:Q.code(),w=$("#qb");phase="done";lock=Date.now();stopAudio();
+ if(!ok&&Date.now()-hien<(CHOICE[k]?2500:4500))S.voi=(S.voi||0)+1;   /* sai mà bấm quá nhanh: dấu hiệu nghịch, xem finish() */
  const had=S.st||0;S.ans.push([cur.i,code]);S.cur=null;S.st=ok?had+1:0;keep();Q.reveal(ok,skip);
  const big=ok&&S.st%5===0;if(q[0]==="r"&&k==="q"||k!=="dic"&&w.querySelector(".bd.nf"))thayChu(w,ok);mood(w,ok?"win":"sad",ok?"up":"dn");w.classList.remove("ok","no");void w.offsetWidth;w.classList.add(ok?"ok":"no");
  if(ok){burst(big,TIER(S.st));keu(big?"moc":"dung",S.st)}else if(!skip)keu("sai");
@@ -179,7 +180,7 @@ function check(skip){if(phase!=="ask")return;
  $(".fb").innerHTML=`<h2>${ok?YES[Math.floor(Math.random()*YES.length)]:skip?"Xem đáp án":k==="mat"?`Nhầm ${Q.miss()} lần`:"Chưa đúng"}</h2>`+p.join("");
  $(".foot").classList.add(ok?"good":"bad");$(".foot").classList.toggle("one",!p.length);$("#go").textContent=S.ans.length>=N()?"Xem kết quả":"Tiếp tục";ready(true);head();
  const fr=fitWork();if(fr&&!CALM)fr.R.forEach((y,e)=>{if(!e.offsetHeight)return;const d=y-e.getBoundingClientRect().top;if(Math.abs(d)>2)e.animate([{transform:`translateY(${d}px)`},{transform:"none"}],{duration:200,easing:"ease-out"})});
- const b=$(".bar"),c=$(".cb");b.classList.remove("hit","lose");void b.offsetWidth;if(ok){b.classList.add("hit");barStars(S.st);if(S.st>1){c.classList.remove("pop");void c.offsetWidth;c.classList.add("pop")}if(big)bigText("Combo x"+S.st,["","#FF8A00","#E5194B","#7A2BF0"][TIER(S.st)])}else if(had>1)b.classList.add("lose")}
+ const b=$(".bar"),c=$(".cb");b.classList.remove("hit","lose");void b.offsetWidth;if(ok){b.classList.add("hit");barStars(S.st);if(S.st>1){c.classList.remove("pop");void c.offsetWidth;c.classList.add("pop")}if(big)bigText("Combo x"+S.st,["","#F0A000","#F27A2A","#EE5A5A"][TIER(S.st)])}else if(had>1)b.classList.add("lose")}
 function next(){if(Date.now()-lock<220)return;stopAudio();if(S.ans.length>=N()&&!SAMPLE){finish();return}draw();if(document.activeElement)document.activeElement.blur();render()}
 $("#go").onclick=()=>phase==="ask"?check():next();
 $("#qb").addEventListener("click",e=>{if(e.target.closest("#nol")){stopAudio();moHop($("#dn"))}});

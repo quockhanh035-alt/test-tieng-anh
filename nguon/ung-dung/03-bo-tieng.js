@@ -4,7 +4,7 @@ const GIOT=(()=>{
  const not=s=>523.25*2**(s/12);   // s = số nửa cung tính từ nốt Đô
  /* Combo 1 đến 4: bản thầy thích, leo từng nốt. Từ 6 trở đi: hợp âm căng dần rồi giải quyết ở mốc 10, 15, 20; mỗi chặng 5 câu nâng giọng thêm. */
  const LEO=[0,2,4,7,9,12],TANG=[0,2,4,5,7,9,9],NAC=[[0,7],[0,5,9],[4,7,12],[7,11,14,19]],CHU=[12,16,19,24],MOC=[[CHU],[[11,14,19,23],CHU],[[9,12,17,21],[11,14,19,23],CHU]];
- const TO=/*TO*/{bam:0.5,vao:0.52,muc:0.75,canh:0.98,cham:1.02,tha:0.48,cap:1.14,nham:0.64,dung:0.66,moc:0.44,sai:0.67,ketqua:0.44,bac:0.72,moi:0.54,nhay:0.52,giu:1.77,chup:0.86}/*HET*/;
+ const TO=/*TO*/{bam:0.5,vao:0.52,muc:0.75,canh:0.98,cham:1.02,tha:0.48,cap:1.14,nham:0.64,dung:0.66,moc:0.44,sai:0.67,ketqua:0.44,bac:0.72,moi:0.54,nhay:0.52,giu:1.77,chup:0.87,viet:0.37}/*HET*/;
  const kho=new WeakMap(),phong=new WeakMap();   // phong: một bộ vang dùng chung cho mọi tiếng, tạo mỗi tiếng một bộ thì hết bộ nhớ
  /* tiếng gió và tiếng vang: tính một lần cho mỗi bộ phát */
  function vat(c){let v=kho.get(c);if(v)return v;const s=c.sampleRate,m=Math.round(s*.45),gio=c.createBuffer(1,s>>1,s),vang=c.createBuffer(2,m,s);let x=7;const r=()=>(x=x*16807%2147483647)/1073741823-1;
@@ -52,9 +52,11 @@ const GIOT=(()=>{
    nhay(){lanh(not(19),0,.7);chuong(not(31),.05,1.1,.8);chuong(not(36),.06,.7,.4);lanh(not(43),.13,.5)},
    /* giữ nút: leo dần tám nấc */
    giu(){const f=not([0,2,4,5,7,9,11,12][Math.min(8,n)-1]);giot(f,0,.8,.13);lanh(f*2,.05,.3+.06*n)},
-   /* chụp ảnh: hai tiếng lách cách rồi máy đẩy phim ra */
-   chup(){gio(5200,2400,0,.03,1.6,.001,.8);keo("triangle",900,300,.02,0,.04,.5,.001);gio(3800,1500,.085,.045,1.5,.001,.8);keo("triangle",620,190,.03,.085,.06,.6,.001);gio(900,1500,.24,.42,.22,.06,3);chuong(not(24),.66,.6,.25)},
-   moi(){giot(not(9),0,.9);giot(not(14),.09,.9);giot(not(19),.18,.8,.28);lanh(not(26),.26,.6)}})[luc]()},{LUC:["bac","bam","vao","muc","canh","cham","tha","cap","nham","dung","moc","sai","ketqua","moi","nhay","giu","chup"]})})();
+   /* chụp ảnh: chỉ có tiếng cơ khí, không có nốt nhạc. Gương lật lên, màn trập đóng, rồi mô tơ đẩy phim ra */
+   chup(){gio(6500,3000,0,.024,2.4,.001,.6);gio(2300,900,.012,.034,1.7,.001,.9);gio(5200,2500,.085,.022,2.1,.001,.6);gio(1700,650,.1,.045,1.6,.001,.9);for(let i=0;i<20;i++)gio(1450+(i%2)*300,1250,.24+i*.031,.03,.2,.005,4)},
+   /* nét bút viết ngày lên ảnh */
+   viet(){gio(3000,5200,0,.07,.8,.015,1.3)},
+   moi(){giot(not(9),0,.9);giot(not(14),.09,.9);giot(not(19),.18,.8,.28);lanh(not(26),.26,.6)}})[luc]()},{LUC:["bac","bam","vao","muc","canh","cham","tha","cap","nham","dung","moc","sai","ketqua","moi","nhay","giu","chup","viet"]})})();
 /* ---------- phát hiệu ứng trong app ---------- */
 let huBat=store.get("kb_hu",true)!==false,huRa=null,huDen=0;   // huDen: lúc đuôi vang gần nhất tắt hẳn
 /* đang đọc câu nghe thì im lặng hoàn toàn */
