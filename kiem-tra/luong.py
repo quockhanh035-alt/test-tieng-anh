@@ -23,7 +23,7 @@ async def main():
                 for _ in range(9):await p.tap('#sw .nx');await p.wait_for_timeout(60)
                 await p.tap('#quit');await p.tap('#qy');await p.wait_for_timeout(600);dung('dừng câu mẫu thì về trang đầu',await p.is_visible('#start'))
                 dung('câu mẫu không bị lưu thành bài dở',not await p.is_visible('#resume'));await p.fill('#nm','An')
-            await p.tap('#st');await p.tap('#pk .op:nth-child(2)');await p.tap('#sy');await p.wait_for_timeout(2100);dung('vào bài có câu hỏi',await V("phase")=='ask' and await V("$('#work').children.length>0||$('.tok')!==null"))
+            await p.tap('#st');await p.tap('#pk .op:nth-child(2)');await p.tap('.len button');await p.wait_for_timeout(2100);dung('vào bài có câu hỏi',await V("phase")=='ask' and await V("$('#work').children.length>0||$('.tok')!==null"))
             await p.tap('#idk');await p.wait_for_timeout(400);await p.tap('#go');await p.wait_for_timeout(300)
             await p.tap('#quit');dung('bấm X hiện hộp hỏi',await V("$('#dq').open"));await p.tap('#qn');dung('làm tiếp thì ở lại bài',await p.is_visible('#quiz'))
             await p.tap('#quit');await p.tap('#qy');await p.wait_for_timeout(600);dung('dừng thì về trang đầu',await p.is_visible('#start') and not await p.is_visible('#quiz'))
@@ -47,10 +47,10 @@ async def main():
         await p.reload();await p.wait_for_timeout(400);await p.tap('#resume');await p.wait_for_timeout(2100);dung('bài dở từ bản cũ: không hiện ô chữ "undefined"',await V("phase==='ask'&&S.ans.length===2&&!/undefined/.test($('#quiz').innerText)"),await p.inner_text('#work'))
         # lịch sử lưu từ bản cũ (chỉ có d, t, lv) dùng thang độ khó cũ, không được đem so thành cao hơn hay thấp hơn
         await V("""()=>{localStorage.clear();localStorage.setItem('kb_hist',JSON.stringify({an:[{d:Date.now()-864e6,t:4.5,lv:4}]}));const a=[];while(a.length<25)a.push([nextItem(a,2,SKILLS,new Set()),a.length%2]);S={name:'An',total:25,start:2,active:SKILLS.slice(),ans:a,ms:6e5,st:0};finish()}""")
-        dung('điểm lần trước ở thang cũ: không báo "Lần này thấp hơn"',not await V("/Lần này (thấp|cao) hơn/.test($('#res').innerText)"));x=await V("""()=>{const o=[];for(const st of [1,2,3,4])for(let n=0;n<6;n++){const a=[];while(a.length<25)a.push([nextItem(a,st,SKILLS,new Set()),4]);const r={name:'An',date:Date.now(),ms:6e5,ans:a};result(r,grade(a));if([...document.querySelectorAll('#res .card')].some(e=>!e.innerText.trim())){o.push('bắt đầu ở mức '+st);break}}return o}""")
+        dung('điểm lần trước ở thang cũ: không báo "Lần này thấp hơn"',not await V("/Lần này (thấp|cao) hơn/.test($('#res').textContent)"));x=await V("""()=>{const o=[];for(const st of [1,2,3,4])for(let n=0;n<6;n++){const a=[];while(a.length<25)a.push([nextItem(a,st,SKILLS,new Set()),4]);const r={name:'An',date:Date.now(),ms:6e5,ans:a};result(r,grade(a));if([...document.querySelectorAll('#res .card')].some(e=>!e.innerText.trim())){o.push('bắt đầu ở mức '+st);break}}return o}""")
         dung('không đúng câu nào: trang kết quả không có ô trắng rỗng',not x,x);dung('không có lỗi mã',not er,er)
         await p.context.close();er=[];cx=await b.new_context(viewport={'width':430,'height':775},has_touch=True,is_mobile=True,permissions=['clipboard-read','clipboard-write']);p=await mo(b,430,775,loi=er,cx=cx);V=p.evaluate;print('GỬI QUA ZALO')
-        KQ="""z=>{ZALO=z;const a=[];while(a.length<25)a.push([nextItem(a,2,SKILLS,new Set()),a.length%3?0:1]);S={name:'An <b>',total:25,start:2,active:SKILLS.slice(),ans:a,ms:6e5,st:0};finish()}"""
+        KQ="""z=>{ZALO=z;const a=[];while(a.length<25)a.push([nextItem(a,2,SKILLS,new Set()),a.length%3?0:1]);S={name:'An <b>',total:25,start:2,active:SKILLS.slice(),ans:a,ms:6e5,st:0};finish();$('#t2').click();$('#t3').click()}"""
         await V(KQ,'');dung('máy không có bảng chia sẻ, chưa điền Zalo: chỉ còn Sao chép',await V("!$('#zl')&&!$('#zs')&&!!$('#cp')"))
         await V("()=>{window.CS=[];window.LOISE=null;navigator.share=d=>{CS.push({d,tay:navigator.userActivation?navigator.userActivation.isActive:true});return LOISE?Promise.reject(new DOMException('x',LOISE)):Promise.resolve()}}")
         await V(KQ,'');await p.tap('#zs');x=await V("CS");dung('Gửi qua Zalo: mở bảng chia sẻ một lần, ngay trong cú chạm',len(x)==1 and x[0]['tay'],x)
@@ -64,7 +64,7 @@ async def main():
         async with cx.expect_page() as m:await p.tap('#zl')
         z=await m.value;await z.wait_for_load_state();dung('một chạm mở Zalo ở trang mới, kết quả vẫn còn',z.url=='https://zalo.me/0900000000' and await p.is_visible('#res'),z.url)
         await z.close();await p.bring_to_front();await V("()=>{const a=document.createElement('textarea');a.id='dan';a.style.cssText='position:fixed;top:0';document.body.append(a);a.focus()}");await p.keyboard.press('Control+V');t=await V("$('#dan').value");dung('kết quả đã nằm sẵn để dán, thầy đọc được mã',await V("t=>{const u=unpack((t.match(/KB2-[\\w-]+/)||[''])[0]);return !!u&&u.name==='An <b>'&&u.ans.length===25}",t),t)
-        await p.reload();await p.wait_for_timeout(500);dung('trang bị tải lại sau khi sang Zalo: vẫn thấy kết quả',await p.is_visible('#res') and not await p.is_visible('#start'))
+        await p.reload();await p.wait_for_timeout(500);dung('trang bị tải lại sau khi sang Zalo: vẫn thấy kết quả, đúng màn có nút gửi',await p.is_visible('#r3 #cp') and not await p.is_visible('#start'))
         await p.tap('#again');await p.wait_for_timeout(900);dung('Làm lại thì về trang đầu',await p.is_visible('#start') and not await p.is_visible('#res'));dung('không có lỗi mã',not er,er)
         await p.context.close();er=[];p=await mo(b,1440,800,loi=er);V=p.evaluate;await V("()=>{navigator.share=()=>Promise.resolve()}")
         await V(KQ,'https://zaloapp.com/qr/p/thu');dung('máy tính: không hiện nút Zalo dùng link QR, vẫn có Sao chép',await V("!$('#zl')&&!$('#zs')&&!$('#cp').classList.contains('sec')"))
@@ -73,12 +73,37 @@ async def main():
         x=await V("""()=>{const o=[];for(const T of [25,40])for(const n of [0,1,12,T-2,T-1]){S={name:'x',total:T,start:1,active:SKILLS.slice(),ans:Array.from({length:n},(_,i)=>[i,0]),ms:0,st:0};phase='ask';head();const g=()=>Math.abs(parseFloat($('.bar>i').style.width)-100*eval($('.num').textContent))>.01;if(g())o.push([T,n,'đang làm']);S.ans.push([n,0]);phase='done';head();if(g())o.push([T,n,'đã chấm'])}return o}""");dung('thanh tiến độ khớp với số câu, kể cả câu cuối',not x,x)
         await V("()=>{S={name:'x',total:25,start:1,active:SKILLS.slice(),ans:[[0,0]],ms:0,st:0};show('quiz');phase='ask';t0=Date.now();cur={i:BANK.findIndex(q=>q[4]==='gap'),plays:0,v:3,p:[2,1,3,0]};render();RU.length=0;Q.tap(1);check()}");dung('trả lời sai thì rung máy',await V("RU.some(x=>Array.isArray(x)&&x.length===3)"))
         for d in ('dq','dn','ds'):
-            await V("d=>moHop($('#'+d))",d);await p.wait_for_timeout(60);dung(d+': không có viền chọn sẵn trên nút',await V("document.activeElement.tagName")=='H2')
+            await V("d=>moHop($('#'+d))",d);await p.wait_for_timeout(60);dung(d+': không có viền quanh tiêu đề hay nút',await V("document.activeElement.tagName==='H2'&&getComputedStyle(document.activeElement).outlineStyle==='none'"))
             if d!='dq':await p.tap('#'+d+' .dx');dung(d+': dấu X đóng được',not await V("d=>$('#'+d).open",d))
             else:await V("$('#dq').close()")
-        await V(KQ,'');await p.wait_for_timeout(1500);x=await V("[...document.querySelectorAll('.sk span')].filter(e=>e.offsetHeight>30||e.scrollWidth>e.clientWidth+1).length");dung('tên kỹ năng nằm trên một dòng',x==0,x)
-        dung('trang kết quả không tràn ngang',await V("document.documentElement.scrollWidth<=innerWidth"));await p.tap('.moi');dung('Rủ bạn bè mở cửa sổ',await V("$('#ds').open"))
+        await V(KQ,'');await V("$('#r3 .ve').click()");await V("$('#r2 .ve').click()");await p.wait_for_timeout(300);dung('nút quay lại về được màn trình độ',await p.is_visible('#r1 .sk'));x=await V("[...document.querySelectorAll('.sk span')].filter(e=>e.offsetHeight>30||e.scrollWidth>e.clientWidth+1).length");dung('tên kỹ năng nằm trên một dòng',x==0,x)
+        await V("$('#t2').click()");await V("$('#t3').click()");await p.tap('.moi');dung('Rủ bạn bè mở cửa sổ',await V("$('#ds').open"))
         await V("()=>{window.GL=[];navigator.share=d=>{GL.push(d.text);return Promise.resolve()}}");await p.tap('#si');x=await V("GL");dung('Gửi lời mời: một tin có đủ lời mời và link',len(x)==1 and x[0].count('https://')==1 and 'tiếng Anh' in x[0],x)
         await V("()=>{delete navigator.share;moHop($('#ds'))}");await p.tap('#si');await p.wait_for_timeout(200);x=await V("navigator.clipboard?navigator.clipboard.readText():$('#toast').innerText");dung('máy không có bảng chia sẻ: chép lời mời','https://' in x or 'Đã chép' in x,x);dung('không có lỗi mã',not er,er)
+        await p.context.close();print('BA MÀN KẾT QUẢ, MỌI CỠ MÁY')
+        for ten,(w,h) in MAY.items():
+            er=[];p=await mo(b,w,h,loi=er);V=p.evaluate;x=[]
+            for L in (0,3,5):
+                await V("L=>{ZALO='0900000000';const D=BANK.map((q,i)=>i).filter(i=>BANK[i][1]===Math.max(1,L)).slice(0,60),a=[];for(let i=0;i<25;i++)a.push([D[(i*7)%D.length],L?0:4]);S={name:'Nguyễn Hoàng Phương Uyên',total:25,start:3,active:SKILLS.slice(),ans:[...new Map(a)],ms:6e5,st:0};finish();const t=document.querySelector('#r1 .brand');t.click()}",L)
+                for m in (1,2,3):
+                    if m>1:await V("m=>$('#t'+m).click()",m)
+                    await V("document.querySelectorAll('#res .cho').forEach(e=>e.classList.remove('cho'))");await p.wait_for_timeout(60)
+                    x+=[[L,m,y] for y in await V("m=>{const o=[],R=e=>e.getBoundingClientRect(),g=$('#r'+m);if(document.documentElement.scrollWidth>innerWidth)o.push('tràn ngang');g.querySelectorAll('.btn,.card h2,.lo li,.bh li,.note').forEach(e=>{if(e.offsetHeight&&(R(e).right>innerWidth||e.scrollWidth>e.clientWidth+1))o.push('chữ tràn: '+e.textContent.slice(0,30))});const w=g.querySelector('.bw .in');if(w&&(w.scrollHeight>w.clientHeight+3||w.scrollWidth>w.clientWidth+1))o.push('tràn bảng');if(m===1&&R($('#t2')).bottom>innerHeight)o.push('nút Xem báo cáo nằm ngoài màn hình');return o}",m)]
+            dung(ten,not x and not er,(x[:5],er));await p.context.close()
+        print('MÀN CHÀO');er=[];p=await mo(b,430,775,loi=er,chao=True,cho=200);V=p.evaluate;LOP="$('#start').className.match(/ky|ngu|day/)+''"
+        dung('mở ra là chữ ký, chưa có gì khác',await V(LOP)=='ky' and not await p.is_visible('#nm') and not await p.is_visible('#start .hu'))
+        await p.wait_for_function(LOP+"==='ngu'",timeout=4000);dung('bảng ngủ hiện sau chữ ký',await p.is_visible('#start .bd'));t=await V('performance.now()')
+        await p.wait_for_function(LOP+"==='day'",timeout=5000);await p.wait_for_function(LOP+"==='null'",timeout=3000);x=await V('performance.now()')-t;dung('tải xong thì tỉnh dậy rồi hỏi tên, dưới 4 giây',x<4000,x);await p.wait_for_timeout(600)
+        dung('màn hỏi tên chỉ có một ô và một nút',await V("[...document.querySelectorAll('#fs input,#fs button')].filter(e=>e.offsetHeight).map(e=>e.id).join()")=='nm,st')
+        dung('chưa chạm thì chưa tạo bộ phát tiếng (iPhone không cho)',await V('ac===null'));await V("()=>{window.NK=[];const k0=keu;keu=(l,n)=>{NK.push(l);k0(l,n)}}");await p.tap('#nm');await p.wait_for_timeout(250)
+        dung('chạm ô tên: nháy mắt lại, có tiếng, chỉ một lần',await V("NK.join()")=='nhay' and await V("ac.state")=='running',await V('NK'));await p.wait_for_timeout(700);await V("$('#nm').blur()");await p.tap('#nm');dung('chạm lần sau thì thôi',await V("NK.join()")=='nhay')
+        await p.reload();await p.wait_for_timeout(300);dung('vào lại trong cùng phiên: hỏi tên luôn',await p.is_visible('#nm'));dung('không có lỗi mã',not er,er);await p.context.close()
+        er=[];p=await mo(b,430,775,loi=er,chao=True,cho=250);V=p.evaluate;await V("()=>{window.NK=[];const k0=keu;keu=(l,n)=>{NK.push(l);k0(l,n)}}");await p.tap('#start',position={'x':200,'y':600});await p.wait_for_timeout(2600);dung('sốt ruột chạm vào: bỏ qua chữ ký, nháy mắt có tiếng ngay',await p.is_visible('#nm') and await V("NK.join()")=='nhay',await V('NK'));await p.context.close()
+        cx=await b.new_context(viewport={'width':430,'height':775},has_touch=True,is_mobile=True);await cx.add_init_script("window.__cham=1;const P0=JSON.parse;Object.defineProperty(document,'fonts',{value:{ready:new Promise(()=>{})}})");p=await mo(b,430,775,loi=er,chao=True,cx=cx);t=0
+        await p.wait_for_function("$('#start').className.match(/ngu/)",timeout=5000);t=await p.evaluate('performance.now()');await p.wait_for_function("!$('#start').className.match(/ky|ngu|day/)",timeout=9000);x=await p.evaluate('performance.now()')-t;dung('tải mãi không xong: chờ tối đa khoảng 4 giây rồi vẫn vào',3800<x<6200 and await p.is_visible('#nm'),x);dung('không có lỗi mã',not er,er)
+        await p.context.close();p=await mo(b,430,775);V=p.evaluate;print('NÚT LOA')
+        for k in ('q','dic'):
+            x=await V("k=>{const i=BANK.findIndex(q=>q[0]==='l'&&q[4]===k),q=BANK[i],o=[];S={name:'x',total:25,start:1,active:SKILLS.slice(),ans:[[0,0]],ms:0,st:0};show('quiz');phase='ask';t0=Date.now();for(const n of [1,3]){cur={i,plays:n,v:3,p:k==='q'?[0,1,2,3]:[...Array(q[6][0].length+q[6][1].length).keys()]};render();const e=$('#qb .spk'),c=getComputedStyle(e),m=getComputedStyle(e,':before');o.push([e.offsetWidth===e.offsetHeight,Math.abs(parseFloat(m.width)-parseFloat(m.height))<.1,c.boxShadow,c.backgroundColor,m.backgroundColor])}return o}",k)
+            dung(k+': đế và mặt nút đều tròn, hết lượt thì đổi màu cả hai lớp',all(y[0] and y[1] and y[2]=='none' for y in x) and x[0][3]!=x[1][3] and x[0][4]!=x[1][4],x)
         await b.close()
 asyncio.run(main());print('TỔNG LỖI',LOI);raise SystemExit(1 if LOI else 0)

@@ -11,13 +11,12 @@ async def main():
         b=await pw.chromium.launch()
         for sb in ['allow-scripts allow-same-origin']:
           for name,w,h,m,wrong in [('ipad',1106,829,True,.15),('ipadp',834,1112,True,.5),('phone',390,700,True,.4),('small',360,560,True,.3),('pc',1440,800,False,.2)]:
-            cx=await b.new_context(viewport={'width':w,'height':h},has_touch=m,is_mobile=m);p=await cx.new_page();er=[];p.on('pageerror',lambda e:er.append(str(e)[:200]))
+            cx=await b.new_context(viewport={'width':w,'height':h},has_touch=m,is_mobile=m);await cx.add_init_script(BOCHAO);p=await cx.new_page();er=[];p.on('pageerror',lambda e:er.append(str(e)[:200]))
             async def r(rt): await rt.fulfill(body=H if '/in' in rt.request.url else f'<meta name=viewport content="width=device-width"><body style="margin:0"><iframe sandbox="{sb}" src="/in?bc={BC}" style="border:0;display:block;width:100vw;height:100vh">',content_type='text/html; charset=utf-8',headers={'content-security-policy':CSP} if '/in' in rt.request.url else {})
             await p.route('http://t.test/*',r);await p.goto('http://t.test/');await p.wait_for_timeout(300);f=p.frames[1]
             tap=(lambda s:f.tap(s,timeout=3000)) if m else (lambda s:f.click(s,timeout=3000))
             await tap('#nm');await p.keyboard.type('An');
-            if w==834: await tap('.len button:nth-child(2)')
-            await tap('#st');await tap('#pk .op:nth-child(3)');await tap('#sy');await p.wait_for_timeout(2000);T=collections.Counter();bad=0;drags=0;N=await f.evaluate('N()')
+            await tap('#st');await tap('#pk .op:nth-child(3)');await tap('.len button:nth-child(%d)'%(2 if w==834 else 1));await p.wait_for_timeout(2000);T=collections.Counter();bad=0;drags=0;N=await f.evaluate('N()')
             async def drag(a,bx,by):
                 r=await f.evaluate("s=>{const e=document.querySelector(s);e.scrollIntoView({block:'nearest'});const r=e.getBoundingClientRect();return [r.left+r.width/2,r.top+r.height/2]}",a)
                 await p.mouse.move(*r);await p.mouse.down();await p.mouse.move((r[0]+bx)/2,(r[1]+by)/2,steps=3);await p.mouse.move(bx,by,steps=3);await p.mouse.up()

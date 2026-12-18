@@ -12,6 +12,8 @@ const FACE={hi:EYE.dot+CHEEK+`<path d="M54 32q12 14 24 0" ${W}/>`,
  read:EYE.glass+`<path d="M60 42q6 4 12 0" ${W}/>`,
  listen:EYE.up+CHEEK+`<circle cx="66" cy="36" r="5" ${W}/>`,
  win:EYE.up+CHEEK+'<path d="M52 30h28q-2 17-14 17T52 30z" fill="#fff"/>',
+ ngu:`<path d="M33 18q9 11 18 0M81 18q9 11 18 0" ${W}/><circle cx="66" cy="37" r="5" ${W}/>`+CHEEK,
+ nhay:'<circle cx="42" cy="20" r="6.5" fill="#fff"/>'+CHEEK+`<path d="M80 24q10-13 20 0" ${W}/><path d="M52 31h28q-2 17-14 17T52 31z" fill="#fff"/>`,
  sad:EYE.dot+`<path d="M54 42q12-12 24 0M32 8l14-4M100 8l-14-4" ${W}/>`};
 const ARM=s=>`<svg class="arm ${s}" viewBox="0 0 60 100" preserveAspectRatio="none" aria-hidden="true"><g class="dn"><path d="M60 20Q16 30 24 80"/><path class="h" d="M24 84h.01"/></g><g class="up"><path class="c" d="M22 8L10-12"/><path d="M60 62Q12 62 22 14"/><path class="h" d="M22 10h.01"/></g></svg>`;
 const SPK='<svg viewBox="0 0 46 46" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 18v10h7l10 8V10l-10 8z" fill="currentColor"/><path class="w" d="M30 17q4 6 0 12"/><path class="w w2" d="M36 11q8 12 0 24"/></svg>';
@@ -48,9 +50,9 @@ function size(){const t=document.activeElement;if(t&&/^(INPUT|TEXTAREA)$/.test(t
   :{tp:H<620?44:48,ti:cl(30,H*.054,44),mt:18,lg:cl(24,H*.044,36),oh:cl(40,H*.0665,54),og:cl(7,H*.0155,13),fh:cl(68,H*.113,90)};
  const sq=H<620&&!wide;if(sq){v.tp=40;v.mt=15;v.lg=20;v.fh=62;v.ti=28}const work=sq?196+(LAY==="c"?14:0):(wide?5*(v.oh-6)+4*v.og:38+4*v.oh+3*v.og)+12+(LAY==="c"?20:0),free=H-8-v.tp-v.fh-work;
  v.bh=cl(140,free-v.ti-v.mt-v.lg,wide?300:LAY==="c"?212:222);v.tb=cl(72,H*.115,wide?108:92);v.ch=cl(140,free-v.tb-20,wide?300:210);
- R.style.setProperty("--sk",wide?1:Math.min(1,Math.max(.72,H/760)));R.classList.toggle("sm",H<720&&!wide);for(const k in v)R.style.setProperty("--"+k,v[k]+"px");R.classList.toggle("hs",v.bh<186);R.classList.toggle("sq",sq);R.classList.remove("la","lb","lc");R.classList.add("l"+LAY)}
+ R.classList.toggle("sm",H<720&&!wide);for(const k in v)R.style.setProperty("--"+k,v[k]+"px");R.classList.toggle("hs",v.bh<186);R.classList.toggle("sq",sq);R.classList.remove("la","lb","lc");R.classList.add("l"+LAY)}
 size();addEventListener("resize",()=>{size();fitAll();fitWork()});$("#nm").addEventListener("blur",()=>setTimeout(()=>{size();fitAll();fitWork()},350));
 if(document.fonts){if(document.fonts.ready)document.fonts.ready.then(fitAll);if(document.fonts.addEventListener)document.fonts.addEventListener("loadingdone",fitAll)}
-document.querySelectorAll(".bw[data-m]").forEach(w=>{const t=w.textContent.trim();if(w.dataset.spk)board(w,w.dataset.m,w.dataset.a,'<button class="spk" id="sc" aria-label="Phát tiếng thử">'+SPK+'</button><div>Bấm để nghe</div>',w.dataset.f);else{board(w,w.dataset.m,w.dataset.a,'<div class="tx"></div>',w.dataset.f);lay(w,words(t),1.4,600)}});
+document.querySelectorAll(".bw[data-m]").forEach(w=>{const t=w.textContent.trim();board(w,w.dataset.m,w.dataset.a,'<div class="tx"></div>',w.dataset.f);lay(w,words(t),1.4,600)});
 const CALM=matchMedia("(prefers-reduced-motion:reduce)").matches;
 

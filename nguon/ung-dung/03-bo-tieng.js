@@ -4,7 +4,7 @@ const GIOT=(()=>{
  const not=s=>523.25*2**(s/12);   // s = số nửa cung tính từ nốt Đô
  /* Combo 1 đến 4: bản thầy thích, leo từng nốt. Từ 6 trở đi: hợp âm căng dần rồi giải quyết ở mốc 10, 15, 20; mỗi chặng 5 câu nâng giọng thêm. */
  const LEO=[0,2,4,7,9,12],TANG=[0,2,4,5,7,9,9],NAC=[[0,7],[0,5,9],[4,7,12],[7,11,14,19]],CHU=[12,16,19,24],MOC=[[CHU],[[11,14,19,23],CHU],[[9,12,17,21],[11,14,19,23],CHU]];
- const TO=/*TO*/{bam:0.5,vao:0.52,muc:0.75,canh:0.98,cham:1.02,tha:0.48,cap:1.14,nham:0.64,dung:0.66,moc:0.44,sai:0.67,ketqua:0.44,bac:0.72,moi:0.54}/*HET*/;
+ const TO=/*TO*/{bam:0.5,vao:0.52,muc:0.75,canh:0.98,cham:1.02,tha:0.48,cap:1.14,nham:0.64,dung:0.66,moc:0.44,sai:0.67,ketqua:0.44,bac:0.72,moi:0.54,nhay:0.52}/*HET*/;
  const kho=new WeakMap(),phong=new WeakMap();   // phong: một bộ vang dùng chung cho mọi tiếng, tạo mỗi tiếng một bộ thì hết bộ nhớ
  /* tiếng gió và tiếng vang: tính một lần cho mỗi bộ phát */
  function vat(c){let v=kho.get(c);if(v)return v;const s=c.sampleRate,m=Math.round(s*.45),gio=c.createBuffer(1,s>>1,s),vang=c.createBuffer(2,m,s);let x=7;const r=()=>(x=x*16807%2147483647)/1073741823-1;
@@ -48,7 +48,9 @@ const GIOT=(()=>{
     M.forEach((H,h)=>{const at=.22+h*B;if(h===M.length-1)no(at,H,k);else{bup(at,1);H.forEach((s,i)=>giot(not(s+k),at+i*.01,.6,.2))}})},
    /* bậc đã đếm xong từng nốt, đây là hợp âm chốt */
    ketqua(){bup(0,1.5);[-12,0,4,7,12,16,19].forEach((s,i)=>{giot(not(s),i*.03,.6,.8);chuong(not(s),i*.03,2.6,.4)});[24,28,31,36].forEach((s,i)=>{lanh(not(s),.35+i*.11,.8);lanh(not(s),.95+i*.11,.35)})},
-   moi(){giot(not(9),0,.9);giot(not(14),.09,.9);giot(not(19),.18,.8,.28);lanh(not(26),.26,.6)}})[luc]()},{LUC:["bac","bam","vao","muc","canh","cham","tha","cap","nham","dung","moc","sai","ketqua","moi"]})})();
+   /* nháy mắt: "tinh" */
+   nhay(){lanh(not(19),0,.7);chuong(not(31),.05,1.1,.8);chuong(not(36),.06,.7,.4);lanh(not(43),.13,.5)},
+   moi(){giot(not(9),0,.9);giot(not(14),.09,.9);giot(not(19),.18,.8,.28);lanh(not(26),.26,.6)}})[luc]()},{LUC:["bac","bam","vao","muc","canh","cham","tha","cap","nham","dung","moc","sai","ketqua","moi","nhay"]})})();
 /* ---------- phát hiệu ứng trong app ---------- */
 let huBat=store.get("kb_hu",true)!==false,huRa=null,huDen=0;   // huDen: lúc đuôi vang gần nhất tắt hẳn
 /* đang đọc câu nghe thì im lặng hoàn toàn */

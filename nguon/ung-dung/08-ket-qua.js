@@ -22,22 +22,31 @@ function tags(r,g){const w=[],o=[];r.ans.slice().sort((a,b)=>diff(BANK[a[0]])-di
 const KN={g:{c:"#2F74D0",n:"#DCE9FA",p:"M4 20l1-4.5L16 4.5l3.5 3.5L8.5 19z"},v:{c:"#C9610A",n:"#FCE6D2",p:"M4 9h10v11H4zM9 5.5V4h11v11h-2.5"},l:{c:"#8348C9",n:"#ECE0F9",p:"M4 14v-2a8 8 0 0 1 16 0v2M4 14h3.5v6H4zM20 14h-3.5v6H20z"},r:{c:"#12855A",n:"#D5F2E5",p:"M12 6.5C10 5 7 4.5 3.5 4.5v14c3.5 0 6.5.5 8.5 2 2-1.5 5-2 8.5-2v-14C17 4.5 14 5 12 6.5zM12 6.5v14"}};
 const skillRows=g=>SKILLS.filter(s=>g.skills[s]).map(s=>`<div class="sk" style="--kc:${KN[s].c};--kn:${KN[s].n}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${KN[s].p}"/></svg><span>${SN[s]}</span><div><i style="width:${pct(g.skills[s].t)}%"></i></div><strong>${LV[g.skills[s].lv]}</strong></div>`).join("");
 const ladder=g=>`<div class="lad">${LV.map((l,k)=>`<span style="--lc:${LC[k]}"><i></i></span>`).join("")}${LV.map(l=>`<em>${l}</em>`).join("")}<div class="pin">Bạn</div></div>`;
-function result(r,g,prev){
- const c=COURSES[LV[g.lv]],tg=tags(r,g),noL=!g.skills.l,code=pack(r);let cmp="";
+/* ba màn hình: r1 trình độ và từng kỹ năng, r2 báo cáo theo CEFR và lộ trình, r3 lưu kết quả và rủ bạn. tu: mở thẳng màn nào (từ Zalo quay lại thì mở r3) */
+function result(r,g,prev,tu){
+ const tg=tags(r,g),noL=!g.skills.l,code=pack(r);let cmp="";
  if(prev){const d=g.t-prev.t;cmp=`<p style="margin-top:10px">Lần trước (${dstr(prev.d)}): <b>${LV[prev.lv]}</b>, lần này: <b>${LV[g.lv]}</b>. ${Math.abs(d)<.4?"Hai lần gần như ngang nhau.":d>0?"Lần này cao hơn.":"Lần này thấp hơn."}</p>`}
  let run=0,best=0;r.ans.forEach(a=>{run=LADUNG(a[1])?run+1:0;best=Math.max(best,run)});const ok=r.ans.filter(a=>LADUNG(a[1])).length,sec=Math.round(r.ms/1000);
  const TAY=matchMedia("(pointer:coarse)").matches,SHR=!!navigator.share&&TAY,MO=!!ZALO&&(TAY||!/zaloapp\.com/.test(ZALO)); /* SHR: bảng chia sẻ của điện thoại. MO: mở thẳng Zalo thầy; link mã QR mở trên máy tính chỉ ra trang chủ Zalo nên ẩn */
- $("#res").innerHTML=`<div class="top"><div class="brand">Thầy Khánh IELTS</div></div><div class="ti"><h1>Kết quả của ${esc(r.name)}</h1></div><div class="bw"></div><div class="cards">
- <div class="st"><div class="wait">Đúng<b>0</b></div><div class="wait">Combo<b>x0</b></div><div class="wait">Thời gian<b>0:00</b></div></div>
- <section class="card">${ladder(g)}<p class="note">Kết quả tham khảo, có thể lệch một bậc.</p>${g.near!==null?`<p class="note">Sát ranh giới ${LV[Math.min(g.lv,g.near)]} và ${LV[Math.max(g.lv,g.near)]}.</p>`:""}${g.lv===5?`<p class="note">Bậc cao nhất của bài test.</p>`:""}${cmp}</section>
- <section class="card"><h2>Từng kỹ năng</h2>${skillRows(g)}<p class="note">Tham khảo, mỗi kỹ năng chỉ ${Math.min(...Object.values(g.skills).map(x=>x.n))} đến ${Math.max(...Object.values(g.skills).map(x=>x.n))} câu.${noL?" Chưa làm phần nghe.":""}</p></section>
- <section class="card"><h2>IELTS ${IELTS[g.lv]}</h2><p>Ước tính, chưa đo Nói và Viết.</p></section>
- ${tg.o.length||tg.w.length?`<section class="card two-l ${tg.o.length&&tg.w.length?"b":""}">${tg.o.length?`<div><h2>Bạn làm tốt</h2><ul>${tg.o.map(x=>`<li>${esc(x)}</li>`).join("")}</ul></div>`:""}${tg.w.length?`<div><h2>Nên ôn lại</h2><ul>${tg.w.map(x=>`<li>${esc(x)}</li>`).join("")}</ul></div>`:""}</section>`:""}
- <section class="card path"><div>Lộ trình phù hợp</div><h2>${esc(c.ten)}</h2><p>${esc(c.moTa)}</p>${c.link?`<a class="btn" href="${esc(c.link)}" target="_blank" rel="noopener">${esc(NUTLINK)}</a>`:""}</section>
- <section class="card gui"><h2>Gửi cho thầy Khánh</h2>${SHR?`<button class="btn zl" id="zs">Gửi qua Zalo</button>`:""}${MO?`<a class="btn zl${SHR?" sec":""}" id="zl" href="${esc(zaloUrl())}" target="_blank" rel="noopener">${SHR?"Kết bạn với thầy":"Gửi qua Zalo"}</a>`:""}<div class="acts"><button class="btn${MO||SHR?" sec":""}" id="cp">Sao chép</button><button class="btn sec" id="im">Lưu ảnh</button></div></section>
+ const lo=[];for(let k=g.lv;k<6;k++){const c=COURSES[LV[k]];if(!lo.some(x=>x.ten===c.ten))lo.push(c)}
+ const VE='<button class="ve" type="button" aria-label="Quay lại"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>',OKI='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 13l5 5L20 7"/></svg>';
+ $("#res").innerHTML=`<section class="trg" id="r1"><div class="top"><div class="brand">Thầy Khánh IELTS</div></div><h1 class="an">Kết quả của ${esc(r.name)}</h1><div class="bw"></div><div class="cards">
+ <section class="card cho">${skillRows(g)}</section>
+ <div class="st"><div class="cho">Đúng<b>0</b></div><div class="cho">Combo<b>x0</b></div><div class="cho">Thời gian<b>0:00</b></div></div>
+ <p class="note cho">Kết quả tham khảo, có thể lệch một bậc.${noL?" Chưa làm phần nghe.":""}</p></div>
+ <div class="chan cho"><button class="btn wide" id="t2">Xem báo cáo chi tiết</button></div></section>
+ <section class="trg" id="r2" hidden><div class="top">${VE}<h1>Báo cáo trình độ CEFR</h1></div><div class="cards">
+ <section class="card">${ladder(g)}<p class="note">IELTS ước tính <b>${IELTS[g.lv]}</b>, chưa đo Nói và Viết.</p>${g.near!==null?`<p class="note">Sát ranh giới ${LV[Math.min(g.lv,g.near)]} và ${LV[Math.max(g.lv,g.near)]}, kết quả tham khảo.</p>`:""}${g.lv===5?`<p class="note">Bậc cao nhất của bài test.</p>`:""}${cmp}</section>
+ <section class="card"><h2>${g.lv?`Người ở bậc ${LV[g.lv]} thường`:"Người mới bắt đầu thường"}</h2><ul class="bh">${BH[g.lv].map(x=>`<li class="cho">${OKI}<span>${x}</span></li>`).join("")}</ul></section>
+ ${tg.o.length||tg.w.length?`<section class="card two-l cho ${tg.o.length&&tg.w.length?"b":""}">${tg.o.length?`<div><h2>Bạn làm tốt</h2><ul>${tg.o.map(x=>`<li>${esc(x)}</li>`).join("")}</ul></div>`:""}${tg.w.length?`<div><h2>Nên ôn lại</h2><ul>${tg.w.map(x=>`<li>${esc(x)}</li>`).join("")}</ul></div>`:""}</section>`:""}
+ <section class="card path cho"><h2>Lộ trình của bạn</h2><ol class="lo">${lo.slice(0,3).map((c,i)=>`<li><b>${esc(c.ten)}</b>${i?"":esc(c.moTa)+(c.link?`<br><a class="btn" href="${esc(c.link)}" target="_blank" rel="noopener">${esc(NUTLINK)}</a>`:"")}</li>`).join("")}</ol></section>
+ <button class="btn wide" id="t3">Tôi đã hiểu trình độ của mình</button></div></section>
+ <section class="trg" id="r3" hidden><div class="top">${VE}</div><h1 class="an">Lưu kết quả và rủ bạn bè</h1><div class="bw"></div><div class="cards">
+ <section class="card gui"><h2>Gửi kết quả cho thầy Khánh nhé 😊</h2>${SHR?`<button class="btn zl" id="zs">Gửi qua Zalo</button>`:""}${MO?`<a class="btn zl${SHR?" sec":""}" id="zl" href="${esc(zaloUrl())}" target="_blank" rel="noopener">${SHR?"Kết bạn với thầy":"Gửi qua Zalo"}</a>`:""}<div class="acts"><button class="btn${MO||SHR?" sec":""}" id="cp">Sao chép</button><button class="btn sec" id="im">Lưu ảnh</button></div></section>
  <button class="moi shr"><svg viewBox="0 0 76 52" aria-hidden="true"><g class="m1"><rect x="3" y="12" width="34" height="27" rx="7" fill="#17474C" stroke="#F4BE66" stroke-width="4"/><path d="M12 24q3-5 6 0M23 24q3-5 6 0" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round"/><path d="M16 29h9q-1 5-4.5 5T16 29z" fill="#fff"/></g><g class="m2"><rect x="39" y="16" width="34" height="27" rx="7" fill="#E5194B" stroke="#fff" stroke-width="4"/><path d="M48 28q3-5 6 0M59 28q3-5 6 0" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round"/><path d="M52 33h9q-1 5-4.5 5T52 33z" fill="#fff"/></g></svg><span><b>Rủ bạn bè</b>Ai giỏi hơn?</span><svg class="mt" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
- <button class="link" id="again" style="justify-self:center">Làm lại</button></div>`;
- const rb=$("#res .bw");show("res");board(rb,"win","up",`<div class="lvl">${LV[g.lv]}</div><div class="can">${CAN[g.lv]}</div>`,"21,17");reveal(g,ok,r.ans.length,best,sec);
+ <button class="link" id="again" style="justify-self:center">Làm lại</button></div></section>`;
+ show("res");board($("#r1 .bw"),"win","up",`<div class="cua">Trình độ của ${esc(r.name)}</div><div class="lvl">${LV[g.lv]}</div>`,"21,18");board($("#r3 .bw"),"hi","one",'<div class="tx"></div>',"46,36");lay($("#r3 .bw"),words(`Cảm ơn ${r.name} đã làm bài!`),1.35,600);
+ reveal(g,ok,r.ans.length,best,sec,tu);
  const txt=`Kết quả test tiếng Anh - Thầy Khánh IELTS\nTên: ${r.name}\nNgày: ${dstr(r.date)}\nTrình độ (tham khảo): ${fullLv(g)}\nIELTS ước tính: ${IELTS[g.lv]}\n${SKILLS.filter(s=>g.skills[s]).map(s=>SN[s]+": "+LV[g.skills[s].lv]).join(", ")}\nMã: ${code}`;
  const giu=()=>{try{sessionStorage.setItem("kb_res",JSON.stringify({at:Date.now(),r}))}catch(_){}};
  if(MO)$("#zl").onclick=e=>{if(!copyNow(txt)){e.preventDefault();toast("Không sao chép được, hãy dùng nút lưu ảnh");return}giu();toast("Đã chép kết quả, dán vào Zalo rồi gửi")};
@@ -48,23 +57,36 @@ function copyOld(t){let ok=false;const a=document.createElement("textarea");a.va
 /* chép ngay trong cú chạm, không chờ, để trình duyệt vẫn cho mở Zalo */
 function copyNow(t){const ok=copyOld(t);if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).catch(()=>{if(!ok)toast("Không sao chép được, hãy dùng nút lưu ảnh")});return true}return ok}
 async function copy(t,m){let ok=false;try{await navigator.clipboard.writeText(t);ok=true}catch(e){ok=copyOld(t)}toast(ok?m||"Đã sao chép, dán vào Zalo để gửi":"Không sao chép được, hãy dùng nút lưu ảnh")}
-/* kết quả hiện dần: bậc, ba ô đếm số, rồi chữ Bạn chạy tới điểm của học sinh */
+/* kết quả hiện dần, mỗi lúc chỉ một thứ chạy nên các tiếng không chồng lên nhau */
 const LC=["#B9DADC","#8FE0B0","#FFD45E","#FF9A3C","#E5194B","#7A2BF0"];
 function anim(ms,fn,end){if(CALM){fn(1);end&&end();return}const t=performance.now();(function f(){const p=Math.min(1,(performance.now()-t)/ms);fn(1-(1-p)**3);p<1?requestAnimationFrame(f):end&&end()})()}
-function reveal(g,ok,n,best,sec){const lv=$("#res .lvl"),box=[...document.querySelectorAll("#res .st div")],say=[v=>Math.round(ok*v)+"/"+n,v=>"x"+Math.round(best*v),v=>{const s=Math.round(sec*v);return Math.floor(s/60)+":"+String(s%60).padStart(2,"0")}],rb=$("#res .bw"),can=$("#res .can");can.classList.add("off");
- /* mỗi lúc chỉ một thứ chạy: bậc, từng ô số, thang bậc, từng kỹ năng. Việc xong mới tới việc sau, nên các tiếng không chồng lên nhau. */
- const cho=(ms,f)=>CALM?f():setTimeout(f,ms),kt=(l,n)=>CALM||keu(l,n),hang=[];let ban=true;
- const tiep=()=>{if(!rb.isConnected)return;const j=hang.shift();ban=!!j;if(j)j(nghi=>cho(nghi,tiep))},xep=j=>{hang.push(j);if(!ban)tiep()};
- const no=(e,y,n,o)=>{const r=e.getBoundingClientRect();emit(r.left+r.width/2,r.top+r.height*y,n,{a0:0,a1:6.283,star:true,...o})};
- lv.textContent=LV[0];
- const buoc=k=>{if(!rb.isConnected)return;if(k>g.lv){can.classList.remove("off");rb.classList.add("ok");confetti();keu("ketqua");rung([30,50,30,50,90]);no(rb,.45,40,{v:230,T:700,c:PAL[1],s:12});return cho(1300,tiep)}
-  lv.textContent=LV[k];lv.classList.remove("pp");void lv.offsetWidth;lv.classList.add("pp");kt("bac",k);cho(k===g.lv?420:330,()=>buoc(k+1))};cho(350,()=>buoc(0));
- box.forEach((e,i)=>hang.push(xong=>{const b=e.querySelector("b");e.classList.remove("wait");e.classList.add("run");anim(600,v=>b.textContent=say[i](v),()=>{e.classList.remove("run");e.classList.add("fin");no(e,.5,16,{v:90,T:520,c:PAL[i===0?1:i===1?2:0]});kt("cap",i+1);xong(380)})}));
- const lad=$("#res .lad"),pin=lad.querySelector(".pin"),sg=[...lad.querySelectorAll("span i")],nm=[...lad.querySelectorAll("em")],end=pct(g.t),put=x=>{const k=Math.min(5,Math.floor(x/100*6));pin.style.left=`clamp(26px,${x}%,calc(100% - 26px))`;pin.style.background=k?["","#12804A","#8A5A00","#B34700","#E5194B","#7A2BF0"][k]:"";sg.forEach((e,i)=>e.style.setProperty("--p",Math.max(0,Math.min(1,x/100*6-i))));nm.forEach((e,i)=>e.classList.toggle("f",i===k))};
- const sk=[...document.querySelectorAll("#res .sk i")],wd=sk.map(e=>e.style.width);sk.forEach(e=>e.style.width="0");put(0);
- const see=(e,fn)=>{if(CALM||!window.IntersectionObserver)return fn();const o=new IntersectionObserver(x=>{if(x.some(y=>y.isIntersecting)){o.disconnect();fn()}},{threshold:.6});o.observe(e)};
- see(lad,()=>xep(xong=>anim(700+g.lv*300,v=>put(end*v),()=>{put(end);pin.classList.add("end");no(pin,.5,26,{v:130,T:620,c:PAL[TIER(0)],s:11});kt("vao");xong(800)})));
- if(sk[0])see(sk[0].parentNode,()=>sk.forEach((e,i)=>xep(xong=>{e.style.width=wd[i];cho(420,()=>{kt("cap",i+1);xong(300)})})))}
+function reveal(g,ok,n,best,sec,tu){const lv=$("#r1 .lvl"),box=[...document.querySelectorAll("#r1 .st div")],say=[v=>Math.round(ok*v)+"/"+n,v=>"x"+Math.round(best*v),v=>{const s=Math.round(sec*v);return Math.floor(s/60)+":"+String(s%60).padStart(2,"0")}],rb=$("#r1 .bw"),T=["r1","r2","r3"].map(x=>$("#"+x)),sk=[...document.querySelectorAll("#r1 .sk i")],wd=sk.map(e=>e.style.width);
+ const lad=$("#r2 .lad"),pin=lad.querySelector(".pin"),sg=[...lad.querySelectorAll("span i")],nm=[...lad.querySelectorAll("em")],end=pct(g.t),put=x=>{const k=Math.min(5,Math.floor(x/100*6));pin.style.left=`clamp(26px,${x}%,calc(100% - 26px))`;pin.style.background=k?["","#12804A","#8A5A00","#B34700","#E5194B","#7A2BF0"][k]:"";sg.forEach((e,i)=>e.style.setProperty("--p",Math.max(0,Math.min(1,x/100*6-i))));nm.forEach((e,i)=>e.classList.toggle("f",i===k))};
+ /* tr: màn đang mở. Hàng đợi: việc xong mới tới việc sau; sang màn khác thì bỏ phần còn lại và hiện hết ngay. */
+ let tr=0,hang=[],ban=false;const xongTr=[];
+ const con=k=>rb.isConnected&&tr===k,cho=(ms,f)=>CALM?f():setTimeout(f,ms),kt=(k,l,n)=>{if(!CALM&&con(k))keu(l,n)},hien=e=>{if(e&&e.classList.contains("cho")){e.classList.remove("cho");e.classList.add("hien")}};
+ const tiep=k=>{if(!con(k))return;const j=hang.shift();ban=!!j;if(j)j(nghi=>cho(nghi,()=>tiep(k)))},xep=(k,j)=>{hang.push(j);if(!ban)tiep(k)};
+ const no=(e,y,n,o)=>{const r=e.getBoundingClientRect();if(r.width)emit(r.left+r.width/2,r.top+r.height*y,n,{a0:0,a1:6.283,star:true,...o})};
+ const see=(e,fn)=>{if(CALM||!window.IntersectionObserver)return fn();const o=new IntersectionObserver(x=>{if(x.some(y=>y.isIntersecting)){o.disconnect();fn()}},{threshold:.25});o.observe(e)};
+ const het=k=>{xongTr[k]=true;T[k-1].querySelectorAll(".cho").forEach(hien);if(k===1){lv.textContent=LV[g.lv];box.forEach((e,i)=>e.querySelector("b").textContent=say[i](1));sk.forEach((e,i)=>e.style.width=wd[i])}if(k===2)put(end)};
+ const MO={
+  /* màn 1: bậc đếm lên, từng kỹ năng, ba ô số, lời ghi, rồi nút */
+  1(){lv.textContent=LV[0];sk.forEach(e=>e.style.width="0");const buoc=k=>{if(!con(1)||xongTr[1])return;if(k>g.lv){rb.classList.add("ok");confetti();keu("ketqua");rung([30,50,30,50,90]);no(rb,.45,40,{v:230,T:700,c:PAL[1],s:12});return cho(1300,()=>tiep(1))}
+    lv.textContent=LV[k];lv.classList.remove("pp");void lv.offsetWidth;lv.classList.add("pp");kt(1,"bac",k);cho(k===g.lv?420:330,()=>buoc(k+1))};ban=true;
+   sk.forEach((e,i)=>hang.push(xong=>{if(!i)hien($("#r1 .card"));cho(i?0:160,()=>{if(xongTr[1])return;e.style.width=wd[i];cho(420,()=>{kt(1,"cap",i+1);xong(300)})})}));
+   box.forEach((e,i)=>hang.push(xong=>{const b=e.querySelector("b");e.classList.remove("cho");e.classList.add("run");anim(480,v=>b.textContent=say[i](v),()=>{e.classList.remove("run");e.classList.add("fin");if(xongTr[1])return;no(e,.5,16,{v:90,T:520,c:PAL[i===0?1:i===1?2:0]});kt(1,"cap",i+1);xong(340)})}));
+   hang.push(xong=>{hien($("#r1 .note"));xong(200)});hang.push(xong=>{het(1);kt(1,"vao");xong(0)});cho(350,()=>buoc(0))},
+  /* màn 2: thang bậc, từng biểu hiện, rồi các thẻ khi kéo tới */
+  2(){put(0);hang.push(xong=>anim(600+g.lv*260,v=>con(2)&&put(end*v),()=>{put(end);if(!con(2))return;pin.classList.add("end");no(pin,.5,26,{v:130,T:620,c:PAL[0],s:11});kt(2,"vao");xong(700)}));
+   ban=true;cho(380,()=>tiep(2));see($("#r2 .bh"),()=>document.querySelectorAll("#r2 .bh li").forEach((e,i)=>xep(2,xong=>{hien(e);kt(2,"cap",i+1);xong(380)})));
+   document.querySelectorAll("#r2 .card.cho").forEach(e=>see(e,()=>xep(2,xong=>{hien(e);kt(2,"muc");xong(380)})))},
+  /* màn 3: bảng nháy mắt cảm ơn */
+  3(){cho(620,()=>{if(con(3))nhayMat($("#r3 .bw"))})}};
+ const mo=k=>{if(tr)het(tr);hang=[];ban=false;tr=k;T.forEach((e,i)=>e.hidden=i!==k-1);scrollTo(0,0);fitAll();if(xongTr[k]&&k<3)return;MO[k]()};
+ $("#t2").onclick=()=>{keu("canh");mo(2)};$("#t3").onclick=()=>{keu("bam");mo(3)};document.querySelectorAll("#res .ve").forEach((b,i)=>b.onclick=()=>{keu("cham");mo(i+1)});
+ /* sốt ruột thì chạm vào màn hình: hiện hết ngay */
+ $("#r1").onclick=e=>{if(!xongTr[1]&&!e.target.closest("button")){hang=[];het(1);if(rb.classList.contains("ok"))keu("cham");else{rb.classList.add("ok");confetti();keu("ketqua")}}};
+ if(CALM||tu)[1,2,3].forEach(het);mo(tu||1)}
 function confetti(){if(matchMedia("(prefers-reduced-motion:reduce)").matches)return;const c=["#FFD978","#fff","#17474C","#F59CA6"];for(let i=0;i<48;i++){const e=document.createElement("i");e.className="cf";e.style.cssText=`left:${Math.random()*93}vw;background:${c[i%4]};animation-duration:${.9+Math.random()*.7}s;animation-delay:${Math.random()*.2}s`;document.body.append(e);setTimeout(()=>e.remove(),2200)}}
 
 const DL=window.claude&&window.claude.use?window.claude.use("downloads").catch(()=>null):null;
@@ -98,4 +120,4 @@ if(!SITE_URL)document.head.insertAdjacentHTML("beforeend","<style>.shr{display:n
 /* điện thoại: bảng chia sẻ có sẵn lời mời; máy khác: chép lời mời */
 $("#si").onclick=()=>{const t=LOIMOI+" "+SITE_URL,chep=()=>{$("#ds").close();copy(t,"Đã chép lời mời, dán để gửi")};if(navigator.share&&matchMedia("(pointer:coarse)").matches)navigator.share({text:t}).then(()=>$("#ds").close()).catch(e=>{if(e.name!=="AbortError"&&e.name!=="InvalidStateError")chep()});else chep()};
 /* sang Zalo rồi quay lại mà trang bị tải lại: hiện lại kết quả, không bắt làm lại từ đầu */
-try{const x=JSON.parse(sessionStorage.getItem("kb_res")||"null");if(x&&Date.now()-x.at<36e5&&!location.hash&&x.r.ans.every(a=>BANK[a[0]]))setTimeout(()=>result(x.r,grade(x.r.ans)),0)}catch(e){}
+try{const x=JSON.parse(sessionStorage.getItem("kb_res")||"null");if(x&&Date.now()-x.at<36e5&&!location.hash&&x.r.ans.every(a=>BANK[a[0]]))setTimeout(()=>result(x.r,grade(x.r.ans),null,3),0)}catch(e){}
