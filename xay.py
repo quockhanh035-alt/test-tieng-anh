@@ -1,0 +1,37 @@
+"""Ghép mã trong nguon/ thành trang chạy được.
+   python3 xay.py   ->  index.html, audio-1..5.json (bản đưa lên mạng), kiem-tra/test.html (bản để thử)"""
+import base64,glob,io,json,os,re,subprocess,sys
+G=os.path.dirname(os.path.abspath(__file__));os.chdir(G)
+R=lambda f:open('nguon/'+f,encoding='utf-8').read();b=lambda p:base64.b64encode(open(p,'rb').read()).decode()
+def W(f,t):
+    open(f,'w',encoding='utf-8').write(t);print(f'{f}: {len(t.encode())//1024} KB')
+s=R('trang.html').rstrip('\n')
+bank=R('ngan-hang-cau-hoi.js')
+r=subprocess.run(['node','-e',bank.replace('const BANK','var BANK')+';console.log(JSON.stringify(BANK))'],capture_output=True,text=True)
+if r.returncode:sys.exit('Ngân hàng câu hỏi bị sai cú pháp:\n'+r.stderr[:600])
+BANK=json.loads(r.stdout)
+UR={'vietnamese':'U+0102-0103,U+0110-0111,U+0128-0129,U+0168-0169,U+01A0-01A1,U+01AF-01B0,U+0300-0301,U+0303-0304,U+0308-0309,U+0323,U+0329,U+1EA0-1EF9,U+20AB','latin':'U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2191-2193,U+2212,U+2215'}
+ff=''.join(f'@font-face{{font-family:"Be Vietnam Pro";font-weight:{w};font-display:swap;src:url(data:font/woff2;base64,{b(f"nguon/phong-chu/be-vietnam-pro-{k}-{w}-normal.woff2")}) format("woff2");unicode-range:{u}}}\n' for w in(400,600,800) for k,u in UR.items())
+A={os.path.basename(f)[:-4]:b(f) for f in glob.glob('nguon/am-thanh/*.mp3')}
+thieu=[i for i,q in enumerate(BANK) if q[0]=='l' and str(i) not in A]
+if thieu:sys.exit(f'Thiếu file âm thanh cho câu nghe số {thieu}. Chạy: python3 cong-cu/tao-am-thanh.py '+' '.join(map(str,thieu)))
+P={v:json.dumps({k:x for k,x in sorted(A.items()) if k!='check' and BANK[int(k)][1]==v}) for v in range(1,6)}
+app='\n'.join(open(f,encoding='utf-8').read().rstrip('\n') for f in sorted(glob.glob('nguon/ung-dung/*.js')) if '01-' not in f)
+url=R('dia-chi.txt').strip();q=''
+if url:
+    import segno
+    f=io.BytesIO();segno.make(url,error='m').save(f,kind='svg',dark='#0B3338',light='#fff',border=2,xmldecl=False,svgns=False,omitsize=True);q=f.getvalue().decode()
+for k,v in(('/*CSS*/',R('giao-dien.css').rstrip('\n')),('/*CAUHINH*/',R('cau-hinh.js').rstrip('\n')),('/*CHU*/',R('ung-dung/01-chu-hien-thi.js').rstrip('\n')),('/*UNGDUNG*/',app),('/*HELP*/',R('nghia-va-meo.js')),('/*FONTS*/',ff),('/*BANK*/',bank),('/*ENGINE*/',R('cham-diem.js')),('/*AUDIO*/{}',json.dumps({'check':A['check']}))):
+    assert s.count(k)==1,k;s=s.replace(k,v)
+s=s.replace('/*URL*/',url).replace('<!--QR-->',q)
+inl='\n'.join(f'<script type="application/json" id="au-{v}" data-ok>{P[v]}</script>' for v in P)+'\n<i hidden></i>'
+def make(one,packs,wrap):
+    t=s.replace('/*ONE*/',one).replace('<!--PACKS-->',packs)
+    if wrap:
+        a,m=t.split('/* ================= PHẦN BẠN CÓ THỂ SỬA',1);m,z=m.split('window.__ok=1;\n</script>',1);t=a+'(()=>{\n/* ================= PHẦN BẠN CÓ THỂ SỬA'+m+'window.__ok=1;\n})();\n</script>'+z
+    return t
+t=make('true',inl,False);js=re.search(r'PHẦN BẠN CÓ THỂ SỬA.*?window\.__ok=1;',t,re.S).group(0)
+r=subprocess.run(['node','--check','-'],input='/* '+js,capture_output=True,text=True)
+if r.returncode:sys.exit('Mã bị sai cú pháp:\n'+r.stderr[:800])
+W('kiem-tra/test.html',t);W('index.html',make('false','',True))
+for v in P:W(f'audio-{v}.json',P[v])

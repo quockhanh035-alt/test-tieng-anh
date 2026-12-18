@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#85CED1">
+<title>Test tiếng Anh | Thầy Khánh IELTS</title>
+<meta name="claude:search" content="Bài test trình độ tiếng Anh của Thầy Khánh IELTS. Người làm trả lời 25 hoặc 40 câu ngắn: điền từ, sắp xếp câu, ghép cặp, kéo thả, tìm chỗ sai, nghe, đọc; chấm đúng sai ngay, câu hỏi tự chỉnh độ khó và cho kết quả CEFR từ A0 đến C1. Nền xanh aqua, nhân vật là chiếc bảng đen có tay chân. English placement test, CEFR level quiz, kiểu Duolingo.">
+<meta name="description" content="Bài test ngắn, khoảng 10 phút, có kết quả CEFR từ A0 đến C1 ngay.">
+<meta property="og:title" content="Tiếng Anh của bạn đang ở bậc nào?"><meta property="og:description" content="Bài test ngắn, khoảng 10 phút, có kết quả CEFR từ A0 đến C1 ngay.">
+<meta property="og:image" content="/*URL*/og.png"><meta name="twitter:card" content="summary_large_image">
+<style>
+/*CSS*/
+</style>
+<script>
+/* Có lỗi thì hiện ra màn hình, không để trang im lặng. */
+function oops(t){var b=document.getElementById("oops");if(!b){b=document.createElement("div");b.id="oops";(document.body||document.documentElement).appendChild(b);b.onclick=function(){b.remove()}}b.textContent=t}
+addEventListener("error",function(e){if(e.message&&!/ResizeObserver|^Script error/.test(e.message))oops("Trang gặp lỗi. Bạn chụp màn hình này gửi thầy Khánh: "+e.message+" (dòng "+(e.lineno||"?")+")")});
+setTimeout(function(){if(!window.__ok)oops("Mạng đang chậm, trang chưa tải xong. Bạn chờ thêm hoặc tải lại trang.")},12000);
+</script>
+</head>
+<body>
+
+<main id="start" class="scr col"><div class="sky" aria-hidden="true"></div>
+  <div class="top"></div>
+  <div class="ti"><h1>Thầy Khánh IELTS</h1><button class="link shr" type="button">Chia sẻ</button></div>
+  <div class="bw" data-m="hi" data-a="one" data-f="46,36">Tiếng Anh của bạn ở bậc nào?</div>
+  <div class="steps" aria-label="Từ A0 đến C1"><span style="--hh:36px"><b>A0</b></span><span style="--hh:47px"><b>A1</b></span><span style="--hh:58px"><b>A2</b></span><span style="--hh:70px"><b>B1</b></span><span style="--hh:82px"><b>B2</b></span><span style="--hh:96px"><b>C1</b></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1l3.3 7 7.7.9-5.7 5.2 1.5 7.6L12 17.9 5.2 21.7l1.5-7.6L1 8.9 8.7 8z" fill="#FFD978" stroke="#0B3338" stroke-width="2" stroke-linejoin="round"/></svg></div>
+  <div id="fs">
+    <input type="text" id="nm" maxlength="40" autocomplete="name" enterkeyhint="go" placeholder="Nhập tên của bạn" aria-label="Tên của bạn">
+    <div class="len" role="radiogroup" aria-label="Độ dài">
+      <button type="button" role="radio" aria-checked="true" data-n="25"><b>25 câu</b>10 phút</button>
+      <button type="button" role="radio" aria-checked="false" data-n="40"><b>40 câu</b>16 phút</button></div>
+    <button class="btn wide" type="button" id="st" disabled>Đang tải…</button>
+    <button class="btn sec wide" type="button" id="resume" hidden></button>
+  </div>
+</main>
+
+<main id="pick" class="scr col" hidden><div class="sky" aria-hidden="true"></div>
+  <div class="top"></div>
+  <div class="ti"><h1>Điểm xuất phát</h1></div>
+  <div class="bw" data-m="gap" data-a="one" data-f="46,36">Tiếng Anh của bạn thế nào?</div>
+  <div class="opts" id="pk"></div>
+</main>
+
+<main id="snd" class="scr col" hidden><div class="sky" aria-hidden="true"></div>
+  <div class="top"></div>
+  <div class="ti"><h1>Thử loa</h1></div>
+  <div class="bw" data-m="listen" data-a="hold" data-f="20,18" data-spk="1"></div>
+  <div class="acts">
+    <button class="btn" id="sy">Nghe rõ</button>
+    <button class="btn sec" id="sn">Bỏ phần nghe</button>
+  </div>
+</main>
+
+<main id="quiz" hidden>
+  <div class="col"><div class="top">
+    <button class="x" id="quit" aria-label="Dừng bài test"><svg width="22" height="22" viewBox="0 0 22 22" stroke="currentColor" stroke-width="3.4" stroke-linecap="round"><path d="M3 3l16 16M19 3L3 19"/></svg></button>
+    <div class="bar" role="progressbar" aria-label="Tiến độ" aria-valuemin="0" aria-valuemax="25"><i></i></div>
+    <div class="num"></div>
+  </div></div>
+  <div id="stage"><div class="col">
+    <div class="ti"><h1 id="qt"></h1><span class="cb" aria-hidden="true"></span></div>
+    <div class="bw" id="qb"></div>
+    <div id="work"></div>
+  </div></div>
+  <div class="foot"><div class="col fi">
+    <div class="fb" role="status"></div>
+    <button class="btn" id="idk">Tôi không chắc</button><button class="btn" id="go" disabled>Kiểm tra</button></div></div>
+</main>
+
+<main id="res" class="scr col" hidden></main>
+
+<main id="tea" class="scr" hidden>
+  <div class="brand">Thầy Khánh IELTS</div>
+  <h1>Đọc mã kết quả</h1>
+  <p>Dán tin nhắn học viên gửi vào đây. Dán nhiều tin cùng lúc cũng được.</p>
+  <textarea id="tc" rows="5" aria-label="Mã kết quả"></textarea>
+  <div id="to"></div>
+</main>
+
+<div id="veil" aria-hidden="true"></div><div id="big" aria-hidden="true"></div>
+<canvas id="fx" aria-hidden="true"></canvas>
+<dialog id="dq"><h2>Dừng bài test?</h2><p>Phần đã làm được giữ trên máy này trong 24 giờ, bạn có thể quay lại làm tiếp.</p>
+  <div class="drow"><button class="btn" id="qn">Làm tiếp</button><button class="btn sec" id="qy">Dừng lại</button></div></dialog>
+<dialog id="dn"><h2>Bỏ phần nghe?</h2><p>Các câu nghe còn lại sẽ được đổi thành câu khác. Số câu vẫn giữ nguyên.</p>
+  <div class="drow"><button class="btn" id="ny">Bỏ phần nghe</button><button class="btn sec" id="nn">Nghe tiếp</button></div></dialog>
+<dialog id="di"><img id="shot" alt="Ảnh kết quả"><p class="note">Trên điện thoại, bạn cũng có thể nhấn giữ vào ảnh để lưu.</p>
+  <div class="drow"><button class="btn" id="ish">Chia sẻ ảnh</button><button class="btn sec" id="idl">Tải ảnh về máy</button><button class="link" id="icl">Đóng</button></div></dialog>
+<dialog id="ds"><h2>Chia sẻ bài test</h2><p>Gửi link, hoặc đưa mã QR cho lớp quét.</p>
+  <div id="qr"><!--QR--></div><p class="url" id="su"></p>
+  <div class="drow"><button class="btn" id="sl">Sao chép link</button><button class="btn sec" id="si">Sao chép lời mời kèm link</button><a class="link" id="sf" target="_blank" rel="noopener" style="text-align:center">Đăng lên Facebook</a><button class="link" id="sx">Đóng</button></div></dialog>
+<div id="toast" role="status"></div>
+
+<script>
+/*CAUHINH*/
+/*CHU*/
+/*BANK*/
+/*HELP*/
+/*ENGINE*/
+const ONEFILE=/*ONE*/;
+const AUDIO=/*AUDIO*/{};
+/*UNGDUNG*/
+</script>
+<style>
+/*FONTS*/</style>
+<!--PACKS-->
+</body>
+</html>
