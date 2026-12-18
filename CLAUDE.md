@@ -73,7 +73,7 @@ Kỹ năng học thuật (agent đọc trước khi làm, phiên chính đọc k
 ## Cấu trúc
 - `nguon/`: mã gốc, CHỈ sửa ở đây. `ngan-hang-cau-hoi.js`, `nghia-va-meo.js` (nghĩa tiếng Việt và mẹo), `cham-diem.js`, `cau-hinh.js` (khóa học, link), `giao-dien.css`, `trang.html`, `ung-dung/01..10-*.js`, `am-thanh/<số câu>.mp3`
 - `index.html`, `audio-1..5.json`: máy tạo ra bằng `python3 xay.py`. Không sửa tay.
-- `kiem-tra/`: bộ kiểm tra. `cong-cu/`: tạo âm thanh, chụp màn hình, in đề kín, phiếu giám khảo, đối chiếu CEFR, đọc kết quả.
+- `kiem-tra/`: bộ kiểm tra. `cong-cu/`: tạo âm thanh, đo độ to hiệu ứng, chụp màn hình, in đề kín, phiếu giám khảo, đối chiếu CEFR, đọc kết quả.
 - `hoc-thuat/`: bản mô tả bài test, tài liệu tham khảo, báo cáo soát, dữ liệu từ vựng và ngữ pháp CEFR-J, `xep-bac.csv` (bậc và lý do từng câu, do `cong-cu/xep-bac.py` tạo).
 
 ## Lệnh
@@ -100,6 +100,7 @@ Thoáng, ít chữ, ít màu: xanh aqua #85CED1, xanh đậm #0B3338, vàng #FFD
 
 ## Bài học cũ
 - Tiếng có hai đường độc lập trong `03-am-thanh.js`: thẻ audio (iPhone dùng trước cho câu nghe) và Web Audio (hiệu ứng, Android dùng trước). Đừng tin `state==="running"`: Safari có lúc báo vậy mà câm, phải xem đồng hồ có chạy. Thẻ audio phải được phát trong cú chạm đầu thì sau này mới tự phát được. Sửa tiếng thì chạy `kiem-tra/tieng.py`. Học sinh mất tiếng: gửi link kèm `#tieng` để khám. Không nhét âm thanh vào mã chính, vì nút Bắt đầu sẽ chết nhiều giây trên mạng chậm.
+- Hiệu ứng: gọi `keu("tên", combo)` trong `03-bo-tieng.js`, không tự tạo tiếng ở chỗ khác. Sửa tiếng xong chạy `cong-cu/do-tieng.py ghi` để cân độ to, rồi `kiem-tra/tieng.py`. Bộ vang chỉ tạo một lần, tạo mỗi tiếng một bộ thì hết bộ nhớ.
 - Đo "chữ không nhảy" và "không cuộn" bằng bộ kiểm tra, đừng tin mắt.
 - Không có iPhone thật để thử. Nói rõ điều này khi báo cáo thay đổi về cảm ứng, âm thanh hoặc mép màn hình.
 - Độ khó hiện là ước lượng, chưa hiệu chỉnh bằng học sinh thật. Giám khảo AI giúp bắt câu sai bậc, không thay được người thật.

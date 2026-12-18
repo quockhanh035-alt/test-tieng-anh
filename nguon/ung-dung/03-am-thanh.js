@@ -47,12 +47,10 @@ const PHAT={
   try{await soon(tag.play(),2500);await until(()=>me!==turn||tag.currentTime>0||tag.ended,900)}catch(e){if(me!==turn)return false;if(e.name==="NotAllowedError")free=false;tag.onended=null;tag.pause();throw e}
   tag.onpause=end; /* cuộc gọi, Siri dừng tiếng giữa chừng: nhả nút loa để bấm lại được */
   return me===turn}};
-async function play(id,btn){stopAudio();const me=turn;wake();btn.classList.add("play");const end=()=>{if(me===turn)btn.classList.remove("play")};let loi;
+async function play(id,btn){stopAudio();imHu();const me=turn;wake();btn.classList.add("play");const end=()=>{if(me===turn)btn.classList.remove("play")};let loi;
  try{await raw(id)}catch(e){end();throw e}
  for(const d of duong==="the"?["the","web"]:["web","the"]){if(me!==turn)return false;try{return await PHAT[d](id,me,end)}catch(e){loi=e}}
  if(me!==turn)return false;end();throw loi}
 /* học sinh báo không nghe thấy: đổi sang đường kia cho tới khi tải lại trang */
 function doiDuong(){stopAudio();duong=duong==="the"?"web":"the";stale=true;wake(true)}
 function stopAudio(){turn++;if(node){const n=node;node=null;try{n.stop()}catch(e){}}if(!tag.paused&&tag.src!==SILENT)tag.pause();document.querySelectorAll(".spk.play").forEach(b=>b.classList.remove("play"))}
-function tone(list){try{wake();list.forEach(([f,at,len,v])=>{const o=ac.createOscillator(),g=ac.createGain(),t=ac.currentTime+at;o.type="triangle";o.frequency.value=f;g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(v||.08,t+.012);g.gain.exponentialRampToValueAtTime(.0005,t+len);o.connect(g).connect(ac.destination);o.start(t);o.stop(t+len+.02)})}catch(e){}}
-

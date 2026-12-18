@@ -13,7 +13,7 @@ function answerText(q){const [,,,,k,s,o,b]=q;                         // câu tr
 const seenOf=n=>new Set(store.get("kb_seen",{})[key(n)]||[]);
 const shuf=n=>{const p=[...Array(n).keys()];for(let k=n-1;k>0;k--){const j=Math.floor(Math.random()*(k+1));[p[k],p[j]]=[p[j],p[k]]}return p};
 /* rời trang chuẩn bị: nút và chữ mờ đi, bảng đứng yên */
-function leave(id,fn){if(CALM)return fn();const m=$("#"+id);if(m.classList.contains("out"))return;m.classList.add("out");setTimeout(()=>{fn();m.classList.remove("out")},200)}
+function leave(id,fn){if(CALM)return fn();const m=$("#"+id);if(m.classList.contains("out"))return;m.classList.add("out");keu("canh");setTimeout(()=>{fn();m.classList.remove("out")},200)}
 /* vào bài: bảng nói "Sẵn sàng?", "Bắt đầu!", rồi các phần còn lại trượt vào. Chạm để bỏ qua. */
 function begin(){stopAudio();if(S.active.includes("l"))preload(S.start);const z=$("#quiz"),w=$("#qb");phase="intro";
  const go=()=>{t0=Date.now();if(S.cur)cur=S.cur;else draw();render()};
@@ -24,7 +24,7 @@ function begin(){stopAudio();if(S.active.includes("l"))preload(S.start);const z=
  const fin=()=>{if(end)return;end=true;clearTimeout(T);z.removeEventListener("pointerdown",fin);const o=w.querySelector(".bd").getBoundingClientRect();z.classList.add("enter");z.classList.remove("intro");go();
   const b=w.querySelector(".bd"),n=b.getBoundingClientRect();if(Math.abs(o.width-n.width)+Math.abs(o.top-n.top)>2)b.animate([{transformOrigin:"0 0",transform:`translate(${o.left-n.left}px,${o.top-n.top}px) scale(${o.width/n.width},${o.height/n.height})`},{transformOrigin:"0 0",transform:"none"}],{duration:480,easing:"cubic-bezier(.3,.9,.3,1)"});
   w.querySelector(".pap").animate([{opacity:0},{opacity:0,offset:.3},{opacity:1}],{duration:480});setTimeout(()=>z.classList.remove("enter"),900)};
- T=setTimeout(()=>{if(end)return;say("Bắt đầu!","win","up");w.classList.add("ok");tone([[523,0,.09,.06],[784,.09,.14,.07]]);T=setTimeout(fin,620)},750);setTimeout(()=>z.addEventListener("pointerdown",fin),300)}
+ T=setTimeout(()=>{if(end)return;say("Bắt đầu!","win","up");w.classList.add("ok");keu("vao");T=setTimeout(fin,620)},750);setTimeout(()=>z.addEventListener("pointerdown",fin),300)}
 function draw(){const i=nextItem(S.ans,S.start,S.active,seenOf(S.name)),q=BANK[i],k=q[4],o=q[6];let p;
  if(CHOICE[k]){p=shuf(4);const nv=o.map(x=>/^[£$]?\d+([:.]\d+)?$/.test(x)?+x.replace(/[£$]/,"").replace(":","."):NaN);if(nv.every(x=>!isNaN(x)))p.sort((a,b)=>nv[a]-nv[b])}   // đáp án là số: xếp tăng dần
  else if(k==="mat")p=[shuf(5),shuf(5)];
@@ -91,7 +91,7 @@ function ordQ(q,w,work){const [,,,,k,,op]=q,all=[...op[0],...op[1]],pre=preOf(q)
  const tray=w.querySelector(".tray");lockTray(w,tray,[...(pre?[pre]:[]),...op[0],...op[1].slice(0,1)]);work.innerHTML='<div class="bank" lang="en"></div>';const bank=work.firstChild;
  const paint=cls=>flip(()=>{tray.innerHTML=(pre?`<span class="tile fix">${esc(pre)}</span>`:"")+put.map(t=>`<button class="tile ${cls||""}" data-k="${t}" ${cls?"disabled":""}>${esc(all[t])}</button>`).join("");
   bank.innerHTML=cur.p.map(t=>put.includes(t)?`<span class="tile hole" aria-hidden="true">${esc(all[t])}</span>`:`<button class="tile" data-k="${t}" ${cls?"disabled":""}>${esc(all[t])}</button>`).join("");if(cls==="good")wave(tray)});
- const upd=()=>{paint();ready(put.length>0);tick();fitWork()};paint();
+ let dem=0;const upd=()=>{paint();ready(put.length>0);tick(put.length>dem?"tha":"cham");dem=put.length;fitWork()};paint();
  const at=(x,y,self)=>{const L=[...tray.querySelectorAll("[data-k]")].filter(e=>+e.dataset.k!==self);for(let n=0;n<L.length;n++){const r=L[n].getBoundingClientRect();if(y<r.top-4||(y<=r.bottom+6&&x<r.left+r.width/2))return n}return L.length};
  Q={tap(t){t=+t;const n=put.indexOf(t);n<0?put.push(t):put.splice(n,1);upd()},
   drop(t,x,y){t=+t;const on=inBoard(x,y),n=on?at(x,y,t):0,o=put.indexOf(t);if(o>=0)put.splice(o,1);if(on)put.splice(n,0,t);upd()},
@@ -103,7 +103,7 @@ function dragQ(q,w,work){const [,,,,,stem,op]=q,all=[...op[0],...op[1]],n=op[0].
  board(w,"gap","one",'<div lang="en" class="tx dg"></div>',"25,20","drg");const dg=w.querySelector(".dg");lay(w,gapWords(stem,all,.9),2.05,600);work.innerHTML='<div class="bank" lang="en"></div>';const bank=work.firstChild;
  const paint=done=>flip(()=>{dg.querySelectorAll(".slot").forEach(e=>{const t=put[+e.dataset.s];e.classList.toggle("on",t!==null);e.innerHTML=t===null?"":`<button class="tile ${done?(t===+e.dataset.s?"good":"bad"):""}" data-k="${t}" ${done?"disabled":""}>${esc(all[t])}</button>`});if(done)wave(dg);
   bank.innerHTML=cur.p.map(t=>put.includes(t)?`<span class="tile hole" aria-hidden="true">${esc(all[t])}</span>`:`<button class="tile" data-k="${t}" ${done?"disabled":""}>${esc(all[t])}</button>`).join("")});
- const upd=()=>{paint();ready(!put.includes(null));tick();fitWork()};paint();
+ let dem=0;const upd=()=>{const n=put.filter(x=>x!==null).length;paint();ready(!put.includes(null));tick(n>dem?"tha":"cham");dem=n;fitWork()};paint();
  Q={tap(t){t=+t;const o=put.indexOf(t);if(o>=0)put[o]=null;else{const f=put.indexOf(null);if(f<0)put[n-1]=t;else put[f]=t}upd()},
   drop(t,x,y){t=+t;const o=put.indexOf(t);let best=-1,bd=1e9;if(inBoard(x,y))dg.querySelectorAll(".slot").forEach(e=>{const i=+e.dataset.s,r=e.getBoundingClientRect(),on=x>r.left-6&&x<r.right+6&&y>r.top-8&&y<r.bottom+8,d=on?-1:Math.hypot(x-r.left-r.width/2,(y-r.top-r.height/2)*1.6)+(put[i]!==null&&put[i]!==t?400:0);if(d<bd){bd=d;best=i}});
    if(best<0){if(o>=0)put[o]=null}else{const old=put[best];put[best]=t;if(o>=0&&o!==best)put[o]=old}upd()},
@@ -126,14 +126,14 @@ function matQ(q,w,work){const op=q[6],done=new Set();let a=null,miss=0;
  const L=side("L",0),R=side("R",1);work.innerHTML=`<div class="prs">${L.map((x,i)=>x+R[i]).join("")}</div>`;const el=k=>work.querySelector(`[data-k=${k}]`);
  const press=(k,v)=>el(k).setAttribute("aria-pressed",v);
  const pair=(x,y)=>{press(x,false);press(y,false);a=null;const i=x.slice(1);
-  if(i===y.slice(1)){done.add(i);[x,y].forEach(k=>{const e=el(k);e.classList.remove("bad");e.classList.add("good");e.disabled=true;setTimeout(()=>e.classList.add("done"),160)});w.querySelectorAll(".dots i")[done.size-1].classList.add("on");tone([[620+done.size*70,0,.1,.07]]);if(done.size===5)setTimeout(()=>{if(phase==="ask"&&Q===me)check()},180)}
-  else{miss++;[x,y].forEach(k=>{const e=el(k);e.classList.remove("bad");void e.offsetWidth;e.classList.add("bad");setTimeout(()=>e.classList.remove("bad"),320)});tone([[210,0,.12,.07]])}};
+  if(i===y.slice(1)){done.add(i);[x,y].forEach(k=>{const e=el(k);e.classList.remove("bad");e.classList.add("good");e.disabled=true;setTimeout(()=>e.classList.add("done"),160)});w.querySelectorAll(".dots i")[done.size-1].classList.add("on");keu("cap",done.size);if(done.size===5)setTimeout(()=>{if(phase==="ask"&&Q===me)check()},180)}
+  else{miss++;[x,y].forEach(k=>{const e=el(k);e.classList.remove("bad");void e.offsetWidth;e.classList.add("bad");setTimeout(()=>e.classList.remove("bad"),320)});keu("nham")}};
  const me=Q={tap(k){if(done.has(k.slice(1)))return;if(!a){a=k;press(k,true);tick()}else if(a===k){press(k,false);a=null}else if(a[0]===k[0]){press(a,false);a=k;press(k,true);tick()}else pair(a,k)},
   drop(k,x,y){const t=document.elementFromPoint(x,y),e=t&&t.closest(".pr");if(e&&!e.disabled&&e.dataset.k[0]!==k[0]){if(a)press(a,false);pair(k,e.dataset.k)}},
   right:()=>done.size===5&&miss<=1,code(){return this.right()?0:1},miss:()=>miss,reveal(ok,skip){work.querySelectorAll(".pr").forEach(e=>e.disabled=true);if(skip)work.querySelector(".prs").innerHTML=op.map(p=>p.map(t=>`<button class="pr good" disabled>${esc(t)}</button>`).join("")).join("")}}}
 
 /* chạm và kéo: dùng chung cho mọi dạng */
-const tick=()=>{tone([[520,0,.06,.04]]);rung(8)};
+const tick=l=>{keu(l||"cham");rung(8)};
 let from=null;
 function flip(fn){const R={};document.querySelectorAll("#quiz .tile[data-k]").forEach(e=>R[e.dataset.k]=e.getBoundingClientRect());if(from)R[from.k]=from.r;from=null;fn();if(CALM)return;
  document.querySelectorAll("#quiz .tile[data-k]").forEach(e=>{const o=R[e.dataset.k];if(!o||!e.animate)return;const r=e.getBoundingClientRect(),x=o.left-r.left,y=o.top-r.top;if(Math.abs(x)+Math.abs(y)>2){e.style.pointerEvents="none";const n=e.animate([{transform:`translate(${x}px,${y}px)`},{transform:"none"}],{duration:130,easing:"ease-out"});n.onfinish=n.oncancel=()=>e.style.pointerEvents=""}})}
@@ -153,7 +153,7 @@ function lac(){if(CALM)return;[$("#qb .bd"),$("#work")].forEach(e=>e&&e.animate(
 function check(skip){if(phase!=="ask")return;const q=BANK[cur.i],k=q[4],ok=!skip&&Q.right(),code=skip?4:Q.code(),w=$("#qb");phase="done";lock=Date.now();stopAudio();
  const had=S.st||0;S.ans.push([cur.i,code]);S.cur=null;S.st=ok?had+1:0;keep();Q.reveal(ok,skip);
  const big=ok&&S.st%5===0;mood(w,ok?"win":"sad",ok?"up":"dn");w.classList.remove("ok","no");void w.offsetWidth;w.classList.add(ok?"ok":"no");
- if(ok){burst(big,TIER(S.st));tone(big?[[523,0,.1,.09],[659,.06,.1,.09],[784,.12,.1,.09],[1047,.18,.22,.1]]:[[660,0,.09,.09],[990,.07,.16,.09]])}else if(!skip)tone([[300,0,.12,.07],[220,.09,.18,.07]]);
+ if(ok){burst(big,TIER(S.st));keu(big?"moc":"dung",S.st)}else if(!skip)keu("sai");
  rung(ok?big?[25,40,25,40,70]:18:skip?0:[45,50,45]);if(!skip&&(!ok||big))lac();
  const p=[],B=(a,b)=>p.push(`<p>${a?`<b>${a}</b> `:""}${b}</p>`);
  if(!ok&&k!=="mat"&&k!=="err"&&!CHOICE[k])B("Đáp án đúng:",`<span lang="en">${esc(k==="gap"?q[6][0]:answerText(q))}</span>`);
@@ -165,7 +165,7 @@ function check(skip){if(phase!=="ask")return;const q=BANK[cur.i],k=q[4],ok=!skip
  $(".foot").classList.add(ok?"good":"bad");$(".foot").classList.toggle("one",!p.length);$("#go").hidden=false;$("#go").textContent=S.ans.length>=N()?"Xem kết quả":"Tiếp tục";ready(true);head();
  const fr=fitWork();if(fr&&!CALM)fr.R.forEach((y,e)=>{if(!e.offsetHeight)return;const d=y-e.getBoundingClientRect().top;if(Math.abs(d)>2)e.animate([{transform:`translateY(${d}px)`},{transform:"none"}],{duration:200,easing:"ease-out"})});
  const b=$(".bar"),c=$(".cb");b.classList.remove("hit","lose");void b.offsetWidth;if(ok){b.classList.add("hit");barStars(S.st);if(S.st>1){c.classList.remove("pop");void c.offsetWidth;c.classList.add("pop")}if(big)bigText("Combo x"+S.st,["","#FF8A00","#E5194B","#7A2BF0"][TIER(S.st)])}else if(had>1)b.classList.add("lose")}
-function next(){if(Date.now()-lock<220)return;stopAudio();if(S.ans.length>=N()&&!SAMPLE){finish();return}draw();if(document.activeElement)document.activeElement.blur();render()}
+function next(){if(Date.now()-lock<220)return;stopAudio();if(S.ans.length>=N()&&!SAMPLE){finish();return}keu("cham");draw();if(document.activeElement)document.activeElement.blur();render()}
 $("#go").onclick=()=>phase==="ask"?check():next();
 $("#idk").onclick=()=>check(true);
 $("#qb").addEventListener("click",e=>{if(e.target.closest("#nol")){stopAudio();moHop($("#dn"))}});
