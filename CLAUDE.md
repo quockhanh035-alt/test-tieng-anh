@@ -47,13 +47,16 @@ Giao việc cho các agent trong `.claude/agents/`, ghép kết quả và báo l
 | Agent | Làm gì | Được sửa file? |
 |---|---|---|
 | `soan-cau-hoi` | Viết câu hỏi mới | Có |
-| `duyet-cau-hoi` | Làm thử đề kín rồi mới đối chiếu đáp án | Không |
+| `duyet-cau-hoi` | Làm thử đề kín, soát đáp án, tiếng Anh, nghĩa và mẹo | Không |
+| `giam-khao-cefr` | Chấm bậc từng câu theo phiếu xáo trộn, mỗi câu hai giám khảo | Chỉ phiếu kết quả |
 | `thiet-ke` | Đề xuất và đánh giá giao diện bằng ảnh thật | Không |
 | `lap-trinh` | Sửa tính năng, giao diện, lỗi | Có |
 | `kiem-thu` | Cố làm hỏng bản mới, chạy bộ kiểm tra | Chỉ trong `kiem-tra/` |
 | `phan-tich` | Đọc mã kết quả học sinh, chỉnh độ khó | Không |
 
-Quy trình mẫu nằm trong `.claude/skills/`: `/them-cau-hoi`, `/sua-loi`, `/doi-giao-dien`, `/phan-tich-ket-qua`, `/dua-len-mang`.
+Quy trình mẫu nằm trong `.claude/skills/`: `/them-cau-hoi`, `/sua-loi`, `/doi-giao-dien`, `/phan-tich-ket-qua`, `/dua-len-mang`, `/soat-hoc-thuat`.
+
+Kỹ năng học thuật (agent đọc trước khi làm, phiên chính đọc khi bàn chuyện học thuật): `chuan-cefr`, `viet-cau-chuan`, `uoc-do-kho`, `ho-so-hieu-luc`. Tài liệu gốc, dữ liệu CEFR và báo cáo soát nằm trong `hoc-thuat/`.
 
 - Người làm không tự duyệt việc của mình: câu hỏi phải qua `duyet-cau-hoi`, mã phải qua `kiem-thu`.
 - Bạn chịu trách nhiệm về kết quả của cả đội: tự xem lại trước khi báo thầy, không chuyển nguyên lời agent.
@@ -64,7 +67,8 @@ Quy trình mẫu nằm trong `.claude/skills/`: `/them-cau-hoi`, `/sua-loi`, `/d
 ## Cấu trúc
 - `nguon/`: mã gốc, CHỈ sửa ở đây. `ngan-hang-cau-hoi.js`, `nghia-va-meo.js` (nghĩa tiếng Việt và mẹo), `cham-diem.js`, `cau-hinh.js` (khóa học, link), `giao-dien.css`, `trang.html`, `ung-dung/01..10-*.js`, `am-thanh/<số câu>.mp3`
 - `index.html`, `audio-1..5.json`: máy tạo ra bằng `python3 xay.py`. Không sửa tay.
-- `kiem-tra/`: bộ kiểm tra. `cong-cu/`: tạo âm thanh, chụp màn hình, in đề kín, đọc kết quả.
+- `kiem-tra/`: bộ kiểm tra. `cong-cu/`: tạo âm thanh, chụp màn hình, in đề kín, phiếu giám khảo, đối chiếu CEFR, đọc kết quả.
+- `hoc-thuat/`: bản mô tả bài test, tài liệu tham khảo, báo cáo soát, dữ liệu từ vựng và ngữ pháp CEFR-J.
 
 ## Lệnh
 ```
@@ -92,4 +96,5 @@ Thoáng, ít chữ, ít màu: xanh aqua #85CED1, xanh đậm #0B3338, vàng #FFD
 - Âm thanh câu nghe phát bằng Web Audio, phần `<audio>` chỉ dự phòng. Không nhét âm thanh vào mã chính, vì nút Bắt đầu sẽ chết nhiều giây trên mạng chậm.
 - Đo "chữ không nhảy" và "không cuộn" bằng bộ kiểm tra, đừng tin mắt.
 - Không có iPhone thật để thử. Nói rõ điều này khi báo cáo thay đổi về cảm ứng, âm thanh hoặc mép màn hình.
-- Độ khó hiện là ước lượng, chưa hiệu chỉnh bằng học sinh thật.
+- Độ khó hiện là ước lượng, chưa hiệu chỉnh bằng học sinh thật. Giám khảo AI giúp bắt câu sai bậc, không thay được người thật.
+- Đừng đưa số câu cho giám khảo: ngân hàng xếp theo bậc nên nhìn số là đoán được bậc.
