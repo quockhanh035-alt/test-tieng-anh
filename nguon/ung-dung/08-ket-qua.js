@@ -39,7 +39,7 @@ function result(r,g,prev){
  const txt=`Kết quả test tiếng Anh - Thầy Khánh IELTS\nTên: ${r.name}\nNgày: ${dstr(r.date)}\nTrình độ (tham khảo): ${fullLv(g)}\nIELTS ước tính: ${IELTS[g.lv]}\n${SKILLS.filter(s=>g.skills[s]).map(s=>SN[s]+": "+LV[g.skills[s].lv]).join(", ")}\nMã: ${code}`;
  const giu=()=>{try{sessionStorage.setItem("kb_res",JSON.stringify({at:Date.now(),r}))}catch(_){}};
  if(MO)$("#zl").onclick=e=>{if(!copyNow(txt)){e.preventDefault();toast("Không sao chép được, hãy dùng nút lưu ảnh");return}giu();toast("Đã chép kết quả, dán vào Zalo rồi gửi")};
- if(SHR)$("#zs").onclick=()=>{const c=copyOld(txt);giu();navigator.share({text:txt}).catch(e=>{if(e.name!=="AbortError")toast(c?"Đã chép kết quả, dán vào Zalo rồi gửi":"Không mở được, hãy dùng nút Sao chép")})};
+ if(SHR)$("#zs").onclick=()=>{const c=copyOld(txt);giu();navigator.share({text:txt}).catch(e=>{if(e.name!=="AbortError"&&e.name!=="InvalidStateError")toast(c?"Đã chép kết quả, dán vào Zalo rồi gửi":"Không mở được, hãy dùng nút Sao chép")})};
  $("#cp").onclick=()=>copy(txt);$("#im").onclick=()=>picture(r,g);$("#again").onclick=()=>{try{sessionStorage.removeItem("kb_res")}catch(_){}location.reload()}}
 const zaloUrl=()=>/^https:/.test(ZALO)?ZALO:"https://zalo.me/"+ZALO.replace(/\D/g,"");
 function copyOld(t){let ok=false;const a=document.createElement("textarea");a.value=t;a.readOnly=true;a.style.cssText="position:fixed;top:0;left:0;opacity:0;font-size:16px";document.body.append(a);a.select();a.setSelectionRange(0,t.length);try{ok=document.execCommand("copy")}catch(_){}a.remove();return ok}
