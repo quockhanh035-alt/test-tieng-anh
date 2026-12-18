@@ -22,11 +22,11 @@ const skillRows=g=>SKILLS.filter(s=>g.skills[s]).map(s=>`<div class="sk"><span>$
 const ladder=g=>`<div class="lad">${LV.map((l,k)=>`<span style="--lc:${LC[k]}"><i></i></span>`).join("")}${LV.map(l=>`<em>${l}</em>`).join("")}<div class="pin">Bạn</div></div>`;
 function result(r,g,prev){
  const c=COURSES[LV[g.lv]],tg=tags(r,g),noL=!g.skills.l,code=pack(r);let cmp="";
- if(prev){const d=g.t-prev.t;cmp=`<p style="margin-top:10px">Lần trước (${dstr(prev.d)}): <b>${LV[prev.lv]}</b>, lần này: <b>${LV[g.lv]}</b>. ${Math.abs(d)<.4?"Hai lần gần như ngang nhau.":d>0?"Bạn đã tiến bộ.":"Lần này thấp hơn, có thể do hôm nay chưa tập trung."}</p>`}
+ if(prev){const d=g.t-prev.t;cmp=`<p style="margin-top:10px">Lần trước (${dstr(prev.d)}): <b>${LV[prev.lv]}</b>, lần này: <b>${LV[g.lv]}</b>. ${Math.abs(d)<.4?"Hai lần gần như ngang nhau.":d>0?"Lần này cao hơn.":"Lần này thấp hơn."}</p>`}
  let run=0,best=0;r.ans.forEach(a=>{run=a[1]===0?run+1:0;best=Math.max(best,run)});const ok=r.ans.filter(a=>a[1]===0).length,sec=Math.round(r.ms/1000);
  $("#res").innerHTML=`<div class="top"><div class="brand">Thầy Khánh IELTS</div></div><div class="ti"><h1>Kết quả của ${esc(r.name)}</h1></div><div class="bw"></div><div class="cards">
  <div class="st"><div class="wait">Đúng<b>0</b></div><div class="wait">Combo<b>x0</b></div><div class="wait">Thời gian<b>0:00</b></div></div>
- <section class="card">${ladder(g)}${g.near!==null?`<p class="note">Sát ranh giới ${LV[Math.min(g.lv,g.near)]} và ${LV[Math.max(g.lv,g.near)]}.</p>`:""}${g.lv===5?`<p class="note">Bậc cao nhất của bài test.</p>`:""}${cmp}</section>
+ <section class="card">${ladder(g)}<p class="note">Kết quả tham khảo, có thể lệch một bậc.</p>${g.near!==null?`<p class="note">Sát ranh giới ${LV[Math.min(g.lv,g.near)]} và ${LV[Math.max(g.lv,g.near)]}.</p>`:""}${g.lv===5?`<p class="note">Bậc cao nhất của bài test.</p>`:""}${cmp}</section>
  <section class="card"><h2>Từng kỹ năng</h2>${skillRows(g)}<p class="note">Tham khảo, mỗi kỹ năng chỉ ${Math.min(...Object.values(g.skills).map(x=>x.n))} đến ${Math.max(...Object.values(g.skills).map(x=>x.n))} câu.${noL?" Chưa làm phần nghe.":""}</p></section>
  <section class="card"><h2>IELTS ${IELTS[g.lv]}</h2><p>Ước tính, chưa đo Nói và Viết.</p></section>
  <section class="card two-l ${tg.o.length&&tg.w.length?"b":""}">${tg.o.length?`<div><h2>Bạn làm tốt</h2><ul>${tg.o.map(x=>`<li>${esc(x)}</li>`).join("")}</ul></div>`:""}${tg.w.length?`<div><h2>Nên ôn lại</h2><ul>${tg.w.map(x=>`<li>${esc(x)}</li>`).join("")}</ul></div>`:""}</section>
@@ -35,7 +35,7 @@ function result(r,g,prev){
  <button class="btn sec shr">Rủ bạn bè</button>
  <button class="link" id="again" style="justify-self:center">Làm lại</button></div>`;
  const rb=$("#res .bw");show("res");board(rb,"win","up",`<div class="lvl">${LV[g.lv]}</div><div class="can">${CAN[g.lv]}</div>`,"21,17");reveal(g,ok,r.ans.length,best,sec);
- const txt=`Kết quả test tiếng Anh - Thầy Khánh IELTS\nTên: ${r.name}\nNgày: ${dstr(r.date)}\nTrình độ: ${fullLv(g)}\nIELTS ước tính: ${IELTS[g.lv]}\n${SKILLS.filter(s=>g.skills[s]).map(s=>SN[s]+": "+LV[g.skills[s].lv]).join(", ")}\nMã: ${code}`;
+ const txt=`Kết quả test tiếng Anh - Thầy Khánh IELTS\nTên: ${r.name}\nNgày: ${dstr(r.date)}\nTrình độ (tham khảo): ${fullLv(g)}\nIELTS ước tính: ${IELTS[g.lv]}\n${SKILLS.filter(s=>g.skills[s]).map(s=>SN[s]+": "+LV[g.skills[s].lv]).join(", ")}\nMã: ${code}`;
  $("#cp").onclick=()=>copy(txt);$("#im").onclick=()=>picture(r,g);$("#again").onclick=()=>location.reload()}
 async function copy(t,m){let ok=false;try{await navigator.clipboard.writeText(t);ok=true}catch(e){const a=document.createElement("textarea");a.value=t;a.style.cssText="position:fixed;opacity:0";document.body.append(a);a.select();try{ok=document.execCommand("copy")}catch(_){}a.remove()}toast(ok?m||"Đã sao chép, dán vào Zalo để gửi":"Không sao chép được, hãy dùng nút lưu ảnh")}
 /* kết quả hiện dần: bậc, ba ô đếm số, rồi chữ Bạn chạy tới điểm của học sinh */
@@ -69,7 +69,7 @@ async function picture(r,g){
  T(LV[g.lv],540,600,250,800,"#FFD978","center");T("IELTS ước tính: "+IELTS[g.lv],540,680,38,600,"#fff","center");
  const sk=SKILLS.filter(s=>g.skills[s]),h=94*sk.length+56;rr(80,820,920,h,40,"#fff");
  sk.forEach((s,k)=>{const y=820+74+k*94;T(SN[s],128,y+12,38,600,"#0B3338");rr(350,y-16,500,32,16,"#D9F0F0");rr(350,y-16,Math.max(32,500*pct(g.skills[s].t)/100),32,16,"#17474C");T(LV[g.skills[s].lv],952,y+14,42,800,"#0B3338","right")});
- T("Kết quả ước tính, chưa đo Nói và Viết",540,1312,28,400,"#0B3338","center");
+ T("Kết quả tham khảo, chưa đo Nói và Viết",540,1312,28,400,"#0B3338","center");
  const url=c.toDataURL("image/png"),blob=await new Promise(f=>c.toBlob(f,"image/png")),fn="ket-qua-tieng-anh-"+LV[g.lv]+".png";
  $("#shot").src=url;let file=null;try{file=new File([blob],fn,{type:"image/png"})}catch(e){}
  const can=file&&navigator.canShare&&navigator.canShare({files:[file]});$("#ish").hidden=!can;$("#ish").onclick=()=>navigator.share({files:[file]}).catch(()=>{});
