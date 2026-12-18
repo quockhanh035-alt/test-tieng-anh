@@ -336,6 +336,8 @@ html.sm #start{padding-bottom:10px}html.sm .steps{margin-bottom:12px}html.sm #fs
 #sw{position:fixed;left:0;right:0;bottom:0;height:52px;z-index:45;display:flex;align-items:center;justify-content:center;gap:8px;background:var(--ink);box-shadow:0 120px 0 120px var(--ink);clip-path:inset(0 0 -120px)}
 #sw button{height:38px;min-width:52px;border:0;border-radius:11px;background:rgba(255,255,255,.16);color:#fff;font-weight:800;font-size:16px;padding:0 16px}#sw button[aria-pressed=true]{background:var(--yel);color:var(--ink)}#sw .nx{font-weight:600;margin-left:10px;font-size:15px}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important}.steps span{background:rgba(255,255,255,.42)}}
+/* tay nhân vật vẫy lúc báo kết quả không được đẩy trang rộng ra trên máy hẹp */
+#res{overflow-x:clip}
 </style>
 <script>
 /* Có lỗi thì hiện ra màn hình, không để trang im lặng. */
@@ -1333,7 +1335,7 @@ function reveal(g,ok,n,best,sec){const lv=$("#res .lvl"),box=[...document.queryS
  const see=(e,fn)=>{if(CALM||!window.IntersectionObserver)return fn();const o=new IntersectionObserver(x=>{if(x.some(y=>y.isIntersecting)){o.disconnect();fn()}},{threshold:.6});o.observe(e)};
  see(lad,()=>xep(xong=>anim(700+g.lv*300,v=>put(end*v),()=>{put(end);pin.classList.add("end");no(pin,.5,26,{v:130,T:620,c:PAL[TIER(0)],s:11});kt("vao");xong(800)})));
  if(sk[0])see(sk[0].parentNode,()=>sk.forEach((e,i)=>xep(xong=>{e.style.width=wd[i];cho(420,()=>{kt("cap",i+1);xong(300)})})))}
-function confetti(){if(matchMedia("(prefers-reduced-motion:reduce)").matches)return;const c=["#FFD978","#fff","#17474C","#F59CA6"];for(let i=0;i<48;i++){const e=document.createElement("i");e.className="cf";e.style.cssText=`left:${Math.random()*100}vw;background:${c[i%4]};animation-duration:${.9+Math.random()*.7}s;animation-delay:${Math.random()*.2}s`;document.body.append(e);setTimeout(()=>e.remove(),2200)}}
+function confetti(){if(matchMedia("(prefers-reduced-motion:reduce)").matches)return;const c=["#FFD978","#fff","#17474C","#F59CA6"];for(let i=0;i<48;i++){const e=document.createElement("i");e.className="cf";e.style.cssText=`left:${Math.random()*93}vw;background:${c[i%4]};animation-duration:${.9+Math.random()*.7}s;animation-delay:${Math.random()*.2}s`;document.body.append(e);setTimeout(()=>e.remove(),2200)}}
 
 const DL=window.claude&&window.claude.use?window.claude.use("downloads").catch(()=>null):null;
 async function picture(r,g){

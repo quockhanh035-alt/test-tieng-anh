@@ -324,3 +324,5 @@ html.sm #start{padding-bottom:10px}html.sm .steps{margin-bottom:12px}html.sm #fs
 #sw{position:fixed;left:0;right:0;bottom:0;height:52px;z-index:45;display:flex;align-items:center;justify-content:center;gap:8px;background:var(--ink);box-shadow:0 120px 0 120px var(--ink);clip-path:inset(0 0 -120px)}
 #sw button{height:38px;min-width:52px;border:0;border-radius:11px;background:rgba(255,255,255,.16);color:#fff;font-weight:800;font-size:16px;padding:0 16px}#sw button[aria-pressed=true]{background:var(--yel);color:var(--ink)}#sw .nx{font-weight:600;margin-left:10px;font-size:15px}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important}.steps span{background:rgba(255,255,255,.42)}}
+/* tay nhân vật vẫy lúc báo kết quả không được đẩy trang rộng ra trên máy hẹp */
+#res{overflow-x:clip}
