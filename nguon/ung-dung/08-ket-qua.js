@@ -31,13 +31,18 @@ function result(r,g,prev){
  <section class="card"><h2>IELTS ${IELTS[g.lv]}</h2><p>Ước tính, chưa đo Nói và Viết.</p></section>
  ${tg.o.length||tg.w.length?`<section class="card two-l ${tg.o.length&&tg.w.length?"b":""}">${tg.o.length?`<div><h2>Bạn làm tốt</h2><ul>${tg.o.map(x=>`<li>${esc(x)}</li>`).join("")}</ul></div>`:""}${tg.w.length?`<div><h2>Nên ôn lại</h2><ul>${tg.w.map(x=>`<li>${esc(x)}</li>`).join("")}</ul></div>`:""}</section>`:""}
  <section class="card path"><div>Lộ trình phù hợp</div><h2>${esc(c.ten)}</h2><p>${esc(c.moTa)}</p>${c.link?`<a class="btn" href="${esc(c.link)}" target="_blank" rel="noopener">${esc(NUTLINK)}</a>`:""}</section>
- <section class="card"><h2>Gửi cho thầy Khánh</h2><div class="acts" ><button class="btn" id="cp">Sao chép</button><button class="btn sec" id="im">Lưu ảnh</button></div></section>
+ <section class="card"><h2>Gửi cho thầy Khánh</h2>${ZALO?`<a class="btn zl" id="zl" href="${esc(zaloUrl())}" target="_blank" rel="noopener">Gửi qua Zalo</a><p class="note zn">Kết quả được chép sẵn. Zalo mở ra, bạn chỉ cần dán rồi gửi.</p>`:""}<div class="acts"><button class="btn${ZALO?" sec":""}" id="cp">Sao chép</button><button class="btn sec" id="im">Lưu ảnh</button></div></section>
  <button class="btn sec shr">Rủ bạn bè</button>
  <button class="link" id="again" style="justify-self:center">Làm lại</button></div>`;
  const rb=$("#res .bw");show("res");board(rb,"win","up",`<div class="lvl">${LV[g.lv]}</div><div class="can">${CAN[g.lv]}</div>`,"21,17");reveal(g,ok,r.ans.length,best,sec);
  const txt=`Kết quả test tiếng Anh - Thầy Khánh IELTS\nTên: ${r.name}\nNgày: ${dstr(r.date)}\nTrình độ (tham khảo): ${fullLv(g)}\nIELTS ước tính: ${IELTS[g.lv]}\n${SKILLS.filter(s=>g.skills[s]).map(s=>SN[s]+": "+LV[g.skills[s].lv]).join(", ")}\nMã: ${code}`;
- $("#cp").onclick=()=>copy(txt);$("#im").onclick=()=>picture(r,g);$("#again").onclick=()=>location.reload()}
-async function copy(t,m){let ok=false;try{await navigator.clipboard.writeText(t);ok=true}catch(e){const a=document.createElement("textarea");a.value=t;a.style.cssText="position:fixed;opacity:0";document.body.append(a);a.select();try{ok=document.execCommand("copy")}catch(_){}a.remove()}toast(ok?m||"Đã sao chép, dán vào Zalo để gửi":"Không sao chép được, hãy dùng nút lưu ảnh")}
+ if(ZALO)$("#zl").onclick=e=>{if(!copyNow(txt)){e.preventDefault();toast("Không sao chép được, hãy dùng nút lưu ảnh");return}try{sessionStorage.setItem("kb_res",JSON.stringify({at:Date.now(),r}))}catch(_){}toast("Đã chép kết quả, dán vào Zalo rồi gửi")};
+ $("#cp").onclick=()=>copy(txt);$("#im").onclick=()=>picture(r,g);$("#again").onclick=()=>{try{sessionStorage.removeItem("kb_res")}catch(_){}location.reload()}}
+const zaloUrl=()=>/^https:/.test(ZALO)?ZALO:"https://zalo.me/"+ZALO.replace(/\D/g,"");
+function copyOld(t){let ok=false;const a=document.createElement("textarea");a.value=t;a.readOnly=true;a.style.cssText="position:fixed;top:0;left:0;opacity:0;font-size:16px";document.body.append(a);a.select();a.setSelectionRange(0,t.length);try{ok=document.execCommand("copy")}catch(_){}a.remove();return ok}
+/* chép ngay trong cú chạm, không chờ, để trình duyệt vẫn cho mở Zalo */
+function copyNow(t){const ok=copyOld(t);if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).catch(()=>{if(!ok)toast("Không sao chép được, hãy dùng nút lưu ảnh")});return true}return ok}
+async function copy(t,m){let ok=false;try{await navigator.clipboard.writeText(t);ok=true}catch(e){ok=copyOld(t)}toast(ok?m||"Đã sao chép, dán vào Zalo để gửi":"Không sao chép được, hãy dùng nút lưu ảnh")}
 /* kết quả hiện dần: bậc, ba ô đếm số, rồi chữ Bạn chạy tới điểm của học sinh */
 const LC=["#B9DADC","#8FE0B0","#FFD45E","#FF9A3C","#E5194B","#7A2BF0"];
 function anim(ms,fn,end){if(CALM){fn(1);end&&end();return}const t=performance.now();(function f(){const p=Math.min(1,(performance.now()-t)/ms);fn(1-(1-p)**3);p<1?requestAnimationFrame(f):end&&end()})()}
@@ -84,4 +89,5 @@ if(!SITE_URL)document.head.insertAdjacentHTML("beforeend","<style>.shr{display:n
 $("#sl").onclick=()=>{$("#ds").close();copy(SITE_URL,"Đã sao chép link")};
 $("#si").onclick=()=>{$("#ds").close();copy(LOIMOI+" "+SITE_URL,"Đã sao chép lời mời")};
 $("#sx").onclick=()=>$("#ds").close();
-
+/* sang Zalo rồi quay lại mà trang bị tải lại: hiện lại kết quả, không bắt làm lại từ đầu */
+try{const x=JSON.parse(sessionStorage.getItem("kb_res")||"null");if(x&&Date.now()-x.at<36e5&&!location.hash&&x.r.ans.every(a=>BANK[a[0]]))setTimeout(()=>result(x.r,grade(x.r.ans)),0)}catch(e){}

@@ -9,6 +9,8 @@ const COURSES={
  C1:{ten:"Luyện thi IELTS mục tiêu 7.0 trở lên",moTa:"Trình độ đã cao. Nên luyện đề thật và nhờ chấm chi tiết bài Viết, Nói.",link:""}
 };
 const NUTLINK="Xem khóa học";
+/* Zalo nhận kết quả: điền số điện thoại ("09...") hoặc link Zalo ("https://..."). Để trống thì nút Gửi qua Zalo tự ẩn. */
+let ZALO="";
 /* Link của bài test, dùng cho nút Chia sẻ và mã QR. */
 const SITE_URL="/*URL*/";
 const LOIMOI="Thử xem tiếng Anh của bạn đang ở bậc nào, từ A0 đến C1. Bài test ngắn, khoảng 10 phút, có kết quả ngay:";

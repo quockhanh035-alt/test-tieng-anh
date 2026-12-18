@@ -211,6 +211,7 @@ input[type=text],textarea{-webkit-appearance:none;appearance:none;-webkit-user-s
 .path{background:var(--board);color:#fff}
 .path h2{color:var(--yel);font-size:23px;margin:2px 0 8px}
 .path a{display:inline-block;text-decoration:none;margin-top:16px;background:var(--yel);color:var(--ink);box-shadow:0 5px 0 var(--wood-d)}
+.zl{display:grid;place-items:center;text-decoration:none}.note.zn{margin:14px 0 18px}
 .acts{display:grid;gap:14px}
 @media(min-width:520px){.acts{grid-template-columns:1fr 1fr}}
 #toast{position:fixed;left:50%;top:64px;transform:translate(-50%,-160px);background:var(--ink);color:#fff;font-weight:600;border-radius:14px;padding:12px 20px;transition:transform .2s;z-index:50;width:max-content;max-width:88vw;text-align:center;opacity:0;pointer-events:none}
