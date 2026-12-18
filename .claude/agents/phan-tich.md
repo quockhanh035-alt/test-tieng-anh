@@ -2,6 +2,7 @@
 name: phan-tich
 description: Phân tích mã kết quả học sinh gửi để hiệu chỉnh độ khó câu hỏi và thấy lỗ hổng chung. Dùng khi có mã trong ma-hoc-sinh/.
 tools: Read, Bash, Grep
+model: sonnet
 skills: uoc-do-kho, ho-so-hieu-luc
 ---
 Bạn phân tích dữ liệu bài test. Không sửa file nào, không ghi tên học sinh vào báo cáo. Đọc trước: `.claude/skills/uoc-do-kho/SKILL.md`, `.claude/skills/ho-so-hieu-luc/SKILL.md`.

@@ -1,0 +1,40 @@
+"""Tiếng: giả các kiểu hỏng của iPhone rồi xem trang có tự cứu được không. python3 kiem-tra/tieng.py"""
+import asyncio
+from playwright.async_api import async_playwright
+from chung import *
+LOI=0
+IP='Mozilla/5.0 (iPhone; CPU iPhone OS 18_5 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/18.5 Mobile/15E148 Safari/604.1'
+# DUNG: đồng hồ Web Audio đứng im dù báo running. CHAN: thẻ audio bị chặn. AC: mọi bộ phát đã tạo.
+GIA="""()=>{window.AC=[];window.DUNG=window.CHAN=false;const A=window.AudioContext;window.AudioContext=class extends A{constructor(){super();AC.push(this)}get currentTime(){return window.DUNG?0:super.currentTime}};
+ const P=HTMLMediaElement.prototype.play;window.THE=0;HTMLMediaElement.prototype.play=function(){if(window.CHAN)return Promise.reject(new DOMException('chặn','NotAllowedError'));THE++;return P.call(this)}}"""
+def dung(t,ok,x=''):
+    global LOI;LOI+=not ok;print('  đạt ' if ok else '  HỎNG',t,'' if ok else x)
+async def main():
+    async with async_playwright() as pw:
+        b=await pw.chromium.launch(args=['--autoplay-policy=document-user-activation-required'])
+        for ten,ua in (('IPHONE GIẢ',IP),('ANDROID',None)):
+            print(ten);er=[];kw={'user_agent':ua} if ua else {}
+            cx=await b.new_context(viewport={'width':393,'height':700},has_touch=True,is_mobile=True,**kw);await cx.add_init_script('('+GIA+')()');p=await mo(b,393,700,loi=er,cx=cx);V=p.evaluate
+            NGHE="""n=>{const L=BANK.map((q,i)=>i).filter(i=>BANK[i][0]==='l'&&BANK[i][4]==='q');S={name:'x',total:25,start:1,active:SKILLS.slice(),ans:[[0,0]],ms:0,st:0};show('quiz');phase='ask';t0=Date.now();cur={i:L[n],plays:3,v:3,p:[2,1,3,0]};render();cur.plays=1}"""
+            P="()=>play(cur.i,$('#qb .spk')).then(x=>x,e=>'lỗi '+e.message)"
+            chinh='the' if ua else 'web';dung('đường chính là '+chinh,await V('duong')==chinh)
+            await p.tap('h1');await p.wait_for_timeout(300);dung('chạm lần đầu: đã mở khóa thẻ audio, có một bộ phát',await V('free&&AC.length===1'))
+            await V(NGHE,0);dung('phát câu nghe bình thường',await V(P)==True)
+            dung('đúng đường: '+chinh,await V("duong==='the'?!node&&!tag.paused:!!node"))
+            await V('stopAudio();DUNG=true');x=await V(P);dung('Web Audio báo running mà đứng im: vẫn có tiếng',x==True and await V('!tag.paused&&tag.currentTime>0'),x);await V('stopAudio();DUNG=false')
+            await V('CHAN=true');x=await V(P);dung('thẻ audio bị chặn: chuyển sang Web Audio',x==True and await V('!!node'),x)
+            await V('stopAudio();DUNG=true');x=await V(P);dung('cả hai đường hỏng: báo lỗi, không giả vờ đã phát',str(x).startswith('lỗi') and not await V("!!$('.spk.play')"),x);await V('DUNG=CHAN=false')
+            n=await V('AC.length');await V("()=>{stopAudio();document.dispatchEvent(new Event('visibilitychange'))}");await p.tap('.num');await p.wait_for_timeout(250)
+            x=await V("[AC.length,AC.filter(a=>a.state!=='closed').length,ac.state]");dung('rời trang rồi quay lại: chạm là có bộ phát mới, bộ cũ đã đóng',x==[n+1,1,'running'],x)
+            await V("()=>{stale=false;Object.defineProperty(ac,'state',{value:'interrupted',configurable:true});ac.onstatechange()}");await p.tap('.num');await p.wait_for_timeout(250);dung('bị cuộc gọi ngắt: chạm là chạy lại',await V("ac.state")=='running')
+            await V('born=Date.now()-13e4');m=await V('AC.length');await p.tap('.num');dung('dùng quá 2 phút: tự thay bộ phát',await V('AC.length')==m+1);dung('nghe lại vẫn được',await V(P)==True)
+            await V("()=>{stopAudio();cur.plays=2}");await p.tap('#nol');await p.tap('#nf');await p.wait_for_timeout(900);x=await V("[duong,cur.plays,cur.sua,$('#dn').open]");dung('Sửa tiếng: đổi đường, không mất lượt nghe',x==['web' if ua else 'the',2,1,False],x)
+            dung('Sửa tiếng: đang phát thật',await V("duong==='the'?!tag.paused&&tag.currentTime>0:!!node"))
+            for _ in range(2):await p.tap('#nol');await p.tap('#nf');await p.wait_for_timeout(300)
+            dung('Sửa tiếng không thành cách nghe vô hạn',await V('cur.sua')==2)
+            await V("()=>{stopAudio();window.R=[];for(let k=0;k<6;k++)play(cur.i,$('#qb .spk')).then(x=>R.push(x))}");await p.wait_for_timeout(2500);x=await V('R.filter(x=>x).length');dung('bấm dồn 6 lần: chỉ một giọng đọc',x==1 and not await V('!!node&&!tag.paused'),x)
+            await V("()=>{stopAudio();show('snd')}");await p.tap('#sn');await p.wait_for_timeout(600);dung('Thử loa: lần đầu đổi cách phát, chưa bỏ phần nghe',await V("!$('#snd').hidden&&S.active.includes('l')&&$('#sn').textContent==='Bỏ phần nghe'"))
+            dung('không có lỗi mã',not er,er);await cx.close()
+        er=[];p=await mo(b,393,700,'#tieng',loi=er);await p.tap('[data-d=the]');await p.wait_for_timeout(900);await p.tap('[data-d=web]');await p.wait_for_timeout(900);x=await p.inner_text('#kt .note');dung('trang khám tiếng: cả hai cách đều báo đang phát',x.count('đang phát')==2 and not er,(x,er));await p.screenshot(path=ANH+'/kham-tieng.png')
+        await b.close()
+asyncio.run(main());print('TỔNG LỖI',LOI);raise SystemExit(1 if LOI else 0)

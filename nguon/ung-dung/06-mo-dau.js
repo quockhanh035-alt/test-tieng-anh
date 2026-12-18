@@ -10,7 +10,9 @@ const enterName=()=>{const n=$("#nm").value.trim();if(!n)return;
  store.set("kb_name",$("#nm").value.trim());S={name:n,total:LEN,start:1,active:SKILLS.slice(),ans:[],ms:0,st:0,at:Date.now()};$("#nm").blur();show("pick")};
 press($("#st"),enterName);$("#st").textContent="Bắt đầu";const named=()=>$("#st").disabled=!$("#nm").value.trim();["input","change","keyup","blur"].forEach(e=>$("#nm").addEventListener(e,named));addEventListener("pageshow",named);named();
 [["Mới bắt đầu",1],["Biết cơ bản",2],["Giao tiếp được",3],["Khá tốt",4]].forEach(([t,v])=>{const b=document.createElement("button");b.className="op";b.innerHTML=`<span class="lvb" aria-hidden="true">${[1,2,3,4].map(x=>`<i class="${x<=v?"o":""}" style="height:${x*6}px"></i>`).join("")}</span><span>${t}</span>`;b.onclick=()=>{S.start=v;show("snd")};$("#pk").append(b)});
-$("#sc").onclick=()=>play("check",$("#sc")).catch(()=>{$("#sc").classList.remove("play");toast("Máy này không phát được tiếng")});
+const thu=()=>play("check",$("#sc")).catch(()=>toast("Máy này không phát được tiếng"));$("#sc").onclick=thu;
 $("#sy").onclick=()=>leave("snd",begin);
-$("#sn").onclick=()=>{S.active=["g","v","r"];leave("snd",begin)};
+/* chưa nghe thấy: đổi đường phát và thử lại; lần sau mới cho bỏ phần nghe */
+let sua=false;
+$("#sn").onclick=()=>{if(!sua){sua=true;doiDuong();$("#sn").textContent="Bỏ phần nghe";toast("Đã đổi cách phát, tăng âm lượng nhé");thu();return}S.active=["g","v","r"];leave("snd",begin)};
 

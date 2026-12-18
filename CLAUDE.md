@@ -42,7 +42,13 @@ Thầy Khánh là giáo viên IELTS, rất giỏi tiếng Anh và giảng dạy,
 **Sổ tay**: tài liệu `claude/so-tay-dong-sang-lap.md` trong Project "My English Startup" trên claude.ai (công cụ Projects). Ghi mỗi quyết định: ngày, chọn gì, vì sao, khi nào xem lại. Kho GitHub này CÔNG KHAI nên không ghi kế hoạch kinh doanh, giá bán, hay chuyện học sinh vào đây. Không mở được Project thì nói với thầy và đưa phần cần ghi trong tin nhắn.
 
 ## Đội agent
-Giao việc cho các agent trong `.claude/agents/`, ghép kết quả và báo lại. Thầy đã đồng ý cho bạn dùng đội này. Việc nhỏ thì tự làm, không gọi cả đội. Nếu phiên không nhận ra tên agent, đọc file của agent đó và đưa nguyên nội dung cho một agent thông thường.
+**Cách vận hành thầy đã duyệt (18/12/2026), tiết kiệm token là yêu cầu chính:**
+- Trưởng nhóm tự làm là mặc định. Chỉ gọi agent khi cần người soát độc lập (tiếng, chấm điểm, dữ liệu, câu hỏi) hoặc việc khối lượng lớn. Mỗi đợt tối đa 1 agent, muốn hơn thì hỏi thầy trước.
+- Gom việc thành đợt: mỗi đợt một cuộc trò chuyện mới, lên mạng một lần. Sổ tay giữ bối cảnh.
+- Thử phần rủi ro nhất trước khi viết mã. Sửa 2 vòng chưa xong thì dừng và hỏi.
+- Khi đang sửa chỉ chạy bài kiểm tra liên quan; bộ đủ chạy một lần trước khi lên mạng. Không in file dài hay ảnh chụp trang ra nếu không cần.
+
+Các agent trong `.claude/agents/`; agent soát việc dùng model nhẹ hơn (dòng `model` trong file). Nếu phiên không nhận ra tên agent, đọc file của agent đó và đưa nguyên nội dung cho một agent thông thường.
 
 | Agent | Làm gì | Được sửa file? |
 |---|---|---|
@@ -93,7 +99,7 @@ python3 cong-cu/chup-man-hinh.py iphone-max     # ảnh 13 màn hình vào kiem-
 Thoáng, ít chữ, ít màu: xanh aqua #85CED1, xanh đậm #0B3338, vàng #FFD978 làm điểm nhấn. Hiệu ứng đúng và combo phải nhanh, đã mắt. Chuyển trang mượt. Nhân vật là cái bảng đen có mặt, tay, chân. Chữ trên màn hình càng ngắn càng tốt.
 
 ## Bài học cũ
-- Âm thanh câu nghe phát bằng Web Audio, phần `<audio>` chỉ dự phòng. Không nhét âm thanh vào mã chính, vì nút Bắt đầu sẽ chết nhiều giây trên mạng chậm.
+- Tiếng có hai đường độc lập trong `03-am-thanh.js`: thẻ audio (iPhone dùng trước cho câu nghe) và Web Audio (hiệu ứng, Android dùng trước). Đừng tin `state==="running"`: Safari có lúc báo vậy mà câm, phải xem đồng hồ có chạy. Thẻ audio phải được phát trong cú chạm đầu thì sau này mới tự phát được. Sửa tiếng thì chạy `kiem-tra/tieng.py`. Học sinh mất tiếng: gửi link kèm `#tieng` để khám. Không nhét âm thanh vào mã chính, vì nút Bắt đầu sẽ chết nhiều giây trên mạng chậm.
 - Đo "chữ không nhảy" và "không cuộn" bằng bộ kiểm tra, đừng tin mắt.
 - Không có iPhone thật để thử. Nói rõ điều này khi báo cáo thay đổi về cảm ứng, âm thanh hoặc mép màn hình.
 - Độ khó hiện là ước lượng, chưa hiệu chỉnh bằng học sinh thật. Giám khảo AI giúp bắt câu sai bậc, không thay được người thật.

@@ -166,6 +166,9 @@ function next(){if(Date.now()-lock<220)return;stopAudio();if(S.ans.length>=N()&&
 $("#go").onclick=()=>phase==="ask"?check():next();
 $("#idk").onclick=()=>check(true);
 $("#qb").addEventListener("click",e=>{if(e.target.closest("#nol")){stopAudio();$("#dn").showModal()}});$("#nn").onclick=()=>$("#dn").close();
+/* sửa tiếng: đổi đường phát rồi nghe lại ngay, không tính lượt, tối đa 2 lần mỗi câu */
+$("#nf").onclick=()=>{$("#dn").close();doiDuong();const sp=$("#qb .spk"),c=cur;if(!sp||(phase==="ask"&&(c.sua||0)>=2)){toast("Đã đổi cách phát tiếng");return}if(phase==="ask"){c.sua=(c.sua||0)+1;if(!c.plays)c.plays=1;keep()}
+ play(c.i,sp).then(ok=>{if(ok)toast("Đã đổi cách phát tiếng")}).catch(()=>toast("Vẫn chưa phát được, hãy bỏ phần nghe"))};
 $("#ny").onclick=()=>{$("#dn").close();stopAudio();S.active=S.active.filter(x=>x!=="l");if(phase==="done")next();else{draw();render()}toast("Đã bỏ phần nghe, số câu vẫn giữ nguyên")};
 $("#quit").onclick=()=>{stopAudio();$("#dq").showModal()};
 $("#qn").onclick=()=>$("#dq").close();

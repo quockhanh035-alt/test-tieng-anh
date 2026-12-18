@@ -223,7 +223,7 @@ input[type=text],textarea{-webkit-appearance:none;appearance:none;-webkit-user-s
 .path{background:var(--board);color:#fff}
 .path h2{color:var(--yel);font-size:23px;margin:2px 0 8px}
 .path a{display:inline-block;text-decoration:none;margin-top:16px;background:var(--yel);color:var(--ink);box-shadow:0 5px 0 var(--wood-d)}
-.zl{display:grid;place-items:center;text-decoration:none}.note.zn{margin:14px 0 18px}
+.zl{width:100%;display:grid;place-items:center;text-decoration:none}.note.zn{margin:14px 0 18px}
 .acts{display:grid;gap:14px}
 @media(min-width:520px){.acts{grid-template-columns:1fr 1fr}}
 #toast{position:fixed;left:50%;top:64px;transform:translate(-50%,-160px);background:var(--ink);color:#fff;font-weight:600;border-radius:14px;padding:12px 20px;transition:transform .2s;z-index:50;width:max-content;max-width:88vw;text-align:center;opacity:0;pointer-events:none}
@@ -361,7 +361,7 @@ setTimeout(function(){if(!window.__ok)oops("Mạng đang chậm, trang chưa t�
   <div class="bw" data-m="listen" data-a="hold" data-f="20,18" data-spk="1"></div>
   <div class="acts">
     <button class="btn" id="sy">Nghe rõ</button>
-    <button class="btn sec" id="sn">Bỏ phần nghe</button>
+    <button class="btn sec" id="sn">Không nghe thấy</button>
   </div>
 </main>
 
@@ -395,8 +395,8 @@ setTimeout(function(){if(!window.__ok)oops("Mạng đang chậm, trang chưa t�
 <canvas id="fx" aria-hidden="true"></canvas>
 <dialog id="dq"><h2>Dừng bài test?</h2><p>Phần đã làm được giữ trên máy này trong 24 giờ, bạn có thể quay lại làm tiếp.</p>
   <div class="drow"><button class="btn" id="qn">Làm tiếp</button><button class="btn sec" id="qy">Dừng lại</button></div></dialog>
-<dialog id="dn"><h2>Bỏ phần nghe?</h2><p>Các câu nghe còn lại sẽ được đổi thành câu khác. Số câu vẫn giữ nguyên.</p>
-  <div class="drow"><button class="btn" id="ny">Bỏ phần nghe</button><button class="btn sec" id="nn">Nghe tiếp</button></div></dialog>
+<dialog id="dn"><h2>Không nghe thấy?</h2><p>Tăng âm lượng rồi bấm Sửa tiếng. Vẫn im thì bỏ phần nghe, số câu vẫn giữ nguyên.</p>
+  <div class="drow"><button class="btn" id="nf">Sửa tiếng</button><button class="btn sec" id="ny">Bỏ phần nghe</button><button class="link" id="nn">Đóng</button></div></dialog>
 <dialog id="di"><img id="shot" alt="Ảnh kết quả"><p class="note">Trên điện thoại, bạn cũng có thể nhấn giữ vào ảnh để lưu.</p>
   <div class="drow"><button class="btn" id="ish">Chia sẻ ảnh</button><button class="btn sec" id="idl">Tải ảnh về máy</button><button class="link" id="icl">Đóng</button></div></dialog>
 <dialog id="ds"><h2>Chia sẻ bài test</h2><p>Gửi link, hoặc đưa mã QR cho lớp quét.</p>
@@ -846,11 +846,28 @@ function show(id){document.querySelectorAll("main").forEach(m=>m.hidden=m.id!==i
 /* Tăng THANG mỗi khi đổi bậc hoặc độ khó cả ngân hàng: để tải lại gói tiếng, và không so điểm hai thang khác nhau. Khi đó tăng cả số đầu mã kết quả trong pack(). */
 const THANG=2;
 /* ---------- âm thanh ---------- */
-/* Phát qua Web Audio (chạy được cả khi trang bị nhúng trong app), hỏng thì lùi về thẻ audio thường. */
-let ac=null,node=null,fb=null,turn=0;const bufs={};
-function wake(){try{if(!ac){try{if(navigator.audioSession)navigator.audioSession.type="playback"}catch(e){}ac=new (window.AudioContext||window.webkitAudioContext)()}
- if(ac.state!=="running"){const p=ac.resume();if(p&&p.catch)p.catch(()=>{})}}catch(e){}return ac}
-["click","keydown"].forEach(t=>addEventListener(t,e=>{if(!(e.target.closest&&e.target.closest("input,textarea")))wake()},{capture:true}));
+/* Hai đường phát độc lập, đường này câm thì sang đường kia:
+   "web" = Web Audio (hiệu ứng luôn đi đường này), "the" = một thẻ audio dùng lại mãi, đã được mở khóa trong cú chạm đầu tiên.
+   iPhone, iPad: câu nghe đi đường "the" trước, vì Web Audio trên Safari có lúc báo "running" mà không ra tiếng (WebKit 283419).
+   Bộ phát Web Audio được tạo lại trong cú chạm kế tiếp mỗi khi: rời trang rồi quay lại, bị máy ngắt, đồng hồ đứng im, hoặc đã dùng quá 2 phút. */
+let ac=null,node=null,turn=0,stale=false,born=0,nhip=null,free=false;const bufs={},urls={};
+const IOS=/iP(hone|ad|od)/.test(navigator.userAgent)||/Mac/.test(navigator.platform||"")&&navigator.maxTouchPoints>1;
+let duong=store.get("kb_tieng",null)||(IOS?"the":"web");
+const tag=new Audio();tag.preload="auto";tag.setAttribute("playsinline","");
+/* 0,1 giây im lặng để mở khóa thẻ audio */
+const SILENT=(()=>{const n=800,u=new Uint8Array(44+n),d=new DataView(u.buffer),w=(o,t)=>{for(let i=0;i<t.length;i++)u[o+i]=t.charCodeAt(i)};w(0,"RIFF");d.setUint32(4,36+n,true);w(8,"WAVEfmt ");d.setUint32(16,16,true);d.setUint16(20,1,true);d.setUint16(22,1,true);d.setUint32(24,8000,true);d.setUint32(28,8000,true);d.setUint16(32,1,true);d.setUint16(34,8,true);w(36,"data");d.setUint32(40,n,true);u.fill(128,44);return URL.createObjectURL(new Blob([u],{type:"audio/wav"}))})();
+/* cham = true: đang ở trong cú chạm của học sinh, lúc duy nhất iPhone cho tạo bộ phát mới và mở khóa thẻ audio */
+function wake(cham){try{const now=Date.now();
+ if(cham&&ac){if(ac.state==="running"){const t=ac.currentTime;if(nhip&&now-nhip.at>500&&t===nhip.t)stale=true;nhip={t,at:now}}
+  if(ac.state==="closed"||ac.state==="interrupted"||now-born>12e4)stale=true;
+  if(stale&&!node){const o=ac;ac=null;try{const p=o.close();if(p&&p.catch)p.catch(()=>{})}catch(e){}}}
+ if(!ac){try{if(navigator.audioSession)navigator.audioSession.type="playback"}catch(e){}
+  const c=new (window.AudioContext||window.webkitAudioContext)();ac=c;stale=false;born=now;nhip=null;c.onstatechange=()=>{if(c===ac&&c.state==="interrupted")stale=true}}
+ if(ac.state!=="running"){const p=ac.resume();if(p&&p.catch)p.catch(()=>{})}}catch(e){}
+ if(cham&&!free&&tag.paused){free=true;try{tag.src=SILENT;const p=tag.play();if(p&&p.catch)p.catch(e=>{if(e.name==="NotAllowedError")free=false})}catch(e){free=false}}
+ return ac}
+["touchend","click","keydown"].forEach(t=>addEventListener(t,e=>{if(!(e.target.closest&&e.target.closest("input,textarea")))wake(true)},{capture:true,passive:true}));
+document.addEventListener("visibilitychange",()=>{stale=true;if(document.hidden)stopAudio()});addEventListener("pageshow",e=>{if(e.persisted)stale=true});
 /* Tiếng chia 5 gói theo bậc, tải sau khi trang đã dùng được. Bản một file: gói nằm cuối file. Bản trên mạng: file audio-1..5.json. */
 const packs={};
 function loadPack(v){if(packs[v])return packs[v];return packs[v]=(async()=>{
@@ -859,15 +876,28 @@ function loadPack(v){if(packs[v])return packs[v];return packs[v]=(async()=>{
   const r=await fetch("audio-"+v+".json?b="+THANG);if(!r.ok)throw new Error("http "+r.status);return Object.assign(AUDIO,await r.json())})().catch(e=>{delete packs[v];throw e})}
 async function preload(v){for(const x of [1,2,3,4,5].sort((a,b)=>Math.abs(a-v)-Math.abs(b-v)))try{await loadPack(x)}catch(e){}}
 const raw=async id=>{if(!AUDIO[id])await loadPack(BANK[id][1]);return AUDIO[id]};
-const decode=async id=>{if(bufs[id])return bufs[id];const b=atob(await raw(id)),u=new Uint8Array(b.length);for(let i=0;i<b.length;i++)u[i]=b.charCodeAt(i);
- return bufs[id]=await new Promise((ok,no)=>{const p=ac.decodeAudioData(u.buffer,ok,no);if(p&&p.catch)p.catch(no)})};
-const running=()=>new Promise((ok,no)=>{let n=0;(function f(){if(ac&&ac.state==="running")ok();else if(++n>30)no(new Error("suspended"));else setTimeout(f,50)})()});
-async function play(id,btn){stopAudio();const me=turn;wake();btn.classList.add("play");const end=()=>btn.classList.remove("play");
- try{const b=await decode(id);await running();if(me!==turn){end();return false}
-  node=ac.createBufferSource();node.buffer=b;node.connect(ac.destination);node.onended=end;node.start();return true}
- catch(e){if(me!==turn){end();return false}
-  if(!AUDIO[id]){end();throw e}fb=new Audio("data:audio/mpeg;base64,"+AUDIO[id]);fb.onended=end;try{await fb.play();return true}catch(x){end();throw x}}}
-function stopAudio(){turn++;if(node){try{node.stop()}catch(e){}node=null}if(fb){fb.pause();fb=null}document.querySelectorAll(".spk.play").forEach(b=>b.classList.remove("play"))}
+const bytes=async id=>{const b=atob(await raw(id)),u=new Uint8Array(b.length);for(let i=0;i<b.length;i++)u[i]=b.charCodeAt(i);return u};
+const soon=(p,ms)=>new Promise((ok,no)=>{const h=setTimeout(()=>no(new Error("quá giờ")),ms);Promise.resolve(p).then(x=>{clearTimeout(h);ok(x)},e=>{clearTimeout(h);no(e)})});
+const until=(f,ms)=>new Promise((ok,no)=>{const t=Date.now();(function g(){if(f())ok();else if(Date.now()-t>ms)no(new Error("không chạy"));else setTimeout(g,40)})()});
+const decode=async id=>{if(bufs[id])return bufs[id];const u=await bytes(id);
+ return bufs[id]=await soon(new Promise((ok,no)=>{const p=ac.decodeAudioData(u.buffer,ok,no);if(p&&p.catch)p.catch(no)}),4000)};
+/* mỗi đường chỉ báo "đã phát" khi đồng hồ của nó thật sự chạy */
+const PHAT={
+ async web(id,me,end){if(!ac)throw new Error("không có Web Audio");const b=await decode(id);await until(()=>me!==turn||ac.state==="running",1200);if(me!==turn)return false;
+  const c=ac,n=c.createBufferSource(),t=c.currentTime;n.buffer=b;n.connect(c.destination);n.onended=()=>{if(node===n)node=null;end()};node=n;n.start();
+  try{await until(()=>me!==turn||c.currentTime>t+.03,700)}catch(e){stale=true;n.onended=null;try{n.stop()}catch(_){}if(node===n)node=null;throw e}
+  return me===turn},
+ async the(id,me,end){const u=urls[id]||(urls[id]=URL.createObjectURL(new Blob([await bytes(id)],{type:"audio/mpeg"})));if(me!==turn)return false;
+  tag.onended=end;tag.src=u;
+  try{await soon(tag.play(),2500);await until(()=>me!==turn||tag.currentTime>0||tag.ended,900)}catch(e){if(me!==turn)return false;if(e.name==="NotAllowedError")free=false;tag.onended=null;tag.pause();throw e}
+  return me===turn}};
+async function play(id,btn){stopAudio();const me=turn;wake();btn.classList.add("play");const end=()=>{if(me===turn)btn.classList.remove("play")};let loi;
+ try{await raw(id)}catch(e){end();throw e}
+ for(const d of duong==="the"?["the","web"]:["web","the"]){if(me!==turn)return false;try{return await PHAT[d](id,me,end)}catch(e){loi=e}}
+ if(me!==turn)return false;end();throw loi}
+/* học sinh báo không nghe thấy: đổi hẳn sang đường kia, nhớ cho lần sau */
+function doiDuong(){stopAudio();duong=duong==="the"?"web":"the";store.set("kb_tieng",duong);stale=true;wake(true)}
+function stopAudio(){turn++;if(node){const n=node;node=null;try{n.stop()}catch(e){}}if(!tag.paused&&tag.src!==SILENT)tag.pause();document.querySelectorAll(".spk.play").forEach(b=>b.classList.remove("play"))}
 function tone(list){try{wake();list.forEach(([f,at,len,v])=>{const o=ac.createOscillator(),g=ac.createGain(),t=ac.currentTime+at;o.type="triangle";o.frequency.value=f;g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(v||.08,t+.012);g.gain.exponentialRampToValueAtTime(.0005,t+len);o.connect(g).connect(ac.destination);o.start(t);o.stop(t+len+.02)})}catch(e){}}
 /* ---------- bố cục trang làm bài: a, b hoặc c ---------- */
 const QS=new URLSearchParams(location.search),DEMO=QS.has("chon");
@@ -956,9 +986,11 @@ const enterName=()=>{const n=$("#nm").value.trim();if(!n)return;
  store.set("kb_name",$("#nm").value.trim());S={name:n,total:LEN,start:1,active:SKILLS.slice(),ans:[],ms:0,st:0,at:Date.now()};$("#nm").blur();show("pick")};
 press($("#st"),enterName);$("#st").textContent="Bắt đầu";const named=()=>$("#st").disabled=!$("#nm").value.trim();["input","change","keyup","blur"].forEach(e=>$("#nm").addEventListener(e,named));addEventListener("pageshow",named);named();
 [["Mới bắt đầu",1],["Biết cơ bản",2],["Giao tiếp được",3],["Khá tốt",4]].forEach(([t,v])=>{const b=document.createElement("button");b.className="op";b.innerHTML=`<span class="lvb" aria-hidden="true">${[1,2,3,4].map(x=>`<i class="${x<=v?"o":""}" style="height:${x*6}px"></i>`).join("")}</span><span>${t}</span>`;b.onclick=()=>{S.start=v;show("snd")};$("#pk").append(b)});
-$("#sc").onclick=()=>play("check",$("#sc")).catch(()=>{$("#sc").classList.remove("play");toast("Máy này không phát được tiếng")});
+const thu=()=>play("check",$("#sc")).catch(()=>toast("Máy này không phát được tiếng"));$("#sc").onclick=thu;
 $("#sy").onclick=()=>leave("snd",begin);
-$("#sn").onclick=()=>{S.active=["g","v","r"];leave("snd",begin)};
+/* chưa nghe thấy: đổi đường phát và thử lại; lần sau mới cho bỏ phần nghe */
+let sua=false;
+$("#sn").onclick=()=>{if(!sua){sua=true;doiDuong();$("#sn").textContent="Bỏ phần nghe";toast("Đã đổi cách phát, tăng âm lượng nhé");thu();return}S.active=["g","v","r"];leave("snd",begin)};
 /* ---------- làm bài ---------- */
 const CHOICE={gap:1,pic:1,q:1};
 const cap=s=>s.charAt(0).toUpperCase()+s.slice(1);
@@ -1127,6 +1159,9 @@ function next(){if(Date.now()-lock<220)return;stopAudio();if(S.ans.length>=N()&&
 $("#go").onclick=()=>phase==="ask"?check():next();
 $("#idk").onclick=()=>check(true);
 $("#qb").addEventListener("click",e=>{if(e.target.closest("#nol")){stopAudio();$("#dn").showModal()}});$("#nn").onclick=()=>$("#dn").close();
+/* sửa tiếng: đổi đường phát rồi nghe lại ngay, không tính lượt, tối đa 2 lần mỗi câu */
+$("#nf").onclick=()=>{$("#dn").close();doiDuong();const sp=$("#qb .spk"),c=cur;if(!sp||(phase==="ask"&&(c.sua||0)>=2)){toast("Đã đổi cách phát tiếng");return}if(phase==="ask"){c.sua=(c.sua||0)+1;if(!c.plays)c.plays=1;keep()}
+ play(c.i,sp).then(ok=>{if(ok)toast("Đã đổi cách phát tiếng")}).catch(()=>toast("Vẫn chưa phát được, hãy bỏ phần nghe"))};
 $("#ny").onclick=()=>{$("#dn").close();stopAudio();S.active=S.active.filter(x=>x!=="l");if(phase==="done")next();else{draw();render()}toast("Đã bỏ phần nghe, số câu vẫn giữ nguyên")};
 $("#quit").onclick=()=>{stopAudio();$("#dq").showModal()};
 $("#qn").onclick=()=>$("#dq").close();
@@ -1250,6 +1285,13 @@ if(DEMO){document.documentElement.style.setProperty("--sw","52px");document.body
  const lay=l=>{LAY=l;store.set("kb_lay",l);s.querySelectorAll("[data-l]").forEach(b=>b.setAttribute("aria-pressed",b.dataset.l===l));size();fitAll();if(!$("#quiz").hidden&&cur&&phase!=="done")render();else fitWork()};
  s.onclick=e=>{const b=e.target.closest("button");if(!b||phase==="intro"||document.querySelector("dialog[open]"))return;wake();b.dataset.l?lay(b.dataset.l):go()};
  lay(LAY)}
+/* ---------- khám tiếng: thêm #tieng vào cuối link ---------- */
+if(location.hash==="#tieng"){const d=document.createElement("dialog");d.id="kt";
+ d.innerHTML=`<h2>Khám tiếng</h2><p>Bấm từng nút xem nút nào kêu.</p><div class="drow"><button class="btn" data-d="the">Cách 1</button><button class="btn" data-d="web">Cách 2</button><button class="btn sec" data-d="hu">Hiệu ứng</button></div><p class="note" style="white-space:pre-line;text-align:left"></p>`;
+ document.body.append(d);const o=d.querySelector(".note"),L=[],ghi=t=>{L.push(t);const v=(navigator.userAgent.match(/(?:OS|Android|Version\/)[ ]?[\d_.]+/g)||[]).join(", ");o.textContent=v+"\nWeb Audio: "+(ac?ac.state:"chưa có")+", "+((navigator.audioSession||{}).type||"máy không cho chọn loại tiếng")+"\n"+L.slice(-5).join("\n")};
+ d.onclick=async e=>{const b=e.target.closest("[data-d]");if(!b)return;const k=b.dataset.d;if(k==="hu"){tone([[660,0,.15,.12],[990,.12,.25,.12]]);ghi("Hiệu ứng: đã gửi");return}
+  stopAudio();const me=turn,t=Date.now();try{await PHAT[k]("check",me,()=>{});ghi((k==="the"?"Cách 1":"Cách 2")+": máy báo đang phát ("+(Date.now()-t)+" ms)")}catch(x){ghi((k==="the"?"Cách 1":"Cách 2")+": hỏng, "+x.name+" "+x.message)}};
+ ghi("Sẵn sàng");d.showModal()}
 window.__ok=1;
 })();
 </script>
