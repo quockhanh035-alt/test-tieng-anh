@@ -9,7 +9,9 @@ const COURSES={
  C1:{ten:"Luyện thi IELTS mục tiêu 7.0 trở lên",moTa:"Trình độ đã cao. Nên luyện đề thật và nhờ chấm chi tiết bài Viết, Nói.",link:""}
 };
 const NUTLINK="Xem khóa học";
-/* Zalo nhận kết quả: điền số điện thoại ("09...") hoặc link Zalo ("https://..."). Để trống thì nút Gửi qua Zalo tự ẩn. */
+/* Nút mở thẳng Zalo của thầy: điền số điện thoại ("09...") hoặc link Zalo ("https://..."). Để trống thì nút này ẩn.
+   Nút Gửi qua Zalo (bảng chia sẻ của điện thoại) không cần dòng này.
+   Link mã QR dạng zaloapp.com/qr/p/... chỉ chạy trên điện thoại, nên máy tính tự ẩn nút. Đổi mã QR trong Zalo thì phải thay link ở đây. */
 let ZALO="https://zaloapp.com/qr/p/i3e5k0rysjs7";
 /* Link của bài test, dùng cho nút Chia sẻ và mã QR. */
 const SITE_URL="/*URL*/";

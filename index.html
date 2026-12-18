@@ -418,7 +418,9 @@ const COURSES={
  C1:{ten:"Luyện thi IELTS mục tiêu 7.0 trở lên",moTa:"Trình độ đã cao. Nên luyện đề thật và nhờ chấm chi tiết bài Viết, Nói.",link:""}
 };
 const NUTLINK="Xem khóa học";
-/* Zalo nhận kết quả: điền số điện thoại ("09...") hoặc link Zalo ("https://..."). Để trống thì nút Gửi qua Zalo tự ẩn. */
+/* Nút mở thẳng Zalo của thầy: điền số điện thoại ("09...") hoặc link Zalo ("https://..."). Để trống thì nút này ẩn.
+   Nút Gửi qua Zalo (bảng chia sẻ của điện thoại) không cần dòng này.
+   Link mã QR dạng zaloapp.com/qr/p/... chỉ chạy trên điện thoại, nên máy tính tự ẩn nút. Đổi mã QR trong Zalo thì phải thay link ở đây. */
 let ZALO="https://zaloapp.com/qr/p/i3e5k0rysjs7";
 /* Link của bài test, dùng cho nút Chia sẻ và mã QR. */
 const SITE_URL="https://quockhanh035-alt.github.io/test-tieng-anh/";
@@ -1159,6 +1161,7 @@ function result(r,g,prev){
  const c=COURSES[LV[g.lv]],tg=tags(r,g),noL=!g.skills.l,code=pack(r);let cmp="";
  if(prev){const d=g.t-prev.t;cmp=`<p style="margin-top:10px">Lần trước (${dstr(prev.d)}): <b>${LV[prev.lv]}</b>, lần này: <b>${LV[g.lv]}</b>. ${Math.abs(d)<.4?"Hai lần gần như ngang nhau.":d>0?"Lần này cao hơn.":"Lần này thấp hơn."}</p>`}
  let run=0,best=0;r.ans.forEach(a=>{run=a[1]===0?run+1:0;best=Math.max(best,run)});const ok=r.ans.filter(a=>a[1]===0).length,sec=Math.round(r.ms/1000);
+ const TAY=matchMedia("(pointer:coarse)").matches,SHR=!!navigator.share&&TAY,MO=!!ZALO&&(TAY||!/zaloapp\.com/.test(ZALO)); /* SHR: bảng chia sẻ của điện thoại. MO: mở thẳng Zalo thầy; link mã QR mở trên máy tính chỉ ra trang chủ Zalo nên ẩn */
  $("#res").innerHTML=`<div class="top"><div class="brand">Thầy Khánh IELTS</div></div><div class="ti"><h1>Kết quả của ${esc(r.name)}</h1></div><div class="bw"></div><div class="cards">
  <div class="st"><div class="wait">Đúng<b>0</b></div><div class="wait">Combo<b>x0</b></div><div class="wait">Thời gian<b>0:00</b></div></div>
  <section class="card">${ladder(g)}<p class="note">Kết quả tham khảo, có thể lệch một bậc.</p>${g.near!==null?`<p class="note">Sát ranh giới ${LV[Math.min(g.lv,g.near)]} và ${LV[Math.max(g.lv,g.near)]}.</p>`:""}${g.lv===5?`<p class="note">Bậc cao nhất của bài test.</p>`:""}${cmp}</section>
@@ -1166,12 +1169,14 @@ function result(r,g,prev){
  <section class="card"><h2>IELTS ${IELTS[g.lv]}</h2><p>Ước tính, chưa đo Nói và Viết.</p></section>
  ${tg.o.length||tg.w.length?`<section class="card two-l ${tg.o.length&&tg.w.length?"b":""}">${tg.o.length?`<div><h2>Bạn làm tốt</h2><ul>${tg.o.map(x=>`<li>${esc(x)}</li>`).join("")}</ul></div>`:""}${tg.w.length?`<div><h2>Nên ôn lại</h2><ul>${tg.w.map(x=>`<li>${esc(x)}</li>`).join("")}</ul></div>`:""}</section>`:""}
  <section class="card path"><div>Lộ trình phù hợp</div><h2>${esc(c.ten)}</h2><p>${esc(c.moTa)}</p>${c.link?`<a class="btn" href="${esc(c.link)}" target="_blank" rel="noopener">${esc(NUTLINK)}</a>`:""}</section>
- <section class="card"><h2>Gửi cho thầy Khánh</h2>${ZALO?`<a class="btn zl" id="zl" href="${esc(zaloUrl())}" target="_blank" rel="noopener">Gửi qua Zalo</a><p class="note zn">Kết quả được chép sẵn. Zalo mở ra, bạn chỉ cần dán rồi gửi.</p>`:""}<div class="acts"><button class="btn${ZALO?" sec":""}" id="cp">Sao chép</button><button class="btn sec" id="im">Lưu ảnh</button></div></section>
+ <section class="card"><h2>Gửi cho thầy Khánh</h2>${SHR?`<button class="btn zl" id="zs">Gửi qua Zalo</button><p class="note zn">Chọn Zalo, rồi chọn thầy Khánh.</p>`:""}${MO?`<a class="btn zl${SHR?" sec":""}" id="zl" href="${esc(zaloUrl())}" target="_blank" rel="noopener">${SHR?"Mở Zalo thầy Khánh":"Gửi qua Zalo"}</a><p class="note zn">${SHR?"Chưa kết bạn với thầy? Kết quả được chép sẵn, mở Zalo rồi dán.":"Kết quả được chép sẵn. Zalo mở ra, bạn chỉ cần dán rồi gửi."}</p>`:""}<div class="acts"><button class="btn${MO||SHR?" sec":""}" id="cp">Sao chép</button><button class="btn sec" id="im">Lưu ảnh</button></div></section>
  <button class="btn sec shr">Rủ bạn bè</button>
  <button class="link" id="again" style="justify-self:center">Làm lại</button></div>`;
  const rb=$("#res .bw");show("res");board(rb,"win","up",`<div class="lvl">${LV[g.lv]}</div><div class="can">${CAN[g.lv]}</div>`,"21,17");reveal(g,ok,r.ans.length,best,sec);
  const txt=`Kết quả test tiếng Anh - Thầy Khánh IELTS\nTên: ${r.name}\nNgày: ${dstr(r.date)}\nTrình độ (tham khảo): ${fullLv(g)}\nIELTS ước tính: ${IELTS[g.lv]}\n${SKILLS.filter(s=>g.skills[s]).map(s=>SN[s]+": "+LV[g.skills[s].lv]).join(", ")}\nMã: ${code}`;
- if(ZALO)$("#zl").onclick=e=>{if(!copyNow(txt)){e.preventDefault();toast("Không sao chép được, hãy dùng nút lưu ảnh");return}try{sessionStorage.setItem("kb_res",JSON.stringify({at:Date.now(),r}))}catch(_){}toast("Đã chép kết quả, dán vào Zalo rồi gửi")};
+ const giu=()=>{try{sessionStorage.setItem("kb_res",JSON.stringify({at:Date.now(),r}))}catch(_){}};
+ if(MO)$("#zl").onclick=e=>{if(!copyNow(txt)){e.preventDefault();toast("Không sao chép được, hãy dùng nút lưu ảnh");return}giu();toast("Đã chép kết quả, dán vào Zalo rồi gửi")};
+ if(SHR)$("#zs").onclick=()=>{const c=copyOld(txt);giu();navigator.share({text:txt}).catch(e=>{if(e.name!=="AbortError")toast(c?"Đã chép kết quả, dán vào Zalo rồi gửi":"Không mở được, hãy dùng nút Sao chép")})};
  $("#cp").onclick=()=>copy(txt);$("#im").onclick=()=>picture(r,g);$("#again").onclick=()=>{try{sessionStorage.removeItem("kb_res")}catch(_){}location.reload()}}
 const zaloUrl=()=>/^https:/.test(ZALO)?ZALO:"https://zalo.me/"+ZALO.replace(/\D/g,"");
 function copyOld(t){let ok=false;const a=document.createElement("textarea");a.value=t;a.readOnly=true;a.style.cssText="position:fixed;top:0;left:0;opacity:0;font-size:16px";document.body.append(a);a.select();a.setSelectionRange(0,t.length);try{ok=document.execCommand("copy")}catch(_){}a.remove();return ok}
