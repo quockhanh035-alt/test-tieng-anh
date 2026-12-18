@@ -43,7 +43,7 @@ function render(){phase="ask";const q=BANK[cur.i],[s,,,,k,stem,op,body]=q,w=$("#
  (CHOICE[k]?choiceQ:k==="err"?errQ:k==="mat"?matQ:k==="drag"?dragQ:ordQ)(q,w,work);
  work.classList.remove("in2");void work.offsetWidth;work.classList.add("in2");
  head();fitWork()}
-function head(){const n=S.ans.length;$(".bar>i").style.width=(n/N()*100)+"%";$(".bar").setAttribute("aria-valuenow",n);$(".bar").setAttribute("aria-valuemax",N());$(".num").textContent=Math.min(N(),n+(phase==="ask"?1:0))+"/"+N();
+function head(){const n=Math.min(N(),S.ans.length+(phase==="ask"?1:0));$(".bar>i").style.width=(n/N()*100)+"%";$(".bar").setAttribute("aria-valuenow",n);$(".bar").setAttribute("aria-valuemax",N());$(".num").textContent=n+"/"+N();
  const s=S.st||0,c=$(".cb");if(s>1)c.innerHTML=`<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13 1L4 14h6l-1 9 10-13h-7z" fill="currentColor"/></svg>Combo x${s}`;c.classList.toggle("on",s>1);c.dataset.t=$(".bar").dataset.t=TIER(s)}
 /* KHÔNG CUỘN: mọi thứ phải vừa một màn hình. Thiếu chỗ thì lần lượt: ẩn đáp án thừa (sau khi chấm), giảm cỡ ô. */
 function fitWork(){if($("#quiz").hidden||phase==="intro")return;const w=$("#work"),f=$(".foot"),L=()=>[...w.children].filter(e=>e.offsetHeight),done=phase==="done";
@@ -133,7 +133,7 @@ function matQ(q,w,work){const op=q[6],done=new Set();let a=null,miss=0;
   right:()=>done.size===5&&miss<=1,code(){return this.right()?0:1},miss:()=>miss,reveal(ok,skip){work.querySelectorAll(".pr").forEach(e=>e.disabled=true);if(skip)work.querySelector(".prs").innerHTML=op.map(p=>p.map(t=>`<button class="pr good" disabled>${esc(t)}</button>`).join("")).join("")}}}
 
 /* chạm và kéo: dùng chung cho mọi dạng */
-const tick=()=>tone([[520,0,.06,.04]]);
+const tick=()=>{tone([[520,0,.06,.04]]);rung(8)};
 let from=null;
 function flip(fn){const R={};document.querySelectorAll("#quiz .tile[data-k]").forEach(e=>R[e.dataset.k]=e.getBoundingClientRect());if(from)R[from.k]=from.r;from=null;fn();if(CALM)return;
  document.querySelectorAll("#quiz .tile[data-k]").forEach(e=>{const o=R[e.dataset.k];if(!o||!e.animate)return;const r=e.getBoundingClientRect(),x=o.left-r.left,y=o.top-r.top;if(Math.abs(x)+Math.abs(y)>2){e.style.pointerEvents="none";const n=e.animate([{transform:`translate(${x}px,${y}px)`},{transform:"none"}],{duration:130,easing:"ease-out"});n.onfinish=n.oncancel=()=>e.style.pointerEvents=""}})}
@@ -148,10 +148,13 @@ addEventListener("pointerup",e=>lift(e,true));addEventListener("pointercancel",e
 
 /* chấm ngay */
 const YES=["Đúng rồi!","Chuẩn luôn!","Quá tốt!","Xuất sắc!","Tuyệt vời!","Giỏi lắm!"];let lock=0;
+/* rung lắc màn hình khi sai hoặc đạt mốc combo */
+function lac(){if(CALM)return;[$("#qb .bd"),$("#work")].forEach(e=>e&&e.animate([0,-9,8,-7,5,-3,0].map((x,i)=>({transform:`translateX(${x}px) rotate(${x*.09}deg)`})),{duration:380,easing:"ease-out"}))}
 function check(skip){if(phase!=="ask")return;const q=BANK[cur.i],k=q[4],ok=!skip&&Q.right(),code=skip?4:Q.code(),w=$("#qb");phase="done";lock=Date.now();stopAudio();
  const had=S.st||0;S.ans.push([cur.i,code]);S.cur=null;S.st=ok?had+1:0;keep();Q.reveal(ok,skip);
  const big=ok&&S.st%5===0;mood(w,ok?"win":"sad",ok?"up":"dn");w.classList.remove("ok","no");void w.offsetWidth;w.classList.add(ok?"ok":"no");
  if(ok){burst(big,TIER(S.st));tone(big?[[523,0,.1,.09],[659,.06,.1,.09],[784,.12,.1,.09],[1047,.18,.22,.1]]:[[660,0,.09,.09],[990,.07,.16,.09]])}else if(!skip)tone([[300,0,.12,.07],[220,.09,.18,.07]]);
+ rung(ok?big?[25,40,25,40,70]:18:skip?0:[45,50,45]);if(!skip&&(!ok||big))lac();
  const p=[],B=(a,b)=>p.push(`<p>${a?`<b>${a}</b> `:""}${b}</p>`);
  if(!ok&&k!=="mat"&&k!=="err"&&!CHOICE[k])B("Đáp án đúng:",`<span lang="en">${esc(k==="gap"?q[6][0]:answerText(q))}</span>`);
  if(k==="err")B("",esc(q[7]))
@@ -165,12 +168,12 @@ function check(skip){if(phase!=="ask")return;const q=BANK[cur.i],k=q[4],ok=!skip
 function next(){if(Date.now()-lock<220)return;stopAudio();if(S.ans.length>=N()&&!SAMPLE){finish();return}draw();if(document.activeElement)document.activeElement.blur();render()}
 $("#go").onclick=()=>phase==="ask"?check():next();
 $("#idk").onclick=()=>check(true);
-$("#qb").addEventListener("click",e=>{if(e.target.closest("#nol")){stopAudio();$("#dn").showModal()}});$("#nn").onclick=()=>$("#dn").close();
+$("#qb").addEventListener("click",e=>{if(e.target.closest("#nol")){stopAudio();moHop($("#dn"))}});
 /* sửa tiếng: đổi đường phát rồi nghe lại ngay, không tính lượt, tối đa 2 lần mỗi câu */
 $("#nf").onclick=()=>{$("#dn").close();const sp=$("#qb .spk"),c=cur;if(!sp)return;if(phase==="ask"&&(c.sua||0)>=2){toast("Câu này đã sửa tiếng 2 lần");return}doiDuong();if(phase==="ask"){c.sua=(c.sua||0)+1;if(!c.plays)c.plays=1;keep()}
  play(c.i,sp).then(ok=>{if(ok)toast("Đã đổi cách phát tiếng")}).catch(()=>toast("Vẫn chưa phát được, hãy bỏ phần nghe"))};
 $("#ny").onclick=()=>{$("#dn").close();stopAudio();S.active=S.active.filter(x=>x!=="l");if(phase==="done")next();else{draw();render()}toast("Đã bỏ phần nghe, số câu vẫn giữ nguyên")};
-$("#quit").onclick=()=>{stopAudio();$("#dq").showModal()};
+$("#quit").onclick=()=>{stopAudio();moHop($("#dq"))};
 $("#qn").onclick=()=>$("#dq").close();
 $("#qy").onclick=()=>{keep();location.reload()};
 addEventListener("keydown",e=>{if($("#quiz").hidden||$("#dq").open||$("#dn").open||phase==="intro"||e.ctrlKey||e.metaKey||e.altKey||e.repeat)return;

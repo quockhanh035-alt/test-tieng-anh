@@ -81,15 +81,15 @@ setTimeout(function(){if(!window.__ok)oops("Mạng đang chậm, trang chưa t�
 
 <div id="veil" aria-hidden="true"></div><div id="big" aria-hidden="true"></div>
 <canvas id="fx" aria-hidden="true"></canvas>
-<dialog id="dq"><h2>Dừng bài test?</h2><p>Phần đã làm được giữ trên máy này trong 24 giờ, bạn có thể quay lại làm tiếp.</p>
+<dialog id="dq"><h2>Dừng bài test?</h2><p>Bài đang làm được giữ 24 giờ trên máy này.</p>
   <div class="drow"><button class="btn" id="qn">Làm tiếp</button><button class="btn sec" id="qy">Dừng lại</button></div></dialog>
-<dialog id="dn"><h2>Không nghe thấy?</h2><p>Tăng âm lượng rồi bấm Sửa tiếng. Vẫn im thì bỏ phần nghe, số câu vẫn giữ nguyên.</p>
-  <div class="drow"><button class="btn" id="nf">Sửa tiếng</button><button class="btn sec" id="ny">Bỏ phần nghe</button><button class="link" id="nn">Đóng</button></div></dialog>
-<dialog id="di"><img id="shot" alt="Ảnh kết quả"><p class="note">Trên điện thoại, bạn cũng có thể nhấn giữ vào ảnh để lưu.</p>
-  <div class="drow"><button class="btn" id="ish">Chia sẻ ảnh</button><button class="btn sec" id="idl">Tải ảnh về máy</button><button class="link" id="icl">Đóng</button></div></dialog>
-<dialog id="ds"><h2>Chia sẻ bài test</h2><p>Gửi link, hoặc đưa mã QR cho lớp quét.</p>
-  <div id="qr"><!--QR--></div><p class="url" id="su"></p>
-  <div class="drow"><button class="btn" id="sl">Sao chép link</button><button class="btn sec" id="si">Sao chép lời mời kèm link</button><a class="link" id="sf" target="_blank" rel="noopener" style="text-align:center">Đăng lên Facebook</a><button class="link" id="sx">Đóng</button></div></dialog>
+<dialog id="dn"><button class="dx" type="button" aria-label="Đóng"><svg viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" aria-hidden="true"><path d="M5 5l12 12M17 5L5 17"/></svg></button><h2>Không nghe thấy?</h2><p>Tăng âm lượng rồi thử lại.</p>
+  <div class="drow"><button class="btn" id="nf">Sửa tiếng</button><button class="btn sec" id="ny">Bỏ phần nghe</button></div></dialog>
+<dialog id="di"><button class="dx" type="button" aria-label="Đóng"><svg viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" aria-hidden="true"><path d="M5 5l12 12M17 5L5 17"/></svg></button><h2>Ảnh kết quả</h2><img id="shot" alt="Ảnh kết quả">
+  <div class="drow"><button class="btn" id="ish">Chia sẻ ảnh</button><button class="btn sec" id="idl">Tải ảnh về máy</button></div></dialog>
+<dialog id="ds"><button class="dx" type="button" aria-label="Đóng"><svg viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" aria-hidden="true"><path d="M5 5l12 12M17 5L5 17"/></svg></button><h2>Rủ bạn bè</h2>
+  <div id="qr"><!--QR--></div>
+  <div class="drow"><button class="btn" id="si">Gửi lời mời</button></div></dialog>
 <div id="toast" role="status"></div>
 
 <script>
