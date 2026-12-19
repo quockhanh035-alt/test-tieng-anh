@@ -58,7 +58,7 @@ async def main():
                     if not await f.evaluate("!document.querySelector('#go').disabled"):
                         LOI+=1;print('  KẸT',i,k,'go',go,'keo',usedrag,await f.evaluate("[document.querySelector('#qb .in').innerText,document.querySelector('#work').innerText,phase,document.querySelector('#stage').scrollTop]"));await p.screenshot(path=ANH+'/ket.png');await f.evaluate("check(true)")
                         await p.wait_for_timeout(260);await tap('#go');continue
-                    await tap('#go')
+                    if await f.evaluate('phase')!='done':await tap('#go')   # câu sắp xếp đúng thì tự chấm
                 st=await f.evaluate("[phase,S.ans.at(-1)[1],document.querySelector('.fb').innerText]")
                 if st[0]!='done' or (st[1]==0)!=go: bad+=1;LOI+=1;print('  CHẤM LỆCH',i,k,go,usedrag,st)
                 if sb=='allow-scripts' and T[k]==1:

@@ -35,7 +35,7 @@ const GIOT=(()=>{
    cap(){giot(not([0,4,7,12,16][n-1]),0,.9,.2);lanh(not([12,16,19,24,28][n-1]),.05,.5)},
    nham(){keo("sine",440,349,.12,0,.16,.5);keo("triangle",440,349,.12,0,.12,.14)},
    sai(){keo("sine",466,392,.16,0,.16,.5);keo("triangle",466,392,.12,0,.12,.12);keo("sine",370,294,.28,.15,.28,.5);keo("triangle",370,294,.22,.15,.22,.16)},
-   bac(){giot(not([0,4,7,12,16,19][n]),0,.9,.24);em(not([0,4,7,12,16,19][n]),.01,.4,.08)},
+   /* n từ 100 trở lên: thang dài (IELTS đi từng nửa band), mỗi nấc cao hơn nấc trước một bậc gam, lên đều từ đầu tới cuối, không lặp */bac(){const h=n>=100?[-5,-3,-1,0,2,4,5,7,9,11,12,14,16,17,19,21,23,24][Math.min(17,n-100)]:[0,4,7,12,16,19][n];giot(not(h),0,.9,.24);em(not(h),.01,.4,.08)},
    dung(){
     if(n<5){const a=not(LEO[j]),b=not(LEO[j+2]);giot(a,0,.9);giot(b,.08,1.1,.3);em(b,.09,.4,.1);return}
     const A=NAC[j],d=[.075,.055,.052,.042][j],z=(A.length-1)*d;

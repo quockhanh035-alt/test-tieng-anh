@@ -42,7 +42,7 @@ const inBoard=(x,y)=>{const r=$("#qb").getBoundingClientRect();return x>r.left-2
 
 function render(){phase="ask";const q=BANK[cur.i],[s,,,,k,stem,op,body]=q,w=$("#qb"),work=$("#work");
  $("#qt").textContent=TITLE[k==="q"?s:k];work.className="";work.style.paddingBottom="";work.innerHTML="";$(".fb").style.fontSize="";
- const f=$(".foot");f.classList.remove("good","bad","one");$("#go").textContent=k==="mat"||CHOICE[k]?"Tiếp tục":"Kiểm tra";ready(false);hien=Date.now();
+ const f=$(".foot");f.classList.remove("good","bad","one","cogt","mo");$(".fb").innerHTML="";$("#go").textContent=k==="mat"||CHOICE[k]?"Tiếp tục":"Kiểm tra";ready(false);hien=Date.now();
  (CHOICE[k]?choiceQ:k==="err"?errQ:k==="mat"?matQ:k==="drag"?dragQ:ordQ)(q,w,work);
  work.classList.remove("in2");void work.offsetWidth;work.classList.add("in2");
  head();fitWork()}
@@ -51,11 +51,11 @@ function head(){const n=Math.min(N(),S.ans.length+(phase==="ask"?1:0));$(".bar>i
 /* KHÔNG CUỘN: mọi thứ phải vừa một màn hình. Thiếu chỗ thì lần lượt: ẩn đáp án thừa (sau khi chấm), giảm cỡ ô. */
 function fitWork(){if($("#quiz").hidden||phase==="intro")return;const w=$("#work"),f=$(".foot"),L=()=>[...w.children].filter(e=>e.offsetHeight),done=phase==="done";
  const room=()=>f.getBoundingClientRect().top-w.getBoundingClientRect().top-(LAY==="c"?14:0)-8,need=()=>{const l=L();return l.length?l[l.length-1].offsetTop+l[l.length-1].offsetHeight-l[0].offsetTop:0};
- w.classList.remove("c1","c2","c3","c4");w.querySelectorAll(".gone").forEach(e=>e.classList.remove("gone"));w.style.paddingBottom="";$(".fb").style.fontSize="";
+ w.classList.remove("c1","c2","c3","c4","c5");w.querySelectorAll(".gone").forEach(e=>e.classList.remove("gone"));w.style.paddingBottom="";$(".fb").style.fontSize="";
  const set=()=>{const x=f.offsetHeight-parseFloat(getComputedStyle(document.documentElement).getPropertyValue("--fh"));w.style.paddingBottom="";const l=L();if(done&&l.length&&l[l.length-1].getBoundingClientRect().bottom+10>f.getBoundingClientRect().top)w.style.paddingBottom=Math.max(12,x+12)+"px"};
  const ok=()=>need()<=room();
  const R=new Map();if(done)w.querySelectorAll(".op,.ask").forEach(e=>R.set(e,e.getBoundingClientRect().top));
- const st=[()=>{},...(done?[()=>w.querySelectorAll(".op.dim").forEach(e=>e.classList.add("gone"))]:[]),()=>w.classList.add("c1"),()=>w.classList.add("c2"),()=>w.classList.add("c4"),...(done?[()=>$(".fb").style.fontSize=innerHeight<620?"13.5px":"14.5px",()=>w.classList.add("c3")]:[])];
+ const st=[()=>{},...(done?[()=>w.querySelectorAll(".op.dim").forEach(e=>e.classList.add("gone"))]:[]),()=>w.classList.add("c1"),()=>w.classList.add("c2"),()=>w.classList.add("c4"),...(done?[()=>$(".fb").style.fontSize=innerHeight<620?"13.5px":"14.5px",()=>w.classList.add("c3"),()=>w.classList.add("c5")]:[])];
  for(const s of st){s();if(ok())break}set();
  return{ok:ok(),R}}
 /* chặn kéo trang trong lúc làm bài */
@@ -94,7 +94,8 @@ function ordQ(q,w,work){const [,,,,k,,op]=q,all=[...op[0],...op[1]],pre=preOf(q)
  const tray=w.querySelector(".tray");lockTray(w,tray,[...(pre?[pre]:[]),...op[0],...op[1].slice(0,1)]);work.innerHTML='<div class="bank" lang="en"></div>';const bank=work.firstChild;
  const paint=cls=>flip(()=>{tray.innerHTML=(pre?`<span class="tile fix">${esc(pre)}</span>`:"")+put.map(t=>`<button class="tile ${cls||""}" data-k="${t}" ${cls?"disabled":""}>${esc(all[t])}</button>`).join("");
   bank.innerHTML=cur.p.map(t=>put.includes(t)?`<span class="tile hole" aria-hidden="true">${esc(all[t])}</span>`:`<button class="tile" data-k="${t}" ${cls?"disabled":""}>${esc(all[t])}</button>`).join("");if(cls==="good")wave(tray)});
- let dem=0;const upd=()=>{paint();ready(put.length>0);tick(put.length>dem?"tha":"cham");dem=put.length;fitWork()};paint();
+ /* xếp đúng hết là chấm luôn, không cần bấm Kiểm tra (vẫn bấm được nếu muốn) */
+ let dem=0;const upd=()=>{paint();ready(put.length>0);tick(put.length>dem?"tha":"cham");dem=put.length;fitWork();const c=cur;if(put.length>=op[0].length&&hop(put))setTimeout(()=>{if(cur===c&&phase==="ask"&&hop(put))check()},380)};paint();
  const at=(x,y,self)=>{const L=[...tray.querySelectorAll("[data-k]")].filter(e=>+e.dataset.k!==self);for(let n=0;n<L.length;n++){const r=L[n].getBoundingClientRect();if(y<r.top-4||(y<=r.bottom+6&&x<r.left+r.width/2))return n}return L.length};
  const hop=L=>{const a=norm([...(pre?[pre]:[]),...L.map(t=>all[t])]);return a===norm([...(pre?[pre]:[]),...op[0]])||op[2].some(x=>x.toLowerCase()===a)};
  Q={tap(t){t=+t;const n=put.indexOf(t);n<0?put.push(t):put.splice(n,1);upd()},
@@ -171,14 +172,16 @@ function check(skip){if(phase!=="ask")return;
  const big=ok&&S.st%5===0;if(k!=="dic"&&w.querySelector(".bd.nf"))thayChu(w,ok);mood(w,ok?"yay":"sad",ok?"up":"dn");w.classList.remove("ok","no");void w.offsetWidth;w.classList.add(ok?"ok":"no");
  if(ok){burst(big,TIER(S.st));keu(big?"moc":"dung",S.st)}else if(!skip)keu("sai");
  rung(ok?big?[25,40,25,40,70]:18:skip?0:[45,50,45]);if(!skip&&(!ok||big))lac();
- const p=[],B=(a,b)=>p.push(`<p>${a?`<b>${a}</b> `:""}${b}</p>`);
- if(!ok&&k!=="mat"&&k!=="err"&&!CHOICE[k])B("Đáp án đúng:",`<span lang="en">${esc(k==="gap"?q[6][0]:answerText(q))}</span>`);
- if(k==="err")B("",esc(q[7]))
- if(VI[cur.i])B("Nghĩa là:",esc(VI[cur.i]));else if(k==="ord"&&ok)B("",`<span lang="en">${esc(answerText(q))}</span>`);
- if(!ok&&q[0]==="l"&&k==="q")B("Lời thoại:",`<span lang="en">${esc(q[7].replace(/^[MW]: /gm,"").replace(/\n/g," / "))}</span>`);
- if(!ok&&q[0]==="g"&&k!=="err"&&TIP[q[3]])B("Mẹo:",esc(TIP[q[3]]));
- $(".fb").innerHTML=`<h2>${ok?YES[Math.floor(Math.random()*YES.length)]:skip?"Xem đáp án":k==="mat"?`Nhầm ${Q.miss()} lần`:"Chưa đúng"}</h2>`+p.join("");
- $(".foot").classList.add(ok?"good":"bad");$(".foot").classList.toggle("one",!p.length);$("#go").textContent=S.ans.length>=N()?"Xem kết quả":"Tiếp tục";ready(true);head();
+ /* giải thích: mỗi ý một dòng ngắn có biểu tượng, nằm trong tấm kéo lên từ thanh dưới. Mặc định chỉ hiện lời khen trên nút, có một mỏm nhô lên báo là kéo lên được */
+ const p=[],B=(ic,lab,txt)=>p.push(`<div class="gr"><span class="gi" aria-hidden="true">${ic}</span><div><small>${lab}</small><p>${txt}</p></div></div>`);
+ if(!ok&&k!=="mat"&&k!=="err"&&!CHOICE[k])B("✅","Đáp án đúng",`<span lang="en">${esc(k==="gap"?q[6][0]:answerText(q))}</span>`);
+ if(k==="err")B("🔍","Lỗi sai ở đâu",esc(q[7]));
+ if(VI[cur.i])B("🇻🇳","Nghĩa tiếng Việt",esc(VI[cur.i]));else if(k==="ord"&&ok)B("✅","Câu đúng",`<span lang="en">${esc(answerText(q))}</span>`);
+ if(!ok&&q[0]==="l"&&k==="q")B("🎧","Lời thoại",`<span lang="en">${esc(q[7].replace(/^[MW]: /gm,"").replace(/\n/g," / "))}</span>`);
+ if(!ok&&q[0]==="g"&&k!=="err"&&TIP[q[3]])B("💡","Mẹo nhớ",esc(TIP[q[3]]));
+ $(".fb").innerHTML=(p.length?`<button class="mom" type="button" aria-expanded="false"><i></i><span>Kéo lên xem giải thích</span></button>`:"")+`<h2>${ok?YES[Math.floor(Math.random()*YES.length)]:skip?"Xem đáp án":k==="mat"?`Nhầm ${Q.miss()} lần`:"Chưa đúng"}</h2>`+(p.length?`<div class="gt">${p.join("")}</div>`:"");
+ $(".foot").classList.toggle("cogt",!!p.length);if(p.length)keoGT();
+$(".foot").classList.add(ok?"good":"bad");$(".foot").classList.toggle("one",!p.length);$("#go").textContent=S.ans.length>=N()?"Xem kết quả":"Tiếp tục";ready(true);head();
  const fr=fitWork();if(fr&&!CALM)fr.R.forEach((y,e)=>{if(!e.offsetHeight)return;const d=y-e.getBoundingClientRect().top;if(Math.abs(d)>2)e.animate([{transform:`translateY(${d}px)`},{transform:"none"}],{duration:200,easing:"ease-out"})});
  const b=$(".bar"),c=$(".cb");b.classList.remove("hit","lose");void b.offsetWidth;if(ok){b.classList.add("hit");barStars(S.st);if(S.st>1){c.classList.remove("pop");void c.offsetWidth;c.classList.add("pop")}if(big)bigText("Combo x"+S.st,["","#F0A000","#F27A2A","#EE5A5A"][TIER(S.st)])}else if(had>1)b.classList.add("lose")}
 function next(){if(Date.now()-lock<220)return;stopAudio();if(S.ans.length>=N()&&!SAMPLE){finish();return}draw();if(document.activeElement)document.activeElement.blur();render()}
@@ -196,3 +199,9 @@ addEventListener("keydown",e=>{if($("#quiz").hidden||$("#dq").open||$("#dn").ope
  else if(e.key==="Enter"){const t=e.target.closest&&e.target.closest("button");if(phase==="done"){if(t&&t.id==="quit")return;e.preventDefault();next()}else if(!$("#go").disabled&&!(t&&!t.matches(".op")&&t.id!=="go")){e.preventDefault();check()}}});
 addEventListener("visibilitychange",()=>{if(S&&!$("#quiz").hidden){if(document.hidden)keep();else t0=Date.now()}});
 
+
+/* tấm giải thích: kéo mỏm lên thì mở, kéo xuống thì đóng, chạm thì đổi */
+function keoGT(){const f=$(".foot"),m=f.querySelector(".mom");if(!m)return;let y0=null,da=false;const dat=mo=>{f.classList.toggle("mo",mo);m.setAttribute("aria-expanded",mo);m.querySelector("span").textContent=mo?"Kéo xuống để thu lại":"Kéo lên xem giải thích";keu("muc")};
+ m.addEventListener("pointerdown",e=>{y0=e.clientY;da=false;try{m.setPointerCapture(e.pointerId)}catch(_){}});
+ m.addEventListener("pointermove",e=>{if(y0===null||da)return;const d=e.clientY-y0;if(d<-22){da=true;if(!f.classList.contains("mo"))dat(true)}else if(d>22){da=true;if(f.classList.contains("mo"))dat(false)}});
+ m.addEventListener("pointerup",()=>{if(y0!==null&&!da)dat(!f.classList.contains("mo"));y0=null});m.addEventListener("pointercancel",()=>{y0=null});m.addEventListener("touchstart",e=>{if(e.cancelable)e.preventDefault()},{passive:false})}
