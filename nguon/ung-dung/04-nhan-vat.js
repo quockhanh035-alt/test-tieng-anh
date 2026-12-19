@@ -57,3 +57,5 @@ if(document.fonts){if(document.fonts.ready)document.fonts.ready.then(fitAll);if(
 document.querySelectorAll(".bw[data-m]").forEach(w=>{const t=w.textContent.trim();board(w,w.dataset.m,w.dataset.a,'<div class="tx"></div>',w.dataset.f);lay(w,words(t),1.4,600)});
 const CALM=matchMedia("(prefers-reduced-motion:reduce)").matches;
 
+/* chớp mắt mỗi 4,6 giây cho các khuôn mặt đang hiện; trang ẩn đi thì thôi */
+setInterval(()=>{if(document.hidden)return;document.querySelectorAll(".face").forEach(f=>{if(!f.getClientRects().length)return;f.classList.remove("chop");void f.getBoundingClientRect();f.classList.add("chop")})},4600);

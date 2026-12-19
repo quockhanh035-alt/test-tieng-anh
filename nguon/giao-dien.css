@@ -419,9 +419,6 @@ html.sm #start{padding-bottom:10px}html.sm #fs{gap:12px}html.sm #nm{min-height:4
 /* nút bỏ qua của bản xem thử: chỉ hiện ở các màn trước khi làm bài */
 #boqua{position:fixed;top:calc(8px + env(safe-area-inset-top,0px));right:8px;z-index:70;display:none;border:0;border-radius:18px;padding:7px 13px;background:#0B3338;color:#FFD978;font:700 13px/1.2 inherit;font-family:inherit;box-shadow:0 3px 0 rgba(0,0,0,.3)}
 body:has(#start:not([hidden])) #boqua,body:has(#pick:not([hidden])) #boqua,body:has(#dai:not([hidden])) #boqua{display:block}
-/* hộp quà 3D: hai lớp cùng một hình, lớp nắp chỉ giữ nửa trên (nơ và nắp), lớp thân giữ nửa dưới */
-.hop{container-type:size}.hop>span{position:absolute;inset:0;display:grid;place-items:center}.hop i{font-style:normal;line-height:1;font-size:120px;font-size:84cqmin;filter:drop-shadow(0 14px 10px rgba(0,0,0,.45))}
-.hop .than{clip-path:inset(46% -30% -30% -30%)}.hop .nap{clip-path:inset(-30% -30% 53% -30%)}
 .qua b[hidden]{display:none}.qua b.bong{position:relative;max-width:min(300px,82vw);white-space:normal;line-height:1.3;text-align:center;animation:bongra .45s cubic-bezier(.3,1.6,.5,1)}.qua b.bong:before{content:"";position:absolute;left:50%;top:-7px;margin-left:-8px;border:8px solid transparent;border-top:0;border-bottom-color:#fff}@keyframes bongra{from{opacity:0;transform:translateY(-8px) scale(.6)}}
 /* mở quà xong: ô thách đấu phủ kín khung của hộp quà, không chừa viền */
 .o4 .moi{position:absolute;inset:0;width:auto;height:auto;border-radius:inherit}
@@ -431,3 +428,25 @@ body:has(#start:not([hidden])) #boqua,body:has(#pick:not([hidden])) #boqua,body:
 .tS .soa{display:block;margin:6px auto 2px}.tS .soa svg{display:block;margin:0 auto;height:min(132px,32vw);width:auto;max-width:100%;overflow:visible}.sang .tS .soa svg{height:min(96px,23vw)}
 .bay{position:fixed;z-index:40;pointer-events:none;transform-origin:0 0}.bay svg{display:block;width:100%;height:100%;overflow:visible}
 @media(max-width:380px){#r4 .gui .zl{font-size:clamp(13px,3.95vw,15px);gap:6px;padding-left:6px;padding-right:6px}#r4 .zlogo{width:24px;height:24px}}
+/* ---- nhẹ máy: chỉ để chạy mãi những hiệu ứng máy tự làm được bằng card đồ họa (dịch, xoay, phóng to). Hiệu ứng phải vẽ lại từng khung hình (đổi bóng đổ, đổi nền, đổi màu nét, hình bên trong SVG) thì chạy vài nhịp rồi dừng ---- */
+.bar:not([data-t="0"])>i{animation:none}
+.cb:not([data-t="0"]).on{overflow:hidden;animation:toa2 1.1s ease-in-out infinite;box-shadow:0 0 0 2px #fff,0 0 16px 5px rgba(var(--gl),.85)}@keyframes toa2{50%{transform:scale(1.07)}}
+.cb:not([data-t="0"]).on:after{width:45%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.9),transparent);animation:luot2 1.4s ease-in infinite}@keyframes luot2{0%,35%{transform:translateX(-120%)}100%{transform:translateX(260%)}}
+.cb:not([data-t="0"]) svg{filter:none}
+#st:not(:disabled):after{animation:ring2 1.6s ease-out infinite;border:3px solid rgba(255,255,255,.75);box-shadow:none}@keyframes ring2{from{transform:scale(1);opacity:1}70%,to{transform:scale(1.06,1.35);opacity:0}}
+.cuoi .leo1,.cuoi .dich .dang1,.cuoi .dich .vien,.cuoi .khoang{animation-iteration-count:6}
+.cuoi .so3,.tS.hien strong{animation-iteration-count:1,3}.cuoi .lap{animation-iteration-count:2}.cuoi .gc2{animation-iteration-count:3}
+.lo li:not(:last-child):after{animation-iteration-count:4}
+@keyframes chup0{0%,60%,100%{transform:none}68%{transform:scale(1.35) rotate(-10deg)}82%{transform:scale(1.3) rotate(8deg)}}
+/* bóng thẻ màn lộ trình: chân nổi của mỗi thẻ cùng màu với thẻ, không dùng chung màu xanh */
+#res .tS{box-shadow:inset 0 2px 0 rgba(255,255,255,.3),inset 0 -5px 0 rgba(0,0,0,.18),0 6px 0 var(--day),0 20px 28px -6px rgba(4,40,44,.5)}
+#res .tB{box-shadow:inset 0 2px 0 #fff,inset 0 -4px 0 rgba(18,110,60,.08),0 6px 0 #8FD3A9,0 18px 26px -6px rgba(4,40,44,.32)}
+#res .tC{box-shadow:inset 0 2px 0 #fff,inset 0 -4px 0 rgba(150,80,0,.08),0 6px 0 #EDB46A,0 18px 26px -6px rgba(4,40,44,.32)}
+/* mở quà xong: hộp quà và nền sân khấu cất hẳn, chỉ còn ô thách đấu */
+.qua[hidden]{display:none!important}.o4.mo{background:linear-gradient(120deg,#FFE27A,#FFB22E 50%,#FF7A4D)}.o4.mo .den,.o4.mo:after{display:none}
+.o4 .moi{animation:radau2 .45s cubic-bezier(.3,1.4,.5,1),moi 3.2s .7s ease-in-out infinite}@keyframes radau2{from{opacity:0;transform:scale(.9)}}
+/* chớp mắt: không chạy mãi trong SVG (làm máy vẽ lại 60 lần mỗi giây), chỉ chớp 0,3 giây mỗi lần máy hẹn giờ gọi */
+.eye{animation:none}.face.chop .eye{animation:blink2 .3s ease-in-out}@keyframes blink2{50%{transform:scaleY(.1)}}
+/* combo: rung vài nhịp lúc vừa lên chuỗi rồi đứng yên, không chạy suốt lúc học sinh đọc câu */
+.cb:not([data-t="0"]).on{animation-iteration-count:3}.cb:not([data-t="0"]).on:after{animation-iteration-count:2}.cb:not([data-t="0"]) svg{animation-iteration-count:6}.bar:not([data-t="0"])>i:after{animation-iteration-count:2}
+.dl h2 .e{animation-iteration-count:3}.ds .hien .e{animation-iteration-count:1,3}.lo .dich0.hien .cup .e{animation-iteration-count:1,4}.dich0.hien .hq{animation-iteration-count:1,1}
