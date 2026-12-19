@@ -10,6 +10,11 @@ const LOTRINH={
  APTIS:{thi:["🎯","Luyện thi APTIS","Ngữ pháp, từ vựng và đủ 4 kỹ năng",""],cao:["🧗","APTIS nâng cao","Nói và Viết gãy gọn, đúng giờ",""],dich:["","","","B2","C","C"]},
  VSTEP:{thi:["🎯","Luyện thi VSTEP","Đủ 4 kỹ năng, nhắm bậc 4",""],cao:["🧗","VSTEP nâng cao","Luyện Viết, Nói theo đề, nhắm 8.5",""],dich:["","","","Bậc 4","Bậc 5","Bậc 5"]}
 };
+/* Số giờ học, tính từ lúc chưa biết gì, để chạm tới đầu bậc A0, A1, A2, B1, B2, C1. Gồm giờ trên lớp và bài tập được giao.
+   Nguồn: Cambridge English, "Guided learning hours" (A1 90-100, A2 180-200, B1 350-400, B2 500-600, C1 700-800 giờ), lấy số ở giữa. Muốn dùng số theo kinh nghiệm dạy thì sửa ở đây; để [] thì ẩn số giờ.
+   GIOMOC: tên mốc ở đầu bậc B2 và đầu bậc C1 của từng chứng chỉ. */
+const GIOHOC=[0,95,190,375,550,750];
+const GIOMOC={CEFR:["B2","C1"],IELTS:["IELTS 5.5","IELTS 7.0"],TOEIC:["TOEIC 785","TOEIC 945"],APTIS:["APTIS B2","APTIS C"],VSTEP:["VSTEP bậc 4","VSTEP bậc 5"]};
 const GIOI=["💎","Giữ phong độ","Luyện đề thật mỗi tuần, sửa từng lỗi nhỏ",""];
 const NUTLINK="Xem khóa học";
 /* Nút mở thẳng Zalo của thầy: điền số điện thoại ("09...") hoặc link Zalo ("https://..."). Để trống thì nút này ẩn.
