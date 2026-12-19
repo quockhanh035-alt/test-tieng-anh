@@ -1,9 +1,9 @@
-/* Tăng THANG mỗi khi đổi bậc hoặc độ khó cả ngân hàng: để tải lại gói tiếng, và không so điểm hai thang khác nhau. Khi đó tăng cả số đầu mã kết quả trong pack(). */
+/* Tăng THANG mỗi khi đổi bậc hoặc độ khó cả ngân hàng: để tải lại gói tiếng, và không so điểm hai thang khác nhau. Khi đó tăng cả BANTHANG trong 08-ket-qua.js. */
 const THANG=2;
 /* ---------- âm thanh ---------- */
 /* Hai đường phát độc lập, đường này câm thì sang đường kia:
-   "web" = Web Audio (hiệu ứng luôn đi đường này), "the" = một thẻ audio dùng lại mãi, đã được mở khóa trong cú chạm đầu tiên.
-   iPhone, iPad: câu nghe đi đường "the" trước, vì Web Audio trên Safari có lúc báo "running" mà không ra tiếng (WebKit 283419).
+   "web" = Web Audio, "the" = một thẻ audio dùng lại mãi, đã được mở khóa trong cú chạm đầu tiên. Hiệu ứng đi cùng đường với câu nghe, xem 03-bo-tieng.js.
+   iPhone, iPad: đi đường "the" trước, vì Web Audio trên Safari có lúc báo "running" mà không ra tiếng (WebKit 283419).
    Bộ phát Web Audio được tạo lại trong cú chạm kế tiếp mỗi khi: rời trang rồi quay lại, bị máy ngắt, đồng hồ đứng im, hoặc đã dùng quá 2 phút. */
 let ac=null,node=null,turn=0,stale=false,born=0,nhip=null,free=false;const bufs={},urls={};
 const IOS=/iP(hone|ad|od)/.test(navigator.userAgent)||/Mac/.test(navigator.platform||"")&&navigator.maxTouchPoints>1;
@@ -19,6 +19,7 @@ function wake(cham){try{const now=Date.now();
  if(!ac){try{if(navigator.audioSession)navigator.audioSession.type="playback"}catch(e){}
   const c=new (window.AudioContext||window.webkitAudioContext)();ac=c;stale=false;born=now;nhip=null;c.onstatechange=()=>{if(c===ac&&c.state==="interrupted"){stale=true;if(node)stopAudio()}}}
  if(ac.state!=="running"){const p=ac.resume();if(p&&p.catch)p.catch(()=>{})}}catch(e){}
+ if(cham&&duong==="the")moKenh();
  if(cham&&!free&&tag.paused){free=true;try{tag.src=SILENT;const p=tag.play();if(p&&p.catch)p.catch(e=>{if(e.name==="NotAllowedError")free=false})}catch(e){free=false}}
  return ac}
 ["touchend","click","keydown"].forEach(t=>addEventListener(t,e=>{if(!(e.target.closest&&e.target.closest("input,textarea")))wake(true)},{capture:true,passive:true}));

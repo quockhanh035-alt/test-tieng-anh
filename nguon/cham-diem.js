@@ -23,7 +23,7 @@ function grade(ans){
   let near=null;e.pl.forEach((p,k)=>{if(k!==lv&&p>=.25&&(near===null||p>e.pl[near]))near=k});
   return {t,lv,near,skills};
 }
-/* CÁCH RA CÂU (luật của thầy, chiều 19/12)
+/* CÁCH RA CÂU (luật thầy Khánh, chiều 19/12)
    - Khởi động (10 câu đầu, bài 40 câu là 12): bắt đầu dưới mức tự khai 1,5 bậc, cứ 2 câu đúng mới khó thêm 1/4 bậc, để giữ mạch tới combo x10.
    - Đã có combo x10: mỗi câu đúng tiếp theo lên nửa bậc. Bài 40 câu lên 0,3 bậc, vì sau combo còn gần 30 câu chứ không phải 15.
    - Sai 2 câu liên tiếp: xuống nửa bậc, sai tiếp thì xuống tiếp. Sai một câu thì giữ nguyên.

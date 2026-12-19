@@ -19,6 +19,7 @@ async def main():
             P="()=>play(cur.i,$('#qb .spk')).then(x=>x,e=>'lỗi '+e.message)"
             chinh='the' if ua else 'web';dung('đường chính là '+chinh,await V('duong')==chinh)
             await p.tap('#start .bw');await p.wait_for_timeout(300);dung('chạm lần đầu: đã mở khóa thẻ audio, có một bộ phát',await V('free&&AC.length===1'))
+            if ua:dung('chạm lần đầu: 5 thẻ hiệu ứng đã mở khóa',await V('KENH.length===5&&KENH.every(e=>e.mo)'))
             await V(NGHE,0);dung('phát câu nghe bình thường',await V(P)==True)
             dung('đúng đường: '+chinh,await V("duong==='the'?!node&&!tag.paused:!!node"))
             await V('stopAudio();DUNG=true');x=await V(P);dung('Web Audio báo running mà đứng im: vẫn có tiếng',x==True and await V('!tag.paused&&tag.currentTime>0'),x);await V('stopAudio();DUNG=false')
@@ -37,12 +38,26 @@ async def main():
             x=await V(P);dung('sau khi bị ngắt, bấm loa nghe lại được',x==True,x);await V("()=>{stopAudio();cur.plays=0;cur.sua=0;render()}");await p.tap('#nol');await p.wait_for_timeout(700);dung('hộp Không nghe thấy đang mở: câu nghe không tự phát',await V("cur.plays")==0 and not await V("!!$('.spk.play')"));await p.tap('#dn .dx')
             await V("()=>{phase='ask';stopAudio();window.R=[];for(let k=0;k<6;k++)play(cur.i,$('#qb .spk')).then(x=>R.push(x))}");await p.wait_for_timeout(2500);x=await V('R.filter(x=>x).length');dung('bấm dồn 6 lần: chỉ một giọng đọc',x==1 and not await V('!!node&&!tag.paused'),x)
             # hiệu ứng: OS đếm số nốt đã phát
-            await V("()=>{stopAudio();window.OS=0;const s=OscillatorNode.prototype.start;OscillatorNode.prototype.start=function(t){OS++;return s.call(this,t)};const z=AudioBufferSourceNode.prototype.start;AudioBufferSourceNode.prototype.start=function(...a){OS++;return z.apply(this,a)}}")
+            await V("d=>{stopAudio();duong=d;window.OS=0;if(duong==='the'){const P=HTMLMediaElement.prototype.play;HTMLMediaElement.prototype.play=function(){if(this!==tag)OS++;return P.call(this)};return}const s=OscillatorNode.prototype.start;OscillatorNode.prototype.start=function(t){OS++;return s.call(this,t)};const z=AudioBufferSourceNode.prototype.start;AudioBufferSourceNode.prototype.start=function(...a){OS++;return z.apply(this,a)}}",chinh)
+            if ua:await V("(async()=>{for(const l of GIOT.LUC)for(let n=1;n<=40;n++)if(n===1||l==='dung'&&n%5||l==='moc'&&n%5===0)await taoHu(l,n)})()")
             x=await V("GIOT.LUC.map(l=>{OS=0;keu(l,l==='moc'?5:1);return OS>0})");dung('mọi hiệu ứng đều kêu',all(x),x)
             x=await V("()=>{let o=[];for(let n=1;n<=40;n++){OS=0;keu(n%5?'dung':'moc',n);o.push(OS)}return o}");dung('combo 1 đến 40 đều kêu',min(x)>0,x)
-            await V("()=>{keu('moc',5);window.HR=huRa;duong='web'}");await V(NGHE,1);await V(P);x=await V("()=>{OS=0;keu('dung',3);return [huRa===null,OS]}");dung('đang đọc câu nghe: hiệu ứng im, đuôi vang cũ đã cắt',x==[True,0],x);await p.wait_for_timeout(450);x=await V('HR.gain.value');dung('đuôi vang cũ đã về 0',x<.02,x)
-            await V('stopAudio()');x=await V("()=>{OS=0;keu('dung',3);return OS}");dung('đọc xong: hiệu ứng kêu lại',x>0,x)
-            await p.tap('#quiz .hu');x=await V("()=>{OS=0;GIOT.LUC.forEach(l=>keu(l,5));return [OS,store.get('kb_hu'),[...document.querySelectorAll('.hu')].every(b=>b.getAttribute('aria-pressed')==='false')]}");dung('tắt hiệu ứng: im hết và được nhớ',x==[0,False,True],x)
+            await V("()=>{duong='web';keu('moc',5);window.HR=huRa}");await V(NGHE,1);await V(P);x=await V("()=>{OS=0;keu('dung',3);return [huRa===null,OS]}");dung('đang đọc câu nghe: hiệu ứng im, đuôi vang cũ đã cắt',x==[True,0],x);await p.wait_for_timeout(450);x=await V('HR.gain.value');dung('đuôi vang cũ đã về 0',x<.02,x)
+            await V("d=>{stopAudio();duong=d}",chinh)
+            if ua:
+                await V("keu('moc',5)");await p.wait_for_timeout(200);x=await V("KENH.filter(e=>!ranh(e)).length");await V(P);y=await V("KENH.filter(e=>!ranh(e)).length");dung('iPhone: đang kêu hiệu ứng mà đọc câu nghe thì hiệu ứng dừng',x>0 and y==0,(x,y));await V('stopAudio()')
+                # Web Audio câm hoàn toàn: hiệu ứng vẫn phải phát thật, đoạn tiếng phải có tiếng và không rè
+                await V("()=>{window.KW=keuWeb;window.DW=0;keuWeb=()=>{DW++}}")
+                for l,n in (('cham',0),('dung',3),('moc',10),('sai',0),('ketqua',0)):
+                    t=await V("([l,n])=>new Promise(ok=>{KENH.forEach(e=>e.a.pause());const t=performance.now();keu(l,n);(function g(){const e=KENH.find(e=>e.k===tenHu(l,n)&&!e.a.paused&&e.a.currentTime>0);if(e)ok(performance.now()-t);else if(performance.now()-t>900)ok(-1);else setTimeout(g,5)})()})",[l,n])
+                    e=await V("async([l,n])=>{const b=await (await fetch(sanHu[tenHu(l,n)])).arrayBuffer(),z=new Int16Array(b,44);let m=0,q=0;for(const x of z){const y=Math.abs(x)/32767;m=Math.max(m,y);q+=y*y}return [m,Math.sqrt(q/z.length),z.length/88200]}",[l,n])
+                    dung(f'iPhone, Web Audio câm: tiếng {l} vẫn phát sau {t:.0f} ms, đỉnh {e[0]:.2f}, dài {e[2]:.1f} giây',0<=t<250 and .03<e[0]<=1 and e[1]>.003,(t,e))
+                dung('iPhone: không gọi Web Audio khi thẻ audio chạy được',await V('DW')==0)
+                await V("()=>{KENH.forEach(e=>e.a.pause());CHAN=true;keu('dung',3)}");await p.wait_for_timeout(150);dung('iPhone: thẻ audio bị chặn thì hiệu ứng tự chuyển sang Web Audio',await V('DW')==1,await V('DW'));await V('()=>{CHAN=false;keuWeb=KW}');await p.tap('.num');await p.wait_for_timeout(200);dung('iPhone: chạm lần sau mở khóa lại',await V('KENH.every(e=>e.mo)'))
+                await V("()=>{KENH.forEach(e=>e.a.pause());S.st=2;S.ans=[];render();stopAudio()}");await p.wait_for_timeout(400);dung('iPhone: vào câu mới thì tiếng đúng và sai đã nạp sẵn',await V("['dung-3','sai'].every(k=>KENH.some(e=>e.k===k&&e.a.readyState>1))"),await V("KENH.map(e=>[e.k,e.a.readyState])"))
+                await V(NGHE,1);await V('stopAudio()')
+            x=await V("()=>{OS=0;keu('dung',3);return OS}");dung('đọc xong: hiệu ứng kêu lại',x>0,x)
+            await p.tap('#quiz .hu');x=await V("()=>{OS=0;GIOT.LUC.forEach(l=>keu(l,5));return [OS,store.get('kb_hu2'),[...document.querySelectorAll('.hu')].every(b=>b.getAttribute('aria-pressed')==='false')]}");dung('tắt hiệu ứng: im hết và được nhớ',x==[0,False,True],x)
             x=await V(P);dung('tắt hiệu ứng: câu nghe vẫn đọc',x==True,x);await V('stopAudio()');await p.tap('#quiz .hu');dung('bật lại được',await V('huBat'))
             # trang kết quả: từng tiếng một, không chồng
             await V("""()=>{stopAudio();window.NK=[];const k0=keu;keu=(l,n)=>{NK.push([l,performance.now()]);k0(l,n)};S={name:'An',total:25,start:2,active:SKILLS.slice(),ans:[],ms:512000,st:0,at:Date.now()};const by=SKILLS.map(k=>BANK.map((q,i)=>i).filter(i=>BANK[i][0]===k&&BANK[i][1]<=4));for(let i=0;i<25;i++)S.ans.push([by[i%4][(i*7)%by[i%4].length],i%4===3&&i>8?1:0]);finish()}""")

@@ -355,7 +355,7 @@ const BANK = [
 ["l",5,-.4,"Nghe câu đảo ngữ","dic","",[["little","did","they","know","what","lay","ahead"],["head","knew"],[]],"W: Little did they know what lay ahead."],
 ["l",4,-.2,"Nghe âm dễ nhầm","dic","",[["I","can't help","wondering","what","went","wrong"],["wandering","want"],[]],"M: I can't help wondering what went wrong."],
 ["l",4,-.3,"Nghe dạng nói nhanh","dic","",[["it","wouldn't","have","made","any","difference"],["of","different"],[]],"W: It wouldn't have made any difference."],
-/* ---------- THÊM 19/12: câu thật dễ và câu C1 (thầy duyệt) ---------- */
+/* ---------- THÊM 19/12: câu thật dễ và câu C1 (thầy Khánh duyệt) ---------- */
 ["g",1,-.4,"Động từ to be","gap","I ___ Nam.",["am","is","are","be"]],
 ["g",1,-.4,"Mạo từ a, an","gap","This is ___ cat.",["a","an","two","some"]],
 ["g",1,-.4,"Động từ to be","gap","They ___ students.",["are","is","am","be"]],

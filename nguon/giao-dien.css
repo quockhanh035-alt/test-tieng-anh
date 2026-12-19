@@ -101,7 +101,12 @@ button{cursor:pointer;touch-action:manipulation}
 .sky{position:fixed;inset:0;z-index:-1;overflow:hidden;pointer-events:none}
 /* ảnh tia nhỏ phóng to 4 lần: nét mềm, nhẹ bộ nhớ. Vẽ thẳng cỡ 220vmax thì iPhone phải giữ một tấm hơn 100 MB */.sky:before{content:"";position:absolute;left:50%;top:230px;width:56vmax;height:56vmax;margin:-28vmax;background:var(--tia-trang) 0 0/100% 100%;opacity:.11;scale:4;animation:spin 70s linear infinite}
 @keyframes spin{to{transform:rotate(1turn)}}
-/* Màn chào. ky: màn trống lúc trang vừa mở; tap: bàn tay mời chạm; ngu: bảng ngủ trong lúc tải; day: tỉnh dậy; không có gì: hỏi tên */
+/* Màn chào. ky: chữ ký; ngu: bảng ngủ trong lúc tải; day: tỉnh dậy; không có gì: hỏi tên */
+.ck{position:absolute;inset:0;margin:auto;width:min(74vw,400px);height:auto;overflow:visible;pointer-events:none;transition:opacity .3s}
+.ck path{fill:none;stroke:var(--ink);stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:1 2;animation:viet var(--t) var(--d) linear backwards}.ck .n{stroke-width:1.6}
+@keyframes viet{from{stroke-dashoffset:1;opacity:0}1%{opacity:1}}
+#start:not(.ky) .ck{opacity:0}
+#start.mo .ck{opacity:0;transition:opacity .7s}
 .tp{position:absolute;inset:0;margin:auto;width:150px;height:210px;text-align:center;opacity:0;visibility:hidden;pointer-events:none;transition:opacity .3s}#start.tap .tp{opacity:1;visibility:visible}
 .cho0{position:relative;width:150px;height:156px}.ban{position:absolute;left:0;top:6px;width:150px;height:150px;will-change:transform}.tp b{display:block;font-size:40px;font-weight:800;line-height:1;letter-spacing:.06em;color:var(--ink)}
 .tap .ban{animation:go 1.3s ease-in-out infinite;transform-origin:70% 100%}.tap .tp b{animation:chuT 1.3s ease-in-out infinite}.gon{position:absolute;left:60px;top:26px;width:0;height:0;border-radius:50%;box-shadow:0 0 0 2px #fff;opacity:0;will-change:transform,opacity}.gon:before{content:"";position:absolute;left:-22px;top:-22px;width:44px;height:44px;border-radius:50%;border:6px solid #fff}.gon{box-shadow:none}.tap .gon{animation:gon 1.3s ease-out infinite}.tap .g2{animation-delay:.14s}
@@ -214,9 +219,11 @@ input[type=text],textarea{-webkit-appearance:none;appearance:none;-webkit-user-s
 .lvl{font-size:5.4em;font-weight:800;line-height:1;letter-spacing:-.04em;color:var(--yel)}
 .cards{display:grid;gap:16px}
 /* ba con số nằm chung một thẻ trắng, ngăn nhau bằng vạch mảnh: số to là chính, nhãn nhỏ ở dưới */
-.st{display:grid;grid-template-columns:repeat(3,1fr);background:#fff;border-radius:22px;padding:clamp(8px,1.5dvh,16px) 6px;box-shadow:inset 0 -4px 0 rgba(11,51,56,.07),0 6px 0 #5FAAAE,0 18px 26px -6px rgba(4,40,44,.36)}
-.st div{display:flex;flex-direction:column-reverse;text-align:center;font-size:14.5px;font-weight:600;line-height:1.3;color:#3B6165}.st div+div{border-left:2px solid #E1F0F0}
-.st b{color:var(--ink);font-size:clamp(23px,6.6vw,32px);font-weight:800;line-height:1.2;letter-spacing:-.01em;font-variant-numeric:tabular-nums}
+.st{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.st div{--k:#FFC83D;--ks:#CC8E12;--t:#5A2A00;background:var(--k);color:var(--t);border-radius:20px;text-align:center;padding:7px 4px 4px;font-size:15px;font-weight:800;line-height:1.3}
+.st div:nth-child(2){--k:#FF9A5C;--ks:#CB6224;--t:#4A1500}.st div:nth-child(3){--k:#1FA58F;--ks:#0E6F60;--t:#fff}
+.st b{display:flex;align-items:center;justify-content:center;height:62px;margin-top:5px;background:#fff;border-radius:16px;color:var(--ink);font-size:clamp(24px,7.2vw,34px);font-weight:800;font-variant-numeric:tabular-nums}
+#r1 .st div{border-radius:19px;padding:6px 5px 5px;box-shadow:inset 0 2px 0 rgba(255,255,255,.45),0 6px 0 var(--ks),0 16px 20px -6px rgba(4,40,44,.4)}#r1 .st b{height:clamp(44px,6.6dvh,64px);margin-top:4px;border-radius:14px;font-size:clamp(21px,6.4vw,31px);box-shadow:inset 0 3px 5px rgba(11,51,56,.2)}
 .st div.run{animation:tin .26s cubic-bezier(.3,1.6,.5,1)}.st div.fin{animation:tfin .3s cubic-bezier(.3,1.6,.5,1)}
 @keyframes tin{from{opacity:0;transform:scale(.5)}}@keyframes tfin{40%{transform:scale(1.13)}}
 .card{background:#fff;border-radius:22px;padding:22px}
@@ -416,7 +423,7 @@ html.sm #start{padding-bottom:10px}html.sm #fs{gap:12px}html.sm #nm{min-height:4
 #res{overflow-x:clip}
 /* máy thấp: thu mặt bảng, hàng điểm và ô số để mọi thứ nằm trọn một màn hình */
 /* mặt thu nhỏ bằng cỡ thật, KHÔNG dùng transform: miệng là miếng riêng đang chạy transform, dùng chung thì miệng đứng lại chỗ cũ và đè lên chữ */
-@media(max-height:700px){#r1 .face,#r4 .face{top:6px;width:95px;height:36px;margin-left:-47.5px}#r1 .bw{height:clamp(128px,27dvh,184px)}#r1 .lvl{font-size:3.3em}#r1 .in{top:44px;bottom:6px}#r1 .cards{gap:10px}#r1 .card{padding:6px 14px}#r1 .sk{padding:3px 0}#r1 .sk svg{scale:.9}#r1 .st{padding:5px 6px 8px}#r1 .st b{font-size:20px}#r1 .st div{font-size:13px}#r4 .in{top:42px;bottom:8px}#r4 .gui{padding:12px 14px 14px}#r4 .gui h2{margin-bottom:8px}#r4 .gui .zl{min-height:54px;margin-bottom:13px}}
+@media(max-height:700px){#r1 .face,#r4 .face{top:6px;width:95px;height:36px;margin-left:-47.5px}#r1 .bw{height:clamp(128px,27dvh,184px)}#r1 .lvl{font-size:3.3em}#r1 .in{top:44px;bottom:6px}#r1 .cards{gap:10px}#r1 .card{padding:6px 14px}#r1 .sk{padding:3px 0}#r1 .sk svg{scale:.9}#r1 .st b{height:32px;font-size:19px;margin-top:2px}#r1 .st div{padding:3px 4px 4px;border-radius:15px}#r4 .in{top:42px;bottom:8px}#r4 .gui{padding:12px 14px 14px}#r4 .gui h2{margin-bottom:8px}#r4 .gui .zl{min-height:54px;margin-bottom:13px}}
 @media(max-height:520px){#r4{min-height:440px}#r1 .bw{height:112px}#r1 .lvl{font-size:2.7em}#r4 .bw{height:92px;margin-top:8px;margin-bottom:20px}#r4 .gui{padding:8px 12px 11px}#r4 .gui h2{font-size:15px;margin-bottom:5px}#r4 .gui .zl{min-height:46px;margin-bottom:11px}#r4 .doi .btn{min-height:44px}.o4{margin-top:12px;padding:4px 8px 8px}.qua{min-height:84px}.qua b{font-size:13px;white-space:nowrap;padding:4px 10px}}
 /* máy hẹp: mặt nhỏ ở góc bảng câu "Nghe và sắp xếp" không chạm nút loa */
 @media(max-width:380px){html .bd.side .face{left:2px;transform:scale(.5)}html .in.dic{right:14px}html .in.dic .spk{width:42px;height:42px}}

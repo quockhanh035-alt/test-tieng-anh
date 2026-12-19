@@ -1,6 +1,6 @@
 ---
 name: phan-tich-ket-qua
-description: Phân tích mã kết quả học sinh gửi về để chỉnh độ khó và tìm lỗ hổng chung. Dùng khi thầy dán mã KB2 hoặc tin nhắn học sinh.
+description: Phân tích mã kết quả học sinh gửi về để chỉnh độ khó và tìm lỗ hổng chung. Dùng khi thầy dán mã KB3, KB2 hoặc tin nhắn học sinh.
 ---
 1. Dán mọi mã thầy gửi vào `ma-hoc-sinh/<ngày>.txt`. Thư mục này không lên GitHub; kiểm tra bằng `git status`.
 2. Giao `phan-tich`.

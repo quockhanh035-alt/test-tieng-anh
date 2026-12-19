@@ -16,6 +16,6 @@ Cần nhớ
 - Trang còn được nhúng trong khung bị giới hạn: không dùng form, không dựa vào localStorage (đã có `store` bọc sẵn).
 - Cỡ bảng và nút tính trong `size()`, chữ trong bảng xếp bằng `lay()`, chống tràn bằng `fitWork()`. Sửa ở ba chỗ này thay vì đặt số cứng.
 - Dạng bài mới phải có đủ: cách hiện, cách chấm, đáp án khi sai, kéo hoặc chạm, và bài kiểm tra trong `bo-cuc.py`, `lam-bai.py`.
-- Đổi định dạng mã kết quả thì mã `KB1-` và `KB2-` cũ vẫn phải đọc được.
+- Đổi định dạng mã kết quả thì mã `KB1-`, `KB2-`, `KB3-` cũ vẫn phải đọc được.
 
 Không commit, không đẩy lên GitHub. Báo lại: đã sửa gì, ở file nào, kết quả kiểm tra nguyên văn, và điều gì chưa thử được.

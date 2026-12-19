@@ -40,7 +40,7 @@ let Q=null, phase="ask", hien=0;         // hien: lúc câu hỏi vừa hiện, 
 const ready=b=>$("#go").disabled=!b;
 const inBoard=(x,y)=>{const r=$("#qb").getBoundingClientRect();return x>r.left-20&&x<r.right+20&&y>r.top-10&&y<r.bottom+24};
 
-function render(){phase="ask";const q=BANK[cur.i],[s,,,,k,stem,op,body]=q,w=$("#qb"),work=$("#work");
+function render(){phase="ask";const c1=(S.st||0)+1;napHu(c1%5?"dung":"moc",c1);napHu("sai");const q=BANK[cur.i],[s,,,,k,stem,op,body]=q,w=$("#qb"),work=$("#work");
  $("#qt").textContent=TITLE[k==="q"?s:k];work.className="";work.style.paddingBottom="";work.innerHTML="";$(".fb").style.fontSize="";
  const f=$(".foot");f.classList.remove("good","bad","one","cogt","mo");$(".nkeo").hidden=true;$(".fb").innerHTML="";$("#go").textContent=k==="mat"||CHOICE[k]?"Tiếp tục":"Kiểm tra";ready(false);hien=Date.now();
  (CHOICE[k]?choiceQ:k==="err"?errQ:k==="mat"?matQ:k==="drag"?dragQ:ordQ)(q,w,work);

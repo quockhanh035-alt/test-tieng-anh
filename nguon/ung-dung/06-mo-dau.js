@@ -7,15 +7,15 @@ $("#nm").onkeydown=e=>{if(e.key==="Enter"&&!e.isComposing){e.preventDefault();en
 function press(el,fn){let y=null;el.addEventListener("touchstart",e=>{y=e.touches[0].clientY},{passive:true});el.addEventListener("touchend",e=>{if(y===null||el.disabled)return;const d=Math.abs(e.changedTouches[0].clientY-y);y=null;if(d>14)return;e.preventDefault();wake();fn()});el.addEventListener("click",fn)}
 const enterName=()=>{const n=$("#nm").value.trim();if(!n)return;
  store.set("kb_name",n);S={name:n,total:TOTAL,start:1,active:SKILLS.slice(),ans:[],ms:0,st:0,at:Date.now()};$("#nm").blur();keu("bam");show("pick")};
-document.querySelectorAll(".hu").forEach((b,_,L)=>{const v=()=>L.forEach(x=>x.setAttribute("aria-pressed",huBat));v();b.onclick=()=>{huBat=!huBat;store.set("kb_hu",huBat);v();if(huBat)keu("muc");else imHu();toast(huBat?"Đã bật hiệu ứng":"Đã tắt hiệu ứng")}});
+document.querySelectorAll(".hu").forEach((b,_,L)=>{const v=()=>L.forEach(x=>x.setAttribute("aria-pressed",huBat));v();b.onclick=()=>{huBat=!huBat;store.set("kb_hu2",huBat);v();if(huBat)keu("muc");else imHu();toast(huBat?"Đã bật hiệu ứng":"Đã tắt hiệu ứng")}});
 press($("#st"),enterName);const named=()=>$("#st").disabled=!$("#nm").value.trim();["input","change","keyup","blur"].forEach(e=>$("#nm").addEventListener(e,named));addEventListener("pageshow",named);named();
 /* chọn mức, rồi chọn số câu: ô vừa chạm sáng lên một nhịp rồi mới sang màn sau */
 const chon=(b,fn)=>{if(chon.ban)return;chon.ban=true;keu("muc");b.classList.add("on");b.setAttribute("aria-checked","true");setTimeout(()=>{chon.ban=false;b.classList.remove("on");b.setAttribute("aria-checked","false");fn()},CALM?0:260)};
 [["Mới bắt đầu",1],["Biết cơ bản",2],["Giao tiếp được",3],["Khá tốt",4]].forEach(([t,v])=>{const b=document.createElement("button");b.className="op";b.innerHTML=`<span class="lvb" aria-hidden="true">${[1,2,3,4].map(x=>`<i class="${x<=v?"o":""}" style="height:${x*6}px"></i>`).join("")}</span><span>${t}</span>`;b.onclick=()=>chon(b,()=>{S.start=v;show("dai")});$("#pk").append(b)});
 document.querySelectorAll(".len button").forEach(b=>b.onclick=()=>chon(b,()=>{S.total=+b.dataset.n;leave("dai",begin)}));
 
-/* ---------- màn chào: bàn tay mời chạm, bảng ngủ rồi tỉnh dậy nháy mắt, hỏi tên ----------
-   Tiếng của câu nghe được tải ngay từ lúc mở trang. Phải có một cú chạm thì iPhone mới cho kêu, nên cú chạm theo bàn tay cũng là lúc mở tiếng.
+/* ---------- màn chào: chữ ký, bàn tay mời chạm, bảng ngủ rồi tỉnh dậy nháy mắt, hỏi tên ----------
+   Tiếng của câu nghe được tải ngay từ lúc chữ ký hiện. Phải có một cú chạm thì iPhone mới cho kêu, nên cú chạm theo bàn tay cũng là lúc mở tiếng.
    Chạm xong bảng ngủ ít nhất 0,7 giây, lâu nhất 4 giây: mạng chậm thì cứ vào, phần còn lại tải tiếp. Vào lại trong cùng phiên thì hỏi tên luôn. */
 const tai=Promise.all([1,2,3,4,5].map(v=>loadPack(v).catch(()=>{})).concat(document.fonts?document.fonts.ready:[]));
 const nghi=ms=>new Promise(r=>setTimeout(r,ms));
@@ -25,8 +25,10 @@ function nhayMat(w){mood(w,"nhay","up");keu("nhay");const r=w.querySelector(".fa
  let cu=false;try{cu=sessionStorage.getItem("kb_vao")==="1";sessionStorage.setItem("kb_vao","1")}catch(e){}
  if(cu||location.hash){hoi();return}
  w.insertAdjacentHTML("beforeend",'<div class="zz" aria-hidden="true"><i>z</i><i>z</i><i>z</i></div>');
+ const ve=m.querySelector(".ck");
  if(CALM)await nghi(900);else{let qua;const cham=new Promise(r=>qua=r),T=["touchend","click","keydown"];T.forEach(t=>addEventListener(t,qua));
-  m.classList.remove("ky");m.classList.add("tap");await cham;T.forEach(t=>removeEventListener(t,qua));
-  if(m.hidden)return;keu("cham");m.classList.remove("tap");pha("ngu");await Promise.all([nghi(700),Promise.race([tai,nghi(4000)])]);
+  await Promise.race([cham,Promise.all(ve.getAnimations?ve.getAnimations({subtree:true}).map(a=>a.finished.catch(()=>{})):[]).then(()=>nghi(1500))]);
+  m.classList.add("mo");await Promise.race([cham,nghi(750)]);m.classList.remove("ky");m.classList.add("tap");await cham;T.forEach(t=>removeEventListener(t,qua));
+  if(m.hidden)return;keu("cham");m.classList.remove("tap","mo");pha("ngu");await Promise.all([nghi(700),Promise.race([tai,nghi(4000)])]);
   pha("day");mood(w,"listen","dn");await nghi(300);mood(w,"win","up");w.classList.add("ok");await nghi(380);nhayMat(w);await nghi(660)}
  hoi()})();

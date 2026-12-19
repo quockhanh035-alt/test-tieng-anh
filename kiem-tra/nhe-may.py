@@ -25,7 +25,7 @@ async def main():
         await xem('màn hỏi tên',1)
         for st in (4,9,19):
             await V("""st=>{S={name:'x',total:25,start:3,active:SKILLS.slice(),ans:Array.from({length:12},(_,i)=>[i,0]),ms:0,st};show('quiz');const i=BANK.findIndex(q=>q[4]==='gap'&&q[1]===3),q=BANK[i];phase='ask';t0=Date.now();cur={i,plays:1,v:3,p:[2,1,3,0]};render();Q.tap(3);check()}""",st);await p.wait_for_timeout(2500);await xem(f'combo x{st+1}',8)   # sao trên thanh combo giờ là 3 đến 5 dải, trước đây 6 đến 12 ngôi sao rời
-        await V("""()=>{navigator.share=()=>Promise.resolve();const a=[];while(a.length<25){const i=nextItem(a,3,SKILLS,new Set());a.push([i,diff(BANK[i])<=3.5?0:1])}S={name:'Minh',total:25,start:3,active:SKILLS.slice(),ans:a,ms:612000,st:0};finish()}""")
+        await V("""()=>{navigator.share=()=>Promise.resolve();const a=[];while(a.length<25){const i=nextItem(a,3,SKILLS,new Set());a.push([i,diff(BANK[i])<=3.5?0:1])}S={name:'Khánh',total:25,start:3,active:SKILLS.slice(),ans:a,ms:612000,st:0};finish()}""")
         await p.wait_for_selector('#r1 .chan:not(.cho)',timeout=20000);await p.wait_for_timeout(1500);await xem('trình độ, bảng nhảy',7);await V("$('#t2').click()")
         for k,it in (('CEFR',5),('IELTS',7),('TOEIC',3),('APTIS',2),('VSTEP',3)):
             await V("k=>$('#r2 [data-k='+k+']').click()",k);await p.wait_for_timeout(4200);await xem('thang '+k,it)

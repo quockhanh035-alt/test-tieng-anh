@@ -104,17 +104,17 @@ python3 kiem-tra/nguoi-dung.py anh      # 5 kiểu người dùng làm trọn b�
 Thoáng, ít chữ, ít màu: xanh aqua #85CED1, xanh đậm #0B3338, vàng #FFD978 làm điểm nhấn. Hiệu ứng đúng và combo phải nhanh, đã mắt. Chuyển trang mượt. Nhân vật là cái bảng đen có mặt, tay, chân. Chữ trên màn hình càng ngắn càng tốt.
 
 ## Bài học cũ
-- Tiếng có hai đường độc lập trong `03-am-thanh.js`: thẻ audio (iPhone dùng trước cho câu nghe) và Web Audio (hiệu ứng, Android dùng trước). Đừng tin `state==="running"`: Safari có lúc báo vậy mà câm, phải xem đồng hồ có chạy. Thẻ audio phải được phát trong cú chạm đầu thì sau này mới tự phát được. Sửa tiếng thì chạy `kiem-tra/tieng.py`. Học sinh mất tiếng: gửi link kèm `#tieng` để khám. Không nhét âm thanh vào mã chính, vì nút Bắt đầu sẽ chết nhiều giây trên mạng chậm.
+- Tiếng có hai đường độc lập trong `03-am-thanh.js`: thẻ audio (iPhone dùng trước) và Web Audio (Android, máy tính dùng trước). Câu nghe và hiệu ứng luôn đi CÙNG một đường (`duong`): trước 20/12 hiệu ứng chỉ đi Web Audio, nên trên iPhone thầy nghe được câu hỏi mà mất hết hiệu ứng. Trên iPhone, hiệu ứng được tính sẵn thành đoạn WAV (`taoHu`) rồi phát bằng 5 thẻ audio (`KENH`), hỏng thì quay về Web Audio. Đừng tin `state==="running"`: Safari có lúc báo vậy mà câm. Thẻ audio phải được phát trong cú chạm đầu (`moKenh`) thì sau này mới tự phát được. Sửa tiếng thì chạy `kiem-tra/tieng.py`. Học sinh mất tiếng: gửi link kèm `#tieng` để khám. Không nhét âm thanh vào mã chính, vì nút Bắt đầu sẽ chết nhiều giây trên mạng chậm.
 - Hiệu ứng: gọi `keu("tên", combo)` trong `03-bo-tieng.js`, không tự tạo tiếng ở chỗ khác. Sửa tiếng xong chạy `cong-cu/do-tieng.py ghi` để cân độ to, rồi `kiem-tra/tieng.py`. Bộ vang chỉ tạo một lần, tạo mỗi tiếng một bộ thì hết bộ nhớ.
 - Nút Kiểm tra, Tiếp tục không có tiếng riêng, để chuỗi combo liền tai.
 - Câu sắp xếp lệch chỗ đúng một từ: cho xem lại một lượt, giữ combo, ghi lựa chọn số 5, bộ chấm tính nửa điểm. Tính đủ điểm thì số học sinh bị báo cao bậc tăng từ 9% lên 15% (mô phỏng).
 - Đo "chữ không nhảy" và "không cuộn" bằng bộ kiểm tra, đừng tin mắt.
 - Không có iPhone thật để thử. Nói rõ điều này khi báo cáo thay đổi về cảm ứng, âm thanh hoặc mép màn hình.
 - Độ khó hiện là ước lượng, chưa hiệu chỉnh bằng học sinh thật. Giám khảo AI giúp bắt câu sai bậc, không thay được người thật.
-- Đổi bậc hoặc độ khó nhiều câu: tăng `THANG` (`03-am-thanh.js`) và số đầu mã trong `pack()`. Đổi số ô chữ của một câu: tăng `v` trong `draw()` và `06-mo-dau.js`. Quên thì học sinh mất tiếng, thấy ô hỏng hoặc bị so điểm hai thang khác nhau.
+- Đổi bậc hoặc độ khó nhiều câu: tăng `THANG` (`03-am-thanh.js`) và `BANTHANG` (`08-ket-qua.js`). Đổi số ô chữ của một câu: tăng `v` trong `draw()` và `06-mo-dau.js`. Quên thì học sinh mất tiếng, thấy ô hỏng hoặc bị so điểm hai thang khác nhau.
 - Rung máy: Android dùng `rung()`. iPhone từ iOS 26.5 chặn trang web tự rung, đừng thử lại các mẹo cũ; dùng rung lắc màn hình `lac()`.
 - Cửa sổ mở bằng `moHop()`, đóng bằng dấu X góc phải, tối đa một dòng giải thích. Thầy không thích chữ giải thích dài.
-- Màn chào (`06-mo-dau.js`): bàn tay TAP hiện ngay, đợi học sinh chạm (cú chạm này mở tiếng cho iPhone), bảng ngủ rồi nháy mắt "tinh", hỏi tên, chọn mức, chọn số câu, đếm Ready 3 2 1 Start. Mỗi phiên chỉ chiếu một lần; bộ kiểm tra bỏ qua bằng `BOCHAO`.
+- Màn chào (`06-mo-dau.js`): chữ ký đứng 1,5 giây rồi mờ đi, bàn tay TAP đợi học sinh chạm (cú chạm này mở tiếng cho iPhone), bảng ngủ rồi nháy mắt "tinh", hỏi tên, chọn mức, chọn số câu, đếm Ready 3 2 1 Start. Mỗi phiên chỉ chiếu một lần; bộ kiểm tra bỏ qua bằng `BOCHAO`.
 - Trang kết quả có bốn màn trong `reveal()`: `#r1` trình độ; `#r2` thang đo và bộ lọc CEFR, IELTS, TOEIC, APTIS, VSTEP (mỗi thang một kiểu biểu đồ, một bảng màu, vẽ trong `08-thang-do.js`); `#r3` tự chạy chậm từng ý rồi tới lộ trình theo chứng chỉ đã chọn (`LOTRINH` trong `cau-hinh.js`); `#r4` gửi thầy, mở quà, thách đấu. `#r2` và `#r4` phải vừa một màn hình, không cuộn. Phần tử chờ hiện mang lớp `cho`. Thầy không muốn dòng giải thích nào, nên chữ "ước tính" nằm ngay trong hình.
 - Hộp quà khóa tới khi học sinh gửi kết quả; chạm lần hai vẫn mở, không giữ học sinh lại. Lớp trang trí (tia sáng, sao) phải có `pointer-events:none`, từng có lần che mất nút Zalo.
 - App Claude chặn bảng chia sẻ (`navigator.share`), nên nút Gửi qua Zalo và Rủ bạn bè chỉ thử được trên link thật. Bảng chia sẻ chỉ gửi được cho người đã là bạn trên Zalo, vì vậy phải giữ nút Kết bạn với thầy.
@@ -137,6 +137,7 @@ Thoáng, ít chữ, ít màu: xanh aqua #85CED1, xanh đậm #0B3338, vàng #FFD
 - Mốc combo (x5, x10, ...): chữ to hiện `MOC` = 1,45 giây, lớp phủ `#veil.chan` chặn mọi cú chạm tới khi xong.
 - Sao trên thanh combo là dải ảnh vẽ sẵn lặp mãi (`saoThanh`), mỗi lần chấm gỡ dải cũ rồi mới đặt dải mới. Hạt nổ dán từ ảnh nhỏ (`hat`), chỉ xóa vùng vừa vẽ.
 - Thư, tin nhắn trong câu đọc: xuống dòng trước tên người viết, trang tự thêm gạch ngang và viết nghiêng (`thu`).
-- Trang kết quả: một thẻ trắng cho ba con số, kỹ năng là biểu tượng nhạt, thanh phẳng, chữ đậm. Thứ không bấm được thì không làm giống nút bấm.
-- Tên thầy không được xuất hiện ở bất cứ đâu học sinh thấy (thầy dặn 19/12): tiêu đề trang, nút, tin gửi, ảnh kết quả, ảnh xem trước link. Gọi là "thầy". `luong.py` canh việc này.
+- Trang kết quả: ba ô Đúng, Combo, Thời gian là ba khối màu nổi có chiều sâu, thầy đã bác bản một thẻ trắng phẳng (20/12). Kỹ năng là biểu tượng nhạt, thanh phẳng, chữ đậm.
+- Tên "Thầy Khánh IELTS" có ở tiêu đề trang, đầu trang kết quả, nút share, tin gửi thầy, lời thách đấu, ảnh kết quả, ảnh xem trước link và chữ ký màn chào. Thầy từng bảo bỏ (19/12) rồi bảo khôi phục hết (20/12): đừng tự bỏ lại.
 - Trình duyệt trong Zalo tự chèn mã riêng và mã đó hay hỏng (`zaloJSV2`, dòng 1). Hộp báo lỗi chỉ được hiện lỗi của chính trang, xem `loiNgoai` trong `trang.html`.
+- Mã kết quả KB3 (`pack`, `unpack`): cả bài nén thành một số lớn, dài khoảng 42 ký tự (25 câu) hoặc 57 (40 câu), bằng nửa mã cũ. Không chứa tên (trang giáo viên lấy tên từ dòng "Tên: bậc" trong tin nhắn) và không giữ thứ tự làm bài. Đổi thang điểm thì tăng `BANTHANG`. Mã KB1, KB2 vẫn phải đọc được.
