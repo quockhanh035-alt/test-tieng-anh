@@ -438,8 +438,6 @@ html.sm #start{padding-bottom:10px}html.sm #fs{gap:12px}html.sm #nm{min-height:4
 /* máy hẹp: mặt nhỏ ở góc bảng câu "Nghe và sắp xếp" không chạm nút loa */
 @media(max-width:380px){html .bd.side .face{left:2px;transform:scale(.5)}html .in.dic{right:14px}html .in.dic .spk{width:42px;height:42px}}
 /* nút bỏ qua của bản xem thử: chỉ hiện ở các màn trước khi làm bài */
-#boqua{position:fixed;top:calc(8px + env(safe-area-inset-top,0px));right:8px;z-index:70;display:none;border:0;border-radius:18px;padding:7px 13px;background:#0B3338;color:#FFD978;font:700 13px/1.2 inherit;font-family:inherit;box-shadow:0 3px 0 rgba(0,0,0,.3)}
-body:has(#start:not([hidden])) #boqua,body:has(#pick:not([hidden])) #boqua,body:has(#dai:not([hidden])) #boqua{display:block}
 .qua b[hidden]{display:none}.qua b.bong{position:relative;max-width:min(300px,82vw);white-space:normal;line-height:1.3;text-align:center;animation:bongra .45s cubic-bezier(.3,1.6,.5,1)}.qua b.bong:before{content:"";position:absolute;left:50%;top:-7px;margin-left:-8px;border:8px solid transparent;border-top:0;border-bottom-color:#fff}@keyframes bongra{from{opacity:0;transform:translateY(-8px) scale(.6)}}
 /* mở quà xong: ô thách đấu phủ kín khung của hộp quà, không chừa viền */
 .o4 .moi{position:absolute;inset:0;width:auto;height:auto;border-radius:inherit}
@@ -1859,11 +1857,7 @@ if(location.hash==="#tieng"){const d=document.createElement("dialog");d.id="kt";
  d.onclick=async e=>{const b=e.target.closest("[data-d]");if(!b)return;const k=b.dataset.d;if(k==="hu"){keu("vao");ghi("Hiệu ứng: đã gửi");return}
   stopAudio();const me=turn,t=Date.now();try{await PHAT[k]("check",me,()=>{});ghi((k==="the"?"Cách 1":"Cách 2")+": máy báo đang phát ("+(Date.now()-t)+" ms)")}catch(x){ghi((k==="the"?"Cách 1":"Cách 2")+": hỏng, "+x.name+" "+x.message)}};
  ghi("Sẵn sàng");moHop(d)}
-/* ---------- nút "Bỏ qua tới kết quả B2": chỉ có ở bản xem thử (kiem-tra/test.html), bản học sinh không có ----------
-   Hiện ở góc trên các màn trước khi làm bài. Chạm vào là vào thẳng màn kết quả với một bài làm giả ở bậc B2, để thầy xem nhanh các màn cuối. */
-if(ONEFILE&&!window.__khongBoQua){const b=document.createElement("button");b.id="boqua";b.type="button";b.textContent="Bỏ qua tới kết quả B2 ⏭";document.body.append(b);
- b.onclick=()=>{try{stopAudio()}catch(_){}const D=BANK.map((q,i)=>i).filter(i=>BANK[i][1]===4).slice(0,60),a=[];for(let i=0;i<25;i++)a.push([D[(i*7)%D.length],i%5?0:1]);
-  const ten=(($("#nm")&&$("#nm").value)||"").trim()||store.get("kb_name","")||"Khánh";S={name:ten,total:25,start:3,active:SKILLS.slice(),ans:[...new Map(a)],ms:7.2e5,st:0,at:Date.now()};keu("bam");finish()}}
+
 window.__ok=1;
 })();
 </script>

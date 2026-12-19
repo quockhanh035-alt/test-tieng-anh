@@ -31,6 +31,9 @@ assert s.count('/*LOGOZALO*/')==1;s=s.replace('/*LOGOZALO*/',b('nguon/hinh/zalo.
 inl='\n'.join(f'<script type="application/json" id="au-{v}" data-ok>{P[v]}</script>' for v in P)+'\n<i hidden></i>'
 def make(one,packs,wrap):
     t=s.replace('/*ONE*/',one).replace('<!--PACKS-->',packs)
+    if one=='false':                                     # bản học sinh: bỏ hẳn nút "Bỏ qua tới kết quả B2" (luật của thầy Khánh)
+        bq=R('ung-dung/12-bo-qua.js').rstrip('\n');assert t.count(bq)==1;t=t.replace(bq,'')
+        t='\n'.join(d for d in t.split('\n') if '#boqua' not in d);assert 'boqua' not in t and 'Bỏ qua tới kết quả' not in t
     if wrap:
         a,m=t.split('/* ================= PHẦN BẠN CÓ THỂ SỬA',1);m,z=m.split('window.__ok=1;\n</script>',1);t=a+'(()=>{\n/* ================= PHẦN BẠN CÓ THỂ SỬA'+m+'window.__ok=1;\n})();\n</script>'+z
     return t
