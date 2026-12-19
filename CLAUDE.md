@@ -83,6 +83,7 @@ python3 xay.py                          # ghép thành trang
 python3 kiem-tra/tat-ca.py nhanh        # khoảng 5 phút, dùng khi đang sửa
 python3 kiem-tra/tat-ca.py              # đủ 11 cỡ máy, bắt buộc trước khi đưa lên mạng
 python3 cong-cu/chup-man-hinh.py iphone-max     # ảnh 13 màn hình vào kiem-tra/anh/
+python3 kiem-tra/nguoi-dung.py anh      # 5 kiểu người dùng làm trọn bài, chụp ảnh vào kiem-tra/anh/nd-*
 ```
 
 ## Khi sửa mã (cả trưởng nhóm lẫn agent)
@@ -117,7 +118,7 @@ Thoáng, ít chữ, ít màu: xanh aqua #85CED1, xanh đậm #0B3338, vàng #FFD
 - Trang kết quả có bốn màn trong `reveal()`: `#r1` trình độ; `#r2` thang đo và bộ lọc CEFR, IELTS, TOEIC, APTIS, VSTEP (mỗi thang một kiểu biểu đồ, một bảng màu, vẽ trong `08-thang-do.js`); `#r3` tự chạy chậm từng ý rồi tới lộ trình theo chứng chỉ đã chọn (`LOTRINH` trong `cau-hinh.js`); `#r4` gửi thầy, mở quà, thách đấu. `#r2` và `#r4` phải vừa một màn hình, không cuộn. Phần tử chờ hiện mang lớp `cho`. Thầy không muốn dòng giải thích nào, nên chữ "ước tính" nằm ngay trong hình.
 - Hộp quà khóa tới khi học sinh gửi kết quả; chạm lần hai vẫn mở, không giữ học sinh lại. Lớp trang trí (tia sáng, sao) phải có `pointer-events:none`, từng có lần che mất nút Zalo.
 - App Claude chặn bảng chia sẻ (`navigator.share`), nên nút Gửi qua Zalo và Rủ bạn bè chỉ thử được trên link thật. Bảng chia sẻ chỉ gửi được cho người đã là bạn trên Zalo, vì vậy phải giữ nút Kết bạn với thầy.
-- Chọn câu (`nextItem`): mức học sinh tự khai chỉ là gợi ý yếu, đúng thì leo nhanh. Trước đây người giỏi chọn "Mới bắt đầu" phải qua gần 20 câu dễ. Sửa chỗ này thì mô phỏng lại cả 25 và 40 câu.
+- Độ khó (`mucKho` trong `cham-diem.js`), luật thầy quyết chiều 19/12: 10 câu đầu dễ để giữ mạch; đã có combo x10 thì mỗi câu đúng lên nửa bậc (bài 40 câu: 0,3 bậc); sai 2 câu liên tiếp thì xuống nửa bậc; sai một câu thì giữ nguyên. Sửa chỗ này thì mô phỏng lại cả 25 và 40 câu rồi chạy `kiem-tra/nguoi-dung.py`.
 - Không còn nút "Tôi không chắc" (thầy bỏ 18/12): học sinh không biết sẽ đoán. Mô phỏng: tỉ lệ bị báo cao bậc tăng từ khoảng 6 đến 7% lên 13 đến 16%. Thầy chọn chấm khắt khe hơn (19/12): `GUESS` 0,25 và `CHAT` trừ 0,1 bậc, kéo về khoảng 9% (25 câu) và 6% (40 câu). Mã kết quả đổi sang số đầu 4.
 - Sao và hạt: `emit()` tự đổi hướng để không bay qua mép trên, vì trên iPhone mép trên trang nằm ngay dưới thanh tiêu đề.
 - Nút tròn có chiều sâu: lồng hai hình tròn (xem `.spk`), đừng dùng bóng đổ lệch xuống, nhìn sẽ thành bầu dục.
@@ -130,3 +131,10 @@ Thoáng, ít chữ, ít màu: xanh aqua #85CED1, xanh đậm #0B3338, vàng #FFD
 - Máy nóng, giật: thầy KHÔNG muốn cắt bớt hiệu ứng, phải làm cho nhẹ. Hiệu ứng chạy mãi chỉ được dịch, xoay, phóng to, đổi độ trong, trên một miếng riêng. Không làm chuyển động cho phần bên trong SVG, bóng đổ, nền, màu. Muốn quầng sáng thở thì chồng một lớp bóng đứng yên rồi đổi độ trong (`.quang`, `.lq`). Thang đo dùng `tachLop()`, bảng nhảy dùng `tachMat()`, tia nắng là ảnh vẽ sẵn (`tiaAnh`). Sửa xong chạy `kiem-tra/nhe-may.py`: mọi màn phải gần 0 lần vẽ lại mỗi giây.
 - Glow cột CEFR: thầy thích quầng mềm của bản đầu (`.quang`), không dùng viền trắng dày.
 - Đừng đưa số câu cho giám khảo: ngân hàng xếp theo bậc nên nhìn số là đoán được bậc.
+- Tên lớp dùng chung là bẫy: miệng nhân vật và mỏm kéo từng cùng tên `mom`, làm miệng đè lên mắt và mỏm lệch khỏi giữa. Miệng là `.lam`, tay nắm là `.nkeo`. Đặt tên lớp mới thì tìm trong cả `nguon/` trước.
+- Tấm giải thích dưới đáy là một tấm liền khối bo góc, tay nắm ở giữa và nằm trong tấm, là con trực tiếp của `.foot`. Đừng để trong `.fb`: lúc `.fb` trượt lên thì tay nắm lệch chỗ.
+- Mặt nhân vật thu nhỏ bằng `width` và `height`, không dùng `transform`: miệng là miếng riêng đang chạy `transform` nên sẽ đứng lại chỗ cũ.
+- Mốc combo (x5, x10, ...): chữ to hiện `MOC` = 1,45 giây, lớp phủ `#veil.chan` chặn mọi cú chạm tới khi xong.
+- Sao trên thanh combo là dải ảnh vẽ sẵn lặp mãi (`saoThanh`), mỗi lần chấm gỡ dải cũ rồi mới đặt dải mới. Hạt nổ dán từ ảnh nhỏ (`hat`), chỉ xóa vùng vừa vẽ.
+- Thư, tin nhắn trong câu đọc: xuống dòng trước tên người viết, trang tự thêm gạch ngang và viết nghiêng (`thu`).
+- Trang kết quả: một thẻ trắng cho ba con số, kỹ năng là biểu tượng nhạt, thanh phẳng, chữ đậm. Thứ không bấm được thì không làm giống nút bấm.

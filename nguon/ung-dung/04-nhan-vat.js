@@ -11,8 +11,8 @@ const FACE={hi:EYE.dot+CHEEK+`<path d="M54 32q12 14 24 0" ${W}/>`,
  gap:EYE.dot+`<path d="M58 37h16M33 7q9-6 18-1M81 4q9-6 18-1" ${W}/>`,
  read:EYE.glass+`<path d="M60 39q6 4 12 0" ${W}/>`,
  listen:EYE.up+CHEEK+`<circle cx="66" cy="36" r="5" ${W}/>`,
- win:EYE.up+CHEEK+'<path class="mom" d="M52 30h28q-2 17-14 17T52 30z" fill="#fff"/>',
- yay:EYE.up+CHEEK+'<path class="mom" d="M54 28h24q-1.5 14-12 14T54 28z" fill="#fff"/>',   /* như win nhưng miệng gọn, để không chạm chữ trên bảng */
+ win:EYE.up+CHEEK+'<path class="lam" d="M52 30h28q-2 17-14 17T52 30z" fill="#fff"/>',
+ yay:EYE.up+CHEEK+'<path class="lam" d="M54 28h24q-1.5 14-12 14T54 28z" fill="#fff"/>',   /* như win nhưng miệng gọn, để không chạm chữ trên bảng */
  ngu:`<path d="M33 18q9 11 18 0M81 18q9 11 18 0" ${W}/><circle cx="66" cy="37" r="5" ${W}/>`+CHEEK,
  nhay:'<circle cx="42" cy="20" r="6.5" fill="#fff"/>'+CHEEK+`<path d="M80 24q10-13 20 0" ${W}/><path d="M52 31h28q-2 17-14 17T52 31z" fill="#fff"/>`,
  sad:EYE.dot+`<path d="M54 41q12-11 24 0M32 8l14-4M100 8l-14-4" ${W}/>`};

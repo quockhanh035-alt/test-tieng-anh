@@ -23,26 +23,20 @@ function grade(ans){
   let near=null;e.pl.forEach((p,k)=>{if(k!==lv&&p>=.25&&(near===null||p>e.pl[near]))near=k});
   return {t,lv,near,skills};
 }
-/* CÁCH RA CÂU (thầy Khánh duyệt 19/12): ưu tiên giữ mạch đúng để học sinh có combo x10.
-   Chặng 1 (10 câu đầu, bài 40 câu là 12): bắt đầu dưới mức tự khai 1,5 bậc, cứ 2 câu đúng mới khó thêm 1/4 bậc, luôn dễ hơn trình độ ước tính 1,3 bậc; sai 2 câu thì sang chặng 2 sớm.
-   Chặng 2: ra câu sát trình độ ước tính. Bài 40 câu, 8 câu cuối: nếu đúng từ 75% trở lên thì thử câu khó hơn nửa bậc để phân biệt người giỏi.
-   Mức độ khó L chỉ đổi ở câu chẵn và mỗi lần tối đa nửa bậc (giảm thì được giảm ngay), không cao hơn câu khó nhất đã làm đúng quá 0,6 bậc, nên không có cú nhảy từ A1 lên B2.
-   Mô phỏng 250 bài mỗi trình độ: 25 câu combo x10 đạt A2 .53, B1 .66, B2 .63; 40 câu .59, .70, .73. */
-const MUC=new WeakMap();                                     // nhớ L theo từng bài, không ghi vào S.ans vì S.ans được lưu lại
+/* CÁCH RA CÂU (luật thầy Khánh, chiều 19/12)
+   - Khởi động (10 câu đầu, bài 40 câu là 12): bắt đầu dưới mức tự khai 1,5 bậc, cứ 2 câu đúng mới khó thêm 1/4 bậc, để giữ mạch tới combo x10.
+   - Đã có combo x10: mỗi câu đúng tiếp theo lên nửa bậc. Bài 40 câu lên 0,3 bậc, vì sau combo còn gần 30 câu chứ không phải 15.
+   - Sai 2 câu liên tiếp: xuống nửa bậc, sai tiếp thì xuống tiếp. Sai một câu thì giữ nguyên.
+   - Còn lại (hết khởi động mà chưa có combo x10): câu đúng kéo dần về trình độ ước tính, mỗi 2 câu tối đa nửa bậc, không cao hơn câu khó nhất đã làm đúng quá 0,6 bậc.
+   Mô phỏng 4.800 bài mỗi loại, luật cũ -> luật mới: đúng bậc 25 câu 69% -> 71%, 40 câu 76% -> 76%; bị sai 4 câu liền trở lên 18% -> 14% và 33% -> 18%; số em đạt combo x10 gần như không đổi (55% và 57%). */
 function mucKho(ans,start,N){
-  const W=N>=40?12:10;let m=MUC.get(ans);
-  if(!m||m.start!==start||m.N!==N||m.ids.length>ans.length||m.ids.some((x,k)=>x!==ans[k][0]+":"+ans[k][1]))m={start,N,ids:[],L:[start-1.5]};
-  for(let n=m.ids.length;n<ans.length;n++){m.ids.push(ans[n][0]+":"+ans[n][1])}
-  /* L[n] = mức độ khó khi ra câu thứ n+1, tính từ n câu đầu */
-  for(let n=m.done||0;n<=ans.length;n++){
-    const a=ans.slice(0,n),dung=a.filter(x=>LADUNG(x[1])).length,sai=n-dung,e=estimate(a,start-.3,1.2).t;
-    let t=n<W&&sai<2?Math.min(start-1.5+.25*Math.floor(dung/2),e-1.3):e+.05;
-    if(N>=40&&n>=N-8&&dung/n>=.75)t=e+.45;
-    const L0=n?m.L[n-1]:start-1.5;let L=L0;
-    if(n%2===0)L=Math.max(L0-.5,Math.min(L0+.5,t));else if(t<L0-.25)L=Math.max(L0-.5,t);
-    const hc=a.filter(x=>LADUNG(x[1])).map(x=>diff(BANK[x[0]]));if(hc.length)L=Math.min(L,Math.max(...hc)+.6);
-    m.L[n]=L}
-  m.done=ans.length;MUC.set(ans,m);return m.L[ans.length];
+  const dai=N>=40,W=dai?12:10,LEN=dai?.3:.5;let L=start-1.5,combo=0,sai=0,dung=0,kho=-9;
+  ans.forEach((x,k)=>{const n=k+1;
+    if(!LADUNG(x[1])){combo=0;if(++sai>=2)L-=.5;return}
+    combo++;dung++;sai=0;kho=Math.max(kho,diff(BANK[x[0]]));
+    if(combo>=10)L+=LEN;
+    else if(n%2===0){const e=estimate(ans.slice(0,n),start-.3,1.2).t,t=n<W&&n-dung<2?Math.min(start-1.5+.25*Math.floor(dung/2),e-1.3):e+.05;L=Math.max(L,Math.min(L+.5,t,kho+.6))}});
+  return Math.max(-.2,Math.min(5.9,L));
 }
 function nextItem(ans,start,active,seen,rnd=Math.random,N=typeof S!=="undefined"&&S&&S.total||25){
   const cnt=s=>ans.filter(a=>BANK[a[0]][0]===s).length;

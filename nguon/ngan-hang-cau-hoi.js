@@ -370,7 +370,7 @@ const BANK = [
 ["v",1,-.3,"Con số","gap","Two and three is ___.",["five","four","six","seven"]],
 ["r",1,-.4,"Đọc lời giới thiệu bản thân","q","How old is Lan?",["9","10","19","7"],"Hi! I'm Lan. I am nine. I have a dog. His name is Bo."],
 ["r",1,-.3,"Đọc giờ mở cửa","q","When does the shop close?",["At 5 o'clock","At 8 o'clock","At 3 o'clock","At 6 o'clock"],"Tom's shop opens at 8 o'clock and closes at 5 o'clock."],
-["r",1,-.4,"Đọc tin nhắn ngắn","q","Where is Hoa?",["At the park","At school","At home","At Minh's house"],"Mum, I'm at the park with Minh. Back at 6. Hoa"],
+["r",1,-.4,"Đọc tin nhắn ngắn","q","Where is Hoa?",["At the park","At school","At home","At Minh's house"],"Mum, I'm at the park with Minh. Back at 6.\nHoa"],
 ["r",1,-.4,"Đọc biển báo","q","What can't you do here?",["Swim","Eat","Walk","Sit"],"NO SWIMMING"],
 ["l",1,-.4,"Nghe tuổi","q","How old is Ben?",["10","12","20","2"],"M: Hi, I'm Ben. I'm ten years old."],
 ["l",1,-.4,"Nghe về màu sắc","q","What colour does she like?",["Blue","Red","Green","Black"],"W: My favourite colour is blue."],

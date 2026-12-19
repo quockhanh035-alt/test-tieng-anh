@@ -38,7 +38,7 @@ function result(r,g,tu){
  const hang=(e,t)=>`<li class="cho"><span class="e">${e}</span><b>${t}</b></li>`,the=(lop,e,t,ds)=>ds?`<section class="card ${lop} cho"><h2><span class="e">${e}</span>${t}</h2><ul class="ds">${ds}</ul></section>`:"";
  $("#res").innerHTML=`<section class="trg" id="r1"><div class="top"><div class="brand">Thầy Khánh IELTS</div></div><h1 class="an">Kết quả của ${esc(r.name)}</h1><div class="bw"></div><div class="cards">
  <section class="card cho">${skillRows(g)}</section>
- <div class="st"><div class="cho">Đúng<b>0</b></div><div class="cho">Combo<b>x0</b></div><div class="cho">Thời gian<b>0:00</b></div></div>
+ <div class="st cho"><div class="cho">Đúng<b>0</b></div><div class="cho">Combo<b>x0</b></div><div class="cho">Thời gian<b>0:00</b></div></div>
  ${noL?`<p class="note cho">Chưa làm phần nghe.</p>`:""}</div>
  <div class="chan cho"><button class="btn wide vangn" id="t2">Xem báo cáo chi tiết</button></div></section>
  <section class="trg" id="r2" hidden><div class="top">${VE}<h1 class="an">Thang đo trình độ</h1></div>
@@ -119,7 +119,7 @@ function reveal(r,g,ok,n,best,sec,tu){const lv=$("#r1 .lvl"),box=[...document.qu
   1(){lv.textContent=LV[0];sk.forEach(e=>e.style.width="0");const buoc=k=>{if(!con(1)||xongTr[1])return;if(k>g.lv){rb.classList.add("ok");confetti();keu("ketqua");rung([30,50,30,50,90]);no(lv,.5,46,{v:240,T:760,c:PAL[1],s:13});return cho(1300,tiep)}
     lv.textContent=LV[k];lv.style.setProperty("--lc",LC[k]);lv.classList.remove("pp");void lv.offsetWidth;lv.classList.add("pp");if(k)no(lv,.5,8+k*3,{v:90+k*16,T:520,c:PAL[1],s:10});kt(1,"bac",k);cho(k===g.lv?420:330,()=>buoc(k+1))};
    sk.forEach((e,i)=>hang.push(xong=>{if(!i)hien($("#r1 .card"));cho(i?0:160,()=>{if(xongTr[1])return;e.style.width=wd[i];cho(420,()=>{kt(1,"cap",i+1);xong(300)})})}));
-   box.forEach((e,i)=>hang.push(xong=>{const b=e.querySelector("b");e.classList.remove("cho");e.classList.add("run");anim(480,v=>b.textContent=say[i](v),()=>{e.classList.remove("run");e.classList.add("fin");if(xongTr[1])return;no(e,.5,16,{v:90,T:520,c:PAL[i===0?1:i===1?2:0]});kt(1,"cap",i+1);xong(340)})}));
+   box.forEach((e,i)=>hang.push(xong=>{const b=e.querySelector("b");if(!i)hien(e.parentNode);e.classList.remove("cho");e.classList.add("run");anim(480,v=>b.textContent=say[i](v),()=>{e.classList.remove("run");e.classList.add("fin");if(xongTr[1])return;no(e,.5,16,{v:90,T:520,c:PAL[i===0?1:i===1?2:0]});kt(1,"cap",i+1);xong(340)})}));
    hang.push(xong=>{hien($("#r1 .note"));xong(200)});hang.push(xong=>{het(1);kt(1,"vao");xong(0)});cho(350,()=>buoc(0))},
   2(){chon(r.thi,xongTr[2]);xongTr[2]=true},
   /* màn 3: tự chạy từ trên xuống, chậm vừa đủ đọc, nhân vật nhảy tới từng ý và trang tự kéo theo. Khóa cuộn tới khi chạy xong, rồi nút mới hiện. */

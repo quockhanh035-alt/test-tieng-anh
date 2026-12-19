@@ -14,7 +14,7 @@ const THANGDO=(()=>{
  const lap=(L)=>L.map(([x,y,r],i)=>`<path class="lap" style="animation-delay:${(i*.37).toFixed(2)}s" d="M${x} ${y-r}Q${x} ${y} ${x+r} ${y}Q${x} ${y} ${x} ${y+r}Q${x} ${y} ${x-r} ${y}Q${x} ${y} ${x} ${y-r}z" fill="#fff"/>`).join("");
  /* IELTS: đồng hồ 240 độ. Từ 0 đến 4 chỉ chia số nguyên và chiếm ít chỗ; từ 4 đến 9 chia từng nửa điểm như thang điểm thật. */
  const IS=[[0,1],[1,2],[2,3],[3,4],...[...Array(10).keys()].map(k=>[4+k/2,4.5+k/2])],
-  IF=b=>b<=4?b/4*.22:.22+(b-4)/5*.78,IR=()=>CK<330?84:114,IC=()=>CK<330?146:178,go=(b,r)=>{const a=(210-IF(b)*240)*Math.PI/180;return[160+r*Math.cos(a),IC()-r*Math.sin(a)]},
+  IF=b=>b<=4?b/4*.22:.22+(b-4)/5*.78,IV=()=>Math.min(1,CK/388),IR=()=>CK<330?84:114*IV(),IC=()=>CK<330?146:178*IV(),/* IV: khung cao từ 330 đến 388 thì thu nhỏ đều, để số điểm không bị cắt ở đáy */go=(b,r)=>{const a=(210-IF(b)*240)*Math.PI/180;return[160+r*Math.cos(a),IC()-r*Math.sin(a)]},
   cung=(a,b,r,ho=0)=>{const A=go(a,r),B=go(b,r),d=1.5*ho;return`M${A.map(v=>v.toFixed(1)).join(" ")}A${r} ${r} 0 ${(IF(b)-IF(a))*240>180?1:0} 1 ${B.map(v=>v.toFixed(1)).join(" ")}`};
  /* TOEIC: tháp điểm 10 đến 990, năm tầng theo màu chứng chỉ TOEIC */
  const KT=[[10,115],[120,220],[225,545],[550,780],[785,940],[945,990]],TT=[[10,"#FF9F45"],[220,"#F7B884"],[470,"#4FE08C"],[730,"#5CC8FF"],[860,"#FFD93D"],[990]],ty=s=>CK-14-(s-10)/980*(CK-44),giua=k=>(KT[k][0]+KT[k][1])/2;
@@ -36,7 +36,7 @@ const THANGDO=(()=>{
    o+=`<path d="${cung(.08,8.92,R+w/2-5)}" fill="none" stroke="#fff" stroke-opacity=".28" stroke-width="4" stroke-linecap="round"/>`;
    for(let k=0;k<=9;k+=k<4?1:.5){const n=k%1===0,p=go(k,R-w/2-(R>100?17:14)),tr=Math.abs(k-d)<.01;o+=chu(p[0].toFixed(1),(p[1]+(n?5.5:4)).toFixed(1),n?k:k.toFixed(1),(n?(R>100?17:14):(R>100?11.5:9.5))*(tr?1.25:1),`text-anchor="middle" fill="${tr?"#FFE27A":"#fff"}" ${n||tr?"":'opacity=".9"'}`)}
    const L=R-(R>100?56:44);o+=`<g class="kim" style="transform-origin:160px ${y}px"><path d="M${160-7} ${y}L160 ${y-L}L${160+7} ${y}z" fill="#4A0210" opacity=".35" transform="translate(3,5)"/><path d="M153 ${y}L160 ${y-L}L167 ${y}z" fill="url(#vang)"/></g><circle cx="160" cy="${y+3}" r="17" fill="#4A0210" opacity=".4"/><circle cx="160" cy="${y}" r="16" fill="url(#vang)"/><circle cx="160" cy="${y}" r="7" fill="#B00C2A"/>`;
-   const v=d.toFixed(1),z=nho?58:86,day=CK-8-z*.27,vy=Math.max(y+R*.5+(nho?30:44)+z,day),ny=vy-z*.86-(nho?7:12);
+   const v=d.toFixed(1),z=nho?58:86*IV(),day=CK-8-z*.27,vy=Math.max(y+R*.5+(nho?30:44*IV())+z,day),ny=vy-z*.86-(nho?7:12);
    return o+`<g class="gia">${chu(160,ny.toFixed(1),"IELTS ước tính",nho?14:18,'text-anchor="middle" fill="#fff" font-weight="700"')}${so3(160,+vy.toFixed(1),v,z,"#FFD23F","middle","#FFF7D6","#A8480C")}${lap([[84,vy-z*.6,11],[238,vy-z*.75,9],[66,vy-z*.05,7],[256,vy-z*.1,10]])}</g>`},
   goc:g=>IF(diemIELTS(g))*240-120,
   buoc:g=>{const d=diemIELTS(g),r=IR()+(IR()>100?19:16),B=IS.filter(x=>x[1]<d-.01).map(x=>(x[0]+x[1])/2).concat(d);return(B.length<2?[d/2,d]:B).map(v=>go(v,r))}},
@@ -49,7 +49,7 @@ const THANGDO=(()=>{
  APTIS:{nen:["#6C35D0","#23085A"],nut:"#5B2BB5",chu:"#fff",day:"#23085A",
   ve:g=>{let o="";QUYDOI.APTIS.forEach((l,k)=>o+=`<path d="M40 ${ay(k)}H310" stroke="#fff" stroke-opacity="${k===g.lv?.75:.2}" stroke-width="${k===g.lv?2.5:1.5}" ${k===g.lv?'stroke-dasharray="2 7" stroke-linecap="round"':""}/>`+chu(32,ay(k)+5,l,14,`text-anchor="end" fill="${k===g.lv?"#FFE27A":"#fff"}"`));
    SKILLS.forEach((s,i)=>{const x=50+i*66,q=g.skills[s],h=Math.max(8,(q?q.lv:0)*ab()+6);o+=`<g data-b="${i}"><g class="dang0"><rect x="${x}" y="${CK-38-h}" width="48" height="${h}" rx="10" fill="${AM[i]}"/><rect x="${x}" y="${CK-38-h}" width="48" height="${h}" rx="10" fill="url(#bong)"/></g></g>`+chu(x+24,CK-16,SN[s],12.5,'text-anchor="middle" fill="#fff"')});
-   return o+`<g class="gia">${chu(16,30,"APTIS ước tính",14,'fill="#fff" font-weight="600"')}${so3(304,41,QUYDOI.APTIS[g.lv],40,"#FFD23F","end","#FFF7D6","#A8480C")}</g>`},
+   return o+`<g class="gia">${chu(16,30,"APTIS ước tính",14,'fill="#fff" font-weight="600"')}${so3(134,39,QUYDOI.APTIS[g.lv],38,"#FFD23F","start","#FFF7D6","#A8480C")}</g>`},
   buoc:g=>SKILLS.map((s,i)=>[74+i*66,CK-38-Math.max(8,(g.skills[s]?g.skills[s].lv:0)*ab()+6)])},
  VSTEP:{nen:["#FFD94A","#F49A00"],nut:"#FFC21A",chu:"#7A0A0F",day:"#C77800",
   ve:g=>{const DV=dv();let o=`<path d="${uon(DV)}" fill="none" stroke="#8A3B00" stroke-opacity=".28" stroke-width="22" stroke-linecap="round"/><path d="${uon(DV)}" fill="none" stroke="#fff" stroke-width="3" stroke-dasharray="1 11" stroke-linecap="round"/>`;
