@@ -62,12 +62,13 @@ const GIOT=(()=>{
    "web": máy tạo tiếng ngay lúc cần, qua Web Audio (Android, máy tính).
    "the": tính sẵn thành đoạn tiếng rồi phát bằng 5 thẻ audio thay phiên (iPhone, iPad). Web Audio trên Safari có lúc câm mà vẫn báo đang chạy, thầy Khánh gặp ngày 20/12.
    Đường "the" hỏng thì tự quay về "web". */
+let treo=0;   // thẻ audio nhận lệnh mà không chạy mấy lần liền; từ 2 lần thì hiệu ứng chuyển hẳn sang Web Audio
 let huBat=store.get("kb_hu2",true)!==false,huRa=null,huDen=0;   // huDen: lúc đuôi vang gần nhất tắt hẳn
 /* đang đọc câu nghe thì im lặng hoàn toàn */
 const dangDoc=()=>!!document.querySelector(".spk.play");
 /* đầu ra chung: chặn đỉnh cho khỏi rè */
 const raHu=c=>{const g=c.createGain(),e=c.createDynamicsCompressor();e.threshold.value=-4;e.ratio.value=12;e.attack.value=.002;e.release.value=.12;g.connect(e).connect(c.destination);return g};
-function keu(luc,n){if(!huBat||document.hidden||dangDoc())return;(duong==="the"?keuThe:keuWeb)(luc,n)}
+function keu(luc,n){if(!huBat||document.hidden||dangDoc())return;(duong==="the"&&treo<2?keuThe:keuWeb)(luc,n)}
 function keuWeb(luc,n){try{wake();const c=ac,t=Date.now(),f=()=>{
   if(!huRa||huRa.context!==c)huRa=raHu(c);
   GIOT(c,huRa,luc,c.currentTime+.005,n);huDen=Math.max(huDen,t+(luc==="moc"||luc==="ketqua"?3200:700))};
@@ -90,7 +91,8 @@ const layKenh=()=>KENH.reduce((a,b)=>ranh(a)===ranh(b)?(b.lan<a.lan?b:a):ranh(a)
 function keuThe(luc,n){const t=Date.now(),k=tenHu(luc,n),ganh=()=>{if(Date.now()-t<400&&!dangDoc())keuWeb(luc,n)},f=()=>{
   const e=KENH.find(e=>e.k===k&&ranh(e))||layKenh();e.lan=t;
   try{if(e.k!==k){e.k=k;e.a.src=sanHu[k]}else if(e.a.currentTime)e.a.currentTime=0;
-   const p=e.a.play();if(p&&p.catch)p.catch(x=>{if(x.name!=="AbortError"){e.k="";e.mo=false;ganh()}})}catch(x){e.k="";ganh()}};
+   const p=e.a.play();if(p&&p.catch)p.catch(x=>{if(x.name!=="AbortError"){e.k="";e.mo=false;ganh()}});
+   setTimeout(()=>{if(e.lan===t&&!document.hidden){if(!e.a.paused&&!e.a.currentTime)treo++;else if(e.a.currentTime)treo=0}},900)}catch(x){e.k="";ganh()}};
  if(sanHu[k])f();else taoHu(luc,n).then(()=>{if(Date.now()-t<400&&huBat&&!dangDoc()&&!document.hidden)f()},ganh)}
 /* gọi trước cho tiếng sắp cần: tính sẵn và nạp vào một thẻ rảnh, lúc chạm là kêu ngay */
 function napHu(luc,n){if(duong!=="the"||!huBat)return;const k=tenHu(luc,n);taoHu(luc,n).then(()=>{if(KENH.some(e=>e.k===k))return;const e=layKenh();if(e.mo&&ranh(e)){e.k=k;e.lan=Date.now();e.a.src=sanHu[k]}}).catch(()=>{})}

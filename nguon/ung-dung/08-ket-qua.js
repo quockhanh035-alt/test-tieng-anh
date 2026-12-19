@@ -20,8 +20,8 @@ function unpack(code){if(!/^KB3-/.test(code))return unpackCu(code);
   const A=[];for(let k=n,i=BANK.length-1;k>0;k--){while(i>=0&&toHop(i,k)>N)i--;if(i<0)return null;N-=toHop(i,k);A.unshift([i,C[k-1]]);i--}
   if(!n||N!==BigInt(0)||soat(v,A,[combo,phut,ngay>>8,ngay&255])!==ks)return null;
   return {cu:v<BANTHANG,date:NGAY0+ngay*864e5+432e5,ms:phut*6e4,combo,ans:A,name:""}}catch(e){return null}}
-/* tên học sinh đứng ngay trước bậc trong tin nhắn: "Lan Anh: B1, IELTS ước tính 4.5" */
-const tenTrongTin=(tin,code)=>{const m=tin.slice(0,tin.indexOf(code)).match(/^.+(?=: (?:A0|A1|A2|B1|B2|C1)\b)/gm);return m?m[m.length-1].trim():""};
+/* tên học sinh đứng ngay trước bậc, chỉ tìm trong tin của chính mã đó (từ sau mã trước): "Lan Anh: B1, IELTS ước tính 4.5" */
+const tenTrongTin=(tin,code)=>{const m=tin.slice(0,tin.indexOf(code)).split(/KB[123]-[\w-]+/).pop().match(/^.+(?=: (?:A0|A1|A2|B1|B2|C1)\b)/gm);return m?m[m.length-1].trim():""};
 /* mã cũ KB1, KB2 */
 function packCu(r){const nb=new TextEncoder().encode(r.name),m=Math.floor(r.date/6e4),sec=Math.min(65535,Math.round(r.ms/1000));
  const b=[4,m>>>24&255,m>>>16&255,m>>>8&255,m&255,sec>>8,sec&255,r.ans.length];r.ans.forEach(([i,c])=>{const v=i<<3|c;b.push(v>>8,v&255)});b.push(...nb);const h=sum(b);

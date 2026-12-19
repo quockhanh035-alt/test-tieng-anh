@@ -1211,12 +1211,13 @@ const GIOT=(()=>{
    "web": máy tạo tiếng ngay lúc cần, qua Web Audio (Android, máy tính).
    "the": tính sẵn thành đoạn tiếng rồi phát bằng 5 thẻ audio thay phiên (iPhone, iPad). Web Audio trên Safari có lúc câm mà vẫn báo đang chạy, thầy Khánh gặp ngày 20/12.
    Đường "the" hỏng thì tự quay về "web". */
+let treo=0;   // thẻ audio nhận lệnh mà không chạy mấy lần liền; từ 2 lần thì hiệu ứng chuyển hẳn sang Web Audio
 let huBat=store.get("kb_hu2",true)!==false,huRa=null,huDen=0;   // huDen: lúc đuôi vang gần nhất tắt hẳn
 /* đang đọc câu nghe thì im lặng hoàn toàn */
 const dangDoc=()=>!!document.querySelector(".spk.play");
 /* đầu ra chung: chặn đỉnh cho khỏi rè */
 const raHu=c=>{const g=c.createGain(),e=c.createDynamicsCompressor();e.threshold.value=-4;e.ratio.value=12;e.attack.value=.002;e.release.value=.12;g.connect(e).connect(c.destination);return g};
-function keu(luc,n){if(!huBat||document.hidden||dangDoc())return;(duong==="the"?keuThe:keuWeb)(luc,n)}
+function keu(luc,n){if(!huBat||document.hidden||dangDoc())return;(duong==="the"&&treo<2?keuThe:keuWeb)(luc,n)}
 function keuWeb(luc,n){try{wake();const c=ac,t=Date.now(),f=()=>{
   if(!huRa||huRa.context!==c)huRa=raHu(c);
   GIOT(c,huRa,luc,c.currentTime+.005,n);huDen=Math.max(huDen,t+(luc==="moc"||luc==="ketqua"?3200:700))};
@@ -1239,7 +1240,8 @@ const layKenh=()=>KENH.reduce((a,b)=>ranh(a)===ranh(b)?(b.lan<a.lan?b:a):ranh(a)
 function keuThe(luc,n){const t=Date.now(),k=tenHu(luc,n),ganh=()=>{if(Date.now()-t<400&&!dangDoc())keuWeb(luc,n)},f=()=>{
   const e=KENH.find(e=>e.k===k&&ranh(e))||layKenh();e.lan=t;
   try{if(e.k!==k){e.k=k;e.a.src=sanHu[k]}else if(e.a.currentTime)e.a.currentTime=0;
-   const p=e.a.play();if(p&&p.catch)p.catch(x=>{if(x.name!=="AbortError"){e.k="";e.mo=false;ganh()}})}catch(x){e.k="";ganh()}};
+   const p=e.a.play();if(p&&p.catch)p.catch(x=>{if(x.name!=="AbortError"){e.k="";e.mo=false;ganh()}});
+   setTimeout(()=>{if(e.lan===t&&!document.hidden){if(!e.a.paused&&!e.a.currentTime)treo++;else if(e.a.currentTime)treo=0}},900)}catch(x){e.k="";ganh()}};
  if(sanHu[k])f();else taoHu(luc,n).then(()=>{if(Date.now()-t<400&&huBat&&!dangDoc()&&!document.hidden)f()},ganh)}
 /* gọi trước cho tiếng sắp cần: tính sẵn và nạp vào một thẻ rảnh, lúc chạm là kêu ngay */
 function napHu(luc,n){if(duong!=="the"||!huBat)return;const k=tenHu(luc,n);taoHu(luc,n).then(()=>{if(KENH.some(e=>e.k===k))return;const e=layKenh();if(e.mo&&ranh(e)){e.k=k;e.lan=Date.now();e.a.src=sanHu[k]}}).catch(()=>{})}
@@ -1621,8 +1623,8 @@ function unpack(code){if(!/^KB3-/.test(code))return unpackCu(code);
   const A=[];for(let k=n,i=BANK.length-1;k>0;k--){while(i>=0&&toHop(i,k)>N)i--;if(i<0)return null;N-=toHop(i,k);A.unshift([i,C[k-1]]);i--}
   if(!n||N!==BigInt(0)||soat(v,A,[combo,phut,ngay>>8,ngay&255])!==ks)return null;
   return {cu:v<BANTHANG,date:NGAY0+ngay*864e5+432e5,ms:phut*6e4,combo,ans:A,name:""}}catch(e){return null}}
-/* tên học sinh đứng ngay trước bậc trong tin nhắn: "Lan Anh: B1, IELTS ước tính 4.5" */
-const tenTrongTin=(tin,code)=>{const m=tin.slice(0,tin.indexOf(code)).match(/^.+(?=: (?:A0|A1|A2|B1|B2|C1)\b)/gm);return m?m[m.length-1].trim():""};
+/* tên học sinh đứng ngay trước bậc, chỉ tìm trong tin của chính mã đó (từ sau mã trước): "Lan Anh: B1, IELTS ước tính 4.5" */
+const tenTrongTin=(tin,code)=>{const m=tin.slice(0,tin.indexOf(code)).split(/KB[123]-[\w-]+/).pop().match(/^.+(?=: (?:A0|A1|A2|B1|B2|C1)\b)/gm);return m?m[m.length-1].trim():""};
 /* mã cũ KB1, KB2 */
 function packCu(r){const nb=new TextEncoder().encode(r.name),m=Math.floor(r.date/6e4),sec=Math.min(65535,Math.round(r.ms/1000));
  const b=[4,m>>>24&255,m>>>16&255,m>>>8&255,m&255,sec>>8,sec&255,r.ans.length];r.ans.forEach(([i,c])=>{const v=i<<3|c;b.push(v>>8,v&255)});b.push(...nb);const h=sum(b);
