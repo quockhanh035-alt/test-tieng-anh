@@ -127,4 +127,6 @@ Thoáng, ít chữ, ít màu: xanh aqua #85CED1, xanh đậm #0B3338, vàng #FFD
 - "Bạn làm tốt" (`tags`) chỉ khen chủ đề làm đúng hết và không quá nửa bậc trên sức. `luong.py` kiểm tra bằng 200 bài giả.
 - Đừng đặt lớp `c0` đến `c4` cho hình vẽ: trùng với lớp có sẵn, từng làm mất chân của bảng.
 - Trang kết quả trên máy thấp (dưới 700px): luật riêng nằm CUỐI `giao-dien.css`, đặt lên trên thì bị đè.
+- Máy nóng, giật: thầy KHÔNG muốn cắt bớt hiệu ứng, phải làm cho nhẹ. Hiệu ứng chạy mãi chỉ được dịch, xoay, phóng to, đổi độ trong, trên một miếng riêng. Không làm chuyển động cho phần bên trong SVG, bóng đổ, nền, màu. Muốn quầng sáng thở thì chồng một lớp bóng đứng yên rồi đổi độ trong (`.quang`, `.lq`). Thang đo dùng `tachLop()`, bảng nhảy dùng `tachMat()`, tia nắng là ảnh vẽ sẵn (`tiaAnh`). Sửa xong chạy `kiem-tra/nhe-may.py`: mọi màn phải gần 0 lần vẽ lại mỗi giây.
+- Glow cột CEFR: thầy thích quầng mềm của bản đầu (`.quang`), không dùng viền trắng dày.
 - Đừng đưa số câu cho giám khảo: ngân hàng xếp theo bậc nên nhìn số là đoán được bậc.

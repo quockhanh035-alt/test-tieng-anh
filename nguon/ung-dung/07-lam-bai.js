@@ -46,8 +46,8 @@ function render(){phase="ask";const q=BANK[cur.i],[s,,,,k,stem,op,body]=q,w=$("#
  (CHOICE[k]?choiceQ:k==="err"?errQ:k==="mat"?matQ:k==="drag"?dragQ:ordQ)(q,w,work);
  work.classList.remove("in2");void work.offsetWidth;work.classList.add("in2");
  head();fitWork()}
-function head(){const n=Math.min(N(),S.ans.length+(phase==="ask"?1:0));$(".bar>i").style.width=(n/N()*100)+"%";$(".bar").setAttribute("aria-valuenow",n);$(".bar").setAttribute("aria-valuemax",N());$(".num").textContent=n+"/"+N();
- const s=S.st||0,c=$(".cb");if(s>1)c.innerHTML=`<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13 1L4 14h6l-1 9 10-13h-7z" fill="currentColor"/></svg>Combo x${s}`;c.classList.toggle("on",s>1);c.dataset.t=$(".bar").dataset.t=TIER(s);c.dataset.n=$(".bar").dataset.n=Math.min(s,4)}
+function head(){const n=Math.min(N(),S.ans.length+(phase==="ask"?1:0));$(".bar>i").style.width=$(".saot").style.width=(n/N()*100)+"%";$(".bar").setAttribute("aria-valuenow",n);$(".bar").setAttribute("aria-valuemax",N());$(".num").textContent=n+"/"+N();
+ const s=S.st||0,c=$(".cb");if(s>1)c.innerHTML=`<i class="lq"></i><i class="ls"></i><span class="ch"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13 1L4 14h6l-1 9 10-13h-7z" fill="currentColor"/></svg></span>Combo x${s}`;c.classList.toggle("on",s>1);c.dataset.t=$(".bar").dataset.t=TIER(s);c.dataset.n=$(".bar").dataset.n=Math.min(s,4)}
 /* KHÔNG CUỘN: mọi thứ phải vừa một màn hình. Thiếu chỗ thì lần lượt: ẩn đáp án thừa (sau khi chấm), giảm cỡ ô. */
 function fitWork(){if($("#quiz").hidden||phase==="intro")return;const w=$("#work"),f=$(".foot"),L=()=>[...w.children].filter(e=>e.offsetHeight),done=phase==="done";
  const room=()=>f.getBoundingClientRect().top-w.getBoundingClientRect().top-(LAY==="c"?14:0)-8,need=()=>{const l=L();return l.length?l[l.length-1].offsetTop+l[l.length-1].offsetHeight-l[0].offsetTop:0};

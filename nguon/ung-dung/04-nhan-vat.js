@@ -40,7 +40,7 @@ function lay(w,P,lh,wt,extra,res){const e=w.querySelector(".in"),box=e.querySele
 const words=s=>s.split("\n").map(p=>p.split(" ").filter(Boolean).map(t=>[esc(t),undefined,t]));
 /* Câu có chỗ trống: ô trống rộng bằng từ dài nhất, nên chọn từ nào câu cũng đứng yên. */
 function gapWords(stem,opts,pad){const wd=Math.max(2.6,...opts.map(o=>em(o,800)))+pad;let n=0;return[stem.replace(/___/g," ___").split(" ").filter(Boolean).map(t=>{if(!t.startsWith("___"))return[esc(t),undefined,t];const r=t.slice(3);return[`<span class="slot" data-live data-s="${n++}" style="width:${wd.toFixed(2)}em"></span>${esc(r)}`,wd+.24+em(r)]})]}
-function mood(w,m,a){w.querySelector(".face").innerHTML=FACE[m];w.querySelector(".bd").dataset.a=a}
+function mood(w,m,a){w.querySelectorAll(".mieng").forEach(e=>e.remove());w.querySelector(".face").innerHTML=FACE[m];w.querySelector(".bd").dataset.a=a}
 function fit(w){if(w._lay)return w._lay();const e=w.querySelector(".in");if(!e||!e.clientHeight)return;const [big,small]=e.dataset.f.split(",").map(Number);let f=innerWidth>=700?big:small;e.style.fontSize=f+"px";
  while((e.scrollHeight>e.clientHeight+1||e.scrollWidth>e.clientWidth+1)&&f>11){f-=.5;e.style.fontSize=f+"px"}}
 const fitAll=()=>document.querySelectorAll("main:not([hidden]) .bw").forEach(fit);
