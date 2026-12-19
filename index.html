@@ -1003,15 +1003,35 @@ function grade(ans){
   let near=null;e.pl.forEach((p,k)=>{if(k!==lv&&p>=.25&&(near===null||p>e.pl[near]))near=k});
   return {t,lv,near,skills};
 }
-function nextItem(ans,start,active,seen,rnd=Math.random){
+/* CÁCH RA CÂU (thầy Khánh duyệt 19/12): ưu tiên giữ mạch đúng để học sinh có combo x10.
+   Chặng 1 (10 câu đầu, bài 40 câu là 12): bắt đầu dưới mức tự khai 1,5 bậc, cứ 2 câu đúng mới khó thêm 1/4 bậc, luôn dễ hơn trình độ ước tính 1,3 bậc; sai 2 câu thì sang chặng 2 sớm.
+   Chặng 2: ra câu sát trình độ ước tính. Bài 40 câu, 8 câu cuối: nếu đúng từ 75% trở lên thì thử câu khó hơn nửa bậc để phân biệt người giỏi.
+   Mức độ khó L chỉ đổi ở câu chẵn và mỗi lần tối đa nửa bậc (giảm thì được giảm ngay), không cao hơn câu khó nhất đã làm đúng quá 0,6 bậc, nên không có cú nhảy từ A1 lên B2.
+   Mô phỏng 250 bài mỗi trình độ: 25 câu combo x10 đạt A2 .53, B1 .66, B2 .63; 40 câu .59, .70, .73. */
+const MUC=new WeakMap();                                     // nhớ L theo từng bài, không ghi vào S.ans vì S.ans được lưu lại
+function mucKho(ans,start,N){
+  const W=N>=40?12:10;let m=MUC.get(ans);
+  if(!m||m.start!==start||m.N!==N||m.ids.length>ans.length||m.ids.some((x,k)=>x!==ans[k][0]+":"+ans[k][1]))m={start,N,ids:[],L:[start-1.5]};
+  for(let n=m.ids.length;n<ans.length;n++){m.ids.push(ans[n][0]+":"+ans[n][1])}
+  /* L[n] = mức độ khó khi ra câu thứ n+1, tính từ n câu đầu */
+  for(let n=m.done||0;n<=ans.length;n++){
+    const a=ans.slice(0,n),dung=a.filter(x=>LADUNG(x[1])).length,sai=n-dung,e=estimate(a,start-.3,1.2).t;
+    let t=n<W&&sai<2?Math.min(start-1.5+.25*Math.floor(dung/2),e-1.3):e+.05;
+    if(N>=40&&n>=N-8&&dung/n>=.75)t=e+.45;
+    const L0=n?m.L[n-1]:start-1.5;let L=L0;
+    if(n%2===0)L=Math.max(L0-.5,Math.min(L0+.5,t));else if(t<L0-.25)L=Math.max(L0-.5,t);
+    const hc=a.filter(x=>LADUNG(x[1])).map(x=>diff(BANK[x[0]]));if(hc.length)L=Math.min(L,Math.max(...hc)+.6);
+    m.L[n]=L}
+  m.done=ans.length;MUC.set(ans,m);return m.L[ans.length];
+}
+function nextItem(ans,start,active,seen,rnd=Math.random,N=typeof S!=="undefined"&&S&&S.total||25){
   const cnt=s=>ans.filter(a=>BANK[a[0]][0]===s).length;
   const sk=active.reduce((a,b)=>cnt(b)<cnt(a)?b:a);
-  /* mức tự khai chỉ là gợi ý yếu (2): làm đúng thì độ khó leo nhanh, mỗi câu cao hơn câu khó nhất đã gặp tối đa 1,1 bậc. Trước đây để 1,1 nên người giỏi chọn "Mới bắt đầu" phải qua gần 20 câu dễ. */
-  const t=Math.min(estimate(ans,start,2).t+.1,ans.length?Math.max(...ans.map(a=>diff(BANK[a[0]])))+1.1:start+.1), used=new Set(ans.map(a=>a[0])), use={};
+  const L=mucKho(ans,start,N), used=new Set(ans.map(a=>a[0])), use={};
   ans.forEach(([i])=>{const q=BANK[i];if(q[0]===sk)use[q[4]]=(use[q[4]]||0)+1});
   const last=ans.length?BANK[ans[ans.length-1][0]][4]:"";                        // đổi dạng bài cho đỡ nhàm
-  const c=BANK.map((q,i)=>i).filter(i=>BANK[i][0]===sk&&!used.has(i)).map(i=>{const q=BANK[i];
-    return [Math.abs(diff(q)-t)+(seen.has(i)?.9:0)+.28*(use[q[4]]||0)+(q[4]===last?.2:0)+rnd()*.25,i]}).sort((a,b)=>a[0]-b[0]);
+  const c=BANK.map((q,i)=>i).filter(i=>BANK[i][0]===sk&&!used.has(i)).map(i=>{const q=BANK[i],dd=diff(q)-L;   // khó hơn L bị phạt gấp đôi: thà dễ hơn một chút
+    return [(dd>0?dd*2:-dd)+(seen.has(i)?.9:0)+.28*(use[q[4]]||0)+(q[4]===last?.2:0)+rnd()*.2,i]}).sort((a,b)=>a[0]-b[0]);
   return c[0][1];
 }
 
@@ -1317,7 +1337,7 @@ function begin(){stopAudio();if(S.active.includes("l"))preload(S.start);const z=
   w.querySelector(".pap").animate([{opacity:0},{opacity:0,offset:.3},{opacity:1}],{duration:480});setTimeout(()=>z.classList.remove("enter"),900)};
  const DEM=[["Ready","hi","one",750],["3","hi","up",560],["2","hi","dn",560],["1","hi","up",560],["Start!","win","up",680,1]];
  (function buoc(k){if(end)return;if(k===DEM.length)return fin();const [t,m,a,ms,vang]=DEM[k];say(t,m,a,vang);if(k)keu(vang?"vao":"muc");if(vang)w.classList.add("ok");T=setTimeout(()=>buoc(k+1),ms)})(0);setTimeout(()=>z.addEventListener("pointerdown",fin),300)}
-function draw(){const i=nextItem(S.ans,S.start,S.active,seenOf(S.name)),q=BANK[i],k=q[4],o=q[6];let p;
+function draw(){const i=nextItem(S.ans,S.start,S.active,seenOf(S.name),Math.random,N()),q=BANK[i],k=q[4],o=q[6];let p;
  if(CHOICE[k]){p=shuf(4);const nv=o.map(x=>/^[£$]?\d+([:.]\d+)?$/.test(x)?+x.replace(/[£$]/,"").replace(":","."):NaN);if(nv.every(x=>!isNaN(x)))p.sort((a,b)=>nv[a]-nv[b])}   // đáp án là số: xếp tăng dần
  else if(k==="mat")p=ghep();
  else if(k!=="err"){const n=o[0].length;do p=shuf(n+o[1].length);while(n>2&&p.filter(x=>x<n).every((x,j)=>x===j))}

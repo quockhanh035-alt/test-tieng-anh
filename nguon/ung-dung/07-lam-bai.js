@@ -28,7 +28,7 @@ function begin(){stopAudio();if(S.active.includes("l"))preload(S.start);const z=
   w.querySelector(".pap").animate([{opacity:0},{opacity:0,offset:.3},{opacity:1}],{duration:480});setTimeout(()=>z.classList.remove("enter"),900)};
  const DEM=[["Ready","hi","one",750],["3","hi","up",560],["2","hi","dn",560],["1","hi","up",560],["Start!","win","up",680,1]];
  (function buoc(k){if(end)return;if(k===DEM.length)return fin();const [t,m,a,ms,vang]=DEM[k];say(t,m,a,vang);if(k)keu(vang?"vao":"muc");if(vang)w.classList.add("ok");T=setTimeout(()=>buoc(k+1),ms)})(0);setTimeout(()=>z.addEventListener("pointerdown",fin),300)}
-function draw(){const i=nextItem(S.ans,S.start,S.active,seenOf(S.name)),q=BANK[i],k=q[4],o=q[6];let p;
+function draw(){const i=nextItem(S.ans,S.start,S.active,seenOf(S.name),Math.random,N()),q=BANK[i],k=q[4],o=q[6];let p;
  if(CHOICE[k]){p=shuf(4);const nv=o.map(x=>/^[£$]?\d+([:.]\d+)?$/.test(x)?+x.replace(/[£$]/,"").replace(":","."):NaN);if(nv.every(x=>!isNaN(x)))p.sort((a,b)=>nv[a]-nv[b])}   // đáp án là số: xếp tăng dần
  else if(k==="mat")p=ghep();
  else if(k!=="err"){const n=o[0].length;do p=shuf(n+o[1].length);while(n>2&&p.filter(x=>x<n).every((x,j)=>x===j))}
