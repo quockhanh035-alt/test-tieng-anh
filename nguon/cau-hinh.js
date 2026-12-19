@@ -19,5 +19,5 @@ let ZALO="https://zaloapp.com/qr/p/i3e5k0rysjs7";
 /* Link của bài test, dùng cho nút Chia sẻ và mã QR. */
 const SITE_URL="/*URL*/";
 /* Lời thách đấu gửi bạn bè: {ten}, {dung} (số câu đúng), {combo} tự điền. */
-const LOIMOI="{ten} đúng {dung} câu, combo x{combo} ở bài test tiếng Anh của thầy Khánh. Bạn làm hơn được không? 🔥";
+const LOIMOI="{ten} đúng {dung} câu, combo x{combo} ở bài test tiếng Anh này. Bạn làm hơn được không? 🔥";
 /* ================= HẾT PHẦN SỬA ================= */

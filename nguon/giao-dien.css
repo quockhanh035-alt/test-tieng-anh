@@ -101,12 +101,7 @@ button{cursor:pointer;touch-action:manipulation}
 .sky{position:fixed;inset:0;z-index:-1;overflow:hidden;pointer-events:none}
 /* ảnh tia nhỏ phóng to 4 lần: nét mềm, nhẹ bộ nhớ. Vẽ thẳng cỡ 220vmax thì iPhone phải giữ một tấm hơn 100 MB */.sky:before{content:"";position:absolute;left:50%;top:230px;width:56vmax;height:56vmax;margin:-28vmax;background:var(--tia-trang) 0 0/100% 100%;opacity:.11;scale:4;animation:spin 70s linear infinite}
 @keyframes spin{to{transform:rotate(1turn)}}
-/* Màn chào. ky: chữ ký; ngu: bảng ngủ trong lúc tải; day: tỉnh dậy; không có gì: hỏi tên */
-.ck{position:absolute;inset:0;margin:auto;width:min(74vw,400px);height:auto;overflow:visible;pointer-events:none;transition:opacity .3s}
-.ck path{fill:none;stroke:var(--ink);stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:1 2;animation:viet var(--t) var(--d) linear backwards}.ck .n{stroke-width:1.6}
-@keyframes viet{from{stroke-dashoffset:1;opacity:0}1%{opacity:1}}
-#start:not(.ky) .ck{opacity:0}
-#start.mo .ck{opacity:0;transition:opacity .7s}
+/* Màn chào. ky: màn trống lúc trang vừa mở; tap: bàn tay mời chạm; ngu: bảng ngủ trong lúc tải; day: tỉnh dậy; không có gì: hỏi tên */
 .tp{position:absolute;inset:0;margin:auto;width:150px;height:210px;text-align:center;opacity:0;visibility:hidden;pointer-events:none;transition:opacity .3s}#start.tap .tp{opacity:1;visibility:visible}
 .cho0{position:relative;width:150px;height:156px}.ban{position:absolute;left:0;top:6px;width:150px;height:150px;will-change:transform}.tp b{display:block;font-size:40px;font-weight:800;line-height:1;letter-spacing:.06em;color:var(--ink)}
 .tap .ban{animation:go 1.3s ease-in-out infinite;transform-origin:70% 100%}.tap .tp b{animation:chuT 1.3s ease-in-out infinite}.gon{position:absolute;left:60px;top:26px;width:0;height:0;border-radius:50%;box-shadow:0 0 0 2px #fff;opacity:0;will-change:transform,opacity}.gon:before{content:"";position:absolute;left:-22px;top:-22px;width:44px;height:44px;border-radius:50%;border:6px solid #fff}.gon{box-shadow:none}.tap .gon{animation:gon 1.3s ease-out infinite}.tap .g2{animation-delay:.14s}

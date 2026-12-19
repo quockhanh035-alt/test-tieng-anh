@@ -114,7 +114,7 @@ Thoáng, ít chữ, ít màu: xanh aqua #85CED1, xanh đậm #0B3338, vàng #FFD
 - Đổi bậc hoặc độ khó nhiều câu: tăng `THANG` (`03-am-thanh.js`) và số đầu mã trong `pack()`. Đổi số ô chữ của một câu: tăng `v` trong `draw()` và `06-mo-dau.js`. Quên thì học sinh mất tiếng, thấy ô hỏng hoặc bị so điểm hai thang khác nhau.
 - Rung máy: Android dùng `rung()`. iPhone từ iOS 26.5 chặn trang web tự rung, đừng thử lại các mẹo cũ; dùng rung lắc màn hình `lac()`.
 - Cửa sổ mở bằng `moHop()`, đóng bằng dấu X góc phải, tối đa một dòng giải thích. Thầy không thích chữ giải thích dài.
-- Màn chào (`06-mo-dau.js`): chữ ký đứng 1,5 giây rồi mờ đi, bàn tay TAP đợi học sinh chạm (cú chạm này mở tiếng cho iPhone), bảng ngủ rồi nháy mắt "tinh", hỏi tên, chọn mức, chọn số câu, đếm Ready 3 2 1 Start. Mỗi phiên chỉ chiếu một lần; bộ kiểm tra bỏ qua bằng `BOCHAO`.
+- Màn chào (`06-mo-dau.js`): bàn tay TAP hiện ngay, đợi học sinh chạm (cú chạm này mở tiếng cho iPhone), bảng ngủ rồi nháy mắt "tinh", hỏi tên, chọn mức, chọn số câu, đếm Ready 3 2 1 Start. Mỗi phiên chỉ chiếu một lần; bộ kiểm tra bỏ qua bằng `BOCHAO`.
 - Trang kết quả có bốn màn trong `reveal()`: `#r1` trình độ; `#r2` thang đo và bộ lọc CEFR, IELTS, TOEIC, APTIS, VSTEP (mỗi thang một kiểu biểu đồ, một bảng màu, vẽ trong `08-thang-do.js`); `#r3` tự chạy chậm từng ý rồi tới lộ trình theo chứng chỉ đã chọn (`LOTRINH` trong `cau-hinh.js`); `#r4` gửi thầy, mở quà, thách đấu. `#r2` và `#r4` phải vừa một màn hình, không cuộn. Phần tử chờ hiện mang lớp `cho`. Thầy không muốn dòng giải thích nào, nên chữ "ước tính" nằm ngay trong hình.
 - Hộp quà khóa tới khi học sinh gửi kết quả; chạm lần hai vẫn mở, không giữ học sinh lại. Lớp trang trí (tia sáng, sao) phải có `pointer-events:none`, từng có lần che mất nút Zalo.
 - App Claude chặn bảng chia sẻ (`navigator.share`), nên nút Gửi qua Zalo và Rủ bạn bè chỉ thử được trên link thật. Bảng chia sẻ chỉ gửi được cho người đã là bạn trên Zalo, vì vậy phải giữ nút Kết bạn với thầy.
@@ -138,3 +138,5 @@ Thoáng, ít chữ, ít màu: xanh aqua #85CED1, xanh đậm #0B3338, vàng #FFD
 - Sao trên thanh combo là dải ảnh vẽ sẵn lặp mãi (`saoThanh`), mỗi lần chấm gỡ dải cũ rồi mới đặt dải mới. Hạt nổ dán từ ảnh nhỏ (`hat`), chỉ xóa vùng vừa vẽ.
 - Thư, tin nhắn trong câu đọc: xuống dòng trước tên người viết, trang tự thêm gạch ngang và viết nghiêng (`thu`).
 - Trang kết quả: một thẻ trắng cho ba con số, kỹ năng là biểu tượng nhạt, thanh phẳng, chữ đậm. Thứ không bấm được thì không làm giống nút bấm.
+- Tên thầy không được xuất hiện ở bất cứ đâu học sinh thấy (thầy dặn 19/12): tiêu đề trang, nút, tin gửi, ảnh kết quả, ảnh xem trước link. Gọi là "thầy". `luong.py` canh việc này.
+- Trình duyệt trong Zalo tự chèn mã riêng và mã đó hay hỏng (`zaloJSV2`, dòng 1). Hộp báo lỗi chỉ được hiện lỗi của chính trang, xem `loiNgoai` trong `trang.html`.
