@@ -5,14 +5,13 @@ const NEN=["🌱","Khóa miễn phí A0 → A2","Câu chào, các thì cơ bản
 const TIEN=["🧱","Khóa tiền luyện thi A2 → B1","Chắc ngữ pháp, từ vựng rồi mới luyện đề",""];
 const LOTRINH={
  CEFR:{thi:["🚀","Lên bậc B2","Đọc nghe nhiều hơn, tập nói ra ý của mình",""],cao:["🧗","Chạm bậc C1","Dùng tiếng Anh linh hoạt khi học và làm",""],dich:["","","","B2","C1","C1"]},
- IELTS:{thi:["🎯","Luyện thi IELTS","Quen dạng bài, nhắm 5.5 – 6.5",""],cao:["🧗","IELTS nâng cao","Luyện đề thật, nhờ chấm kỹ Viết và Nói",""],dich:["","","","6.5","7.0+","7.0+"]},
+ IELTS:{thi:["🎯","Luyện thi IELTS","Quen dạng bài, nhắm 5.5 – 6.5",""],cao:["🧗","IELTS nâng cao","Luyện đề thật, nhờ chấm kỹ Writing và Speaking",""],dich:["","","","6.5","7.0+","7.0+"]},
  TOEIC:{thi:["🎯","Luyện thi TOEIC","Nghe và Đọc theo từng phần, nhắm 785",""],cao:["🧗","TOEIC nâng cao","Đọc nhanh hơn, bớt sai vì vội",""],dich:["","","","785+","945+","945+"]},
  APTIS:{thi:["🎯","Luyện thi APTIS","Ngữ pháp, từ vựng và đủ 4 kỹ năng",""],cao:["🧗","APTIS nâng cao","Nói và Viết gãy gọn, đúng giờ",""],dich:["","","","B2","C","C"]},
  VSTEP:{thi:["🎯","Luyện thi VSTEP","Đủ 4 kỹ năng, nhắm bậc 4",""],cao:["🧗","VSTEP nâng cao","Luyện Viết, Nói theo đề, nhắm 8.5",""],dich:["","","","Bậc 4","Bậc 5","Bậc 5"]}
 };
-/* Số giờ học, tính từ lúc chưa biết gì, để chạm tới đầu bậc A0, A1, A2, B1, B2, C1. Gồm giờ trên lớp và bài tập được giao.
-   Nguồn: Cambridge English, "Guided learning hours" (A1 90-100, A2 180-200, B1 350-400, B2 500-600, C1 700-800 giờ), lấy số ở giữa. Muốn dùng số theo kinh nghiệm dạy thì sửa ở đây; để [] thì ẩn số giờ. */
-const GIOHOC=[0,95,190,375,550,750];
+/* Số giờ cho mỗi nấc, hiện là "100+ giờ". Thầy chọn con số ước chừng, không cần chính xác (21/12). Cơ sở: Cambridge English ghi khoảng 200 giờ cho mỗi bậc CEFR từ A2 trở lên, mỗi nấc ở đây là nửa bậc. Để 0 thì ẩn. */
+const GIONAC=100;
 /* Các nấc trên lộ trình: [vị trí, tên nấc]. Vị trí 3 là vừa chạm B1, 3.5 là giữa B1, 4 là vừa chạm B2. */
 const MOCDO={
  CEFR:[[1,"A1"],[2,"A2"],[2.5,"A2+"],[3,"B1"],[3.5,"B1+"],[4,"B2"],[4.5,"B2+"],[5,"C1"]],
@@ -33,10 +32,22 @@ const CANHOC={
  5:{g:"Đảo ngữ, câu nhấn mạnh, cấu trúc nhượng bộ, thức giả định",v:"Sắc thái từ, thành ngữ, từ học thuật",l:"Nghe tranh luận, hiểu cả ý mỉa mai",r:"Đọc phê bình, nghiên cứu, hiểu hàm ý",n:"Nói trôi chảy, chọn cách nói hợp tình huống",w:"Lập luận chặt, giọng văn nhất quán",x:"trình bày và bảo vệ một quan điểm trong 5 phút"},
  6:{g:"Rà lại lỗi nhỏ còn sót khi nói và viết",v:"Mỗi tuần một chủ đề khó, ghi cả cụm, không ghi từ lẻ",l:"Nghe podcast dài, nhiều giọng",r:"Đọc sách, báo, bài nghiên cứu mỗi ngày",n:"Tranh luận, thuyết trình đều đặn",w:"Viết mỗi tuần một bài, nhờ người sửa",x:"dùng tiếng Anh để học thứ khác mà không thấy nặng"}
 };
+/* Riêng IELTS: cùng các nấc trên, viết bằng thuật ngữ của kỳ thi (thầy dặn 21/12). Dòng ngữ pháp dùng chung với CANHOC. */
+const CANHOC_IELTS={
+ 1:{v:"Topic Family, Food, Home, Daily routine",l:"Part 1: nghe tên, số điện thoại, giờ, giá tiền",r:"Tập Scan: tìm tên, con số, ngày tháng trong đoạn ngắn",n:"Part 1: tự giới thiệu, nói về quê, gia đình, nhà ở",w:"Viết câu đơn đúng chủ ngữ, động từ, làm nền cho Task 1 và Task 2",x:"trả lời được 5 câu hỏi Speaking Part 1 về bản thân"},
+ 2:{v:"Topic Shopping, Travel, Health, Weather",l:"Part 1: Form completion, nghe đánh vần tên và địa chỉ",r:"Scan email, thông báo, quảng cáo để tìm chi tiết",n:"Part 1: Hobbies, Food, Weather, mỗi câu trả lời 2 ý",w:"Làm quen Bar chart đơn giản: cao nhất, thấp nhất, tăng, giảm",x:"trả lời Speaking Part 1 mỗi câu được 2 ý, không dừng lâu"},
+ 2.5:{v:"Từ tả xu hướng: increase, decrease, remain stable. Collocation với make, do, have",l:"Part 1 và Part 2: Form completion, Multiple choice",r:"Skim lấy ý chính từng đoạn, Scan tìm chi tiết",n:"Part 2: nói 1 phút theo cue card tả người, tả nơi chốn",w:"Task 1: viết câu mở bài (paraphrase đề) và đoạn Overview",x:"nói được 1 phút theo một cue card Part 2"},
+ 3:{v:"Topic Work, Money, Environment, Personality",l:"Part 2: Map labelling, Multiple choice, Matching",r:"Passage 1: True / False / Not Given, Sentence completion",n:"Part 2: tả người, đồ vật, trải nghiệm, nói khoảng 1 phút rưỡi",w:"Task 1: Line graph, Bar chart. Task 2: một đoạn thân bài có ý chính, lý do, ví dụ",x:"viết được một bài Task 1 đủ Overview và số liệu"},
+ 3.5:{v:"Paraphrase, word form, collocation theo topic Education, Technology",l:"Part 3: Multiple choice, Matching, bắt được paraphrase",r:"Skim để làm Matching headings, Scan để làm Summary completion",n:"Part 2 nói đủ 2 phút. Part 3 trả lời có lý do và ví dụ",w:"Task 1: Pie chart, Table. Task 2: Opinion essay, Discussion essay về Education, Technology",x:"viết xong một bài Task 2 đủ 250 từ trong 40 phút"},
+ 4:{v:"Từ học thuật, từ tả số liệu: fluctuate, account for, peak at",l:"Part 4: Note completion, nghe bài giảng dài",r:"Yes / No / Not Given, Matching information, mỗi passage khoảng 20 phút",n:"Part 3: so sánh, nêu nguyên nhân, dự đoán tương lai",w:"Task 1: Process, Map, Mixed charts. Task 2: Problem and solution, Advantages and disadvantages về Environment, Health",x:"làm trọn 3 passage Reading trong 60 phút"},
+ 4.5:{v:"Less common vocabulary, collocation tự nhiên, tránh lặp từ của đề",l:"Cả 4 part, nhiều accent, tránh bẫy distractor",r:"Passage 3: theo được lập luận của tác giả, Skim nhanh hơn",n:"Mở rộng ý ở Part 3, sửa word stress, final sounds, intonation",w:"Task 1: chọn lọc và so sánh số liệu. Task 2: Two-part question về Crime, Government, Globalisation",x:"làm trọn một đề 4 kỹ năng, không kỹ năng nào dưới 6.0"},
+ 5:{v:"Dùng từ chính xác, idiom đúng chỗ, đúng sắc thái",l:"Nhắm khoảng 30 câu đúng trên 40, soát kỹ Part 3 và Part 4",r:"Nhắm khoảng 30 câu đúng trên 40 (Academic), soát từng câu Not Given",n:"Part 3 chủ đề trừu tượng, nói dài, ít ngập ngừng",w:"Task 2: quan điểm rõ suốt bài, mỗi đoạn một ý chính, nhiều câu không lỗi",x:"làm hai đề liên tiếp đều đạt 7.0"},
+ 6:{v:"Mỗi tuần một topic khó, ghi cả collocation và ví dụ",l:"Nghe podcast, bài giảng dài, rồi làm lại Part 4",r:"Đọc báo và bài nghiên cứu, luyện Passage 3",n:"Thu âm Part 2, Part 3, tự soát theo 4 tiêu chí chấm",w:"Mỗi tuần một Task 1 và một Task 2, nhờ giáo viên chấm",x:"giữ được điểm qua nhiều đề liên tiếp"}
+};
 /* Đề thi của từng chứng chỉ: dòng đầu cho lúc còn xây nền (dưới B1), dòng hai cho lúc luyện đề. Số câu, số phút theo VSTEP của ĐHQGHN, Aptis ESOL của British Council, ielts.org, ETS. */
 const DETHI={
  CEFR:["","Không cần luyện đề. Mỗi ngày nghe hoặc đọc một thứ mình thích"],
- IELTS:["Chưa cần luyện đề, chắc nền trước đã","Nghe 40 câu, Đọc 40 câu. Viết: Task 1 ít nhất 150 từ, Task 2 ít nhất 250 từ. Nói 3 phần"],
+ IELTS:["Chưa cần luyện đề, chắc nền trước đã","Listening 4 part, 40 câu. Reading 3 passage, 40 câu, 60 phút. Writing Task 1 ít nhất 150 từ, Task 2 ít nhất 250 từ. Speaking Part 1, 2, 3"],
  TOEIC:["Chưa cần luyện đề, chắc nền trước đã","Nghe 100 câu trong 45 phút, Đọc 100 câu trong 75 phút"],
  APTIS:["Chưa cần luyện đề, chắc nền trước đã","Ngữ pháp và Từ vựng 50 câu trong 25 phút, rồi tới Nghe, Nói, Đọc, Viết"],
  VSTEP:["Chưa cần luyện đề, chắc nền trước đã","Nghe 35 câu trong 40 phút, Đọc 40 câu trong 60 phút, Viết 2 bài, Nói 3 phần"]
@@ -48,6 +59,13 @@ const CACHON={
  l:["Nghe một đoạn ngắn 2 lần, chưa nhìn lời","Mở lời ra, gạch chỗ nghe sót","Nói đuổi theo tới khi kịp tốc độ"],
  r:["Đọc câu hỏi trước, gạch từ khóa","Tìm câu trong bài nói cùng ý bằng từ khác","Tự giải thích vì sao đáp án đó đúng"]
 };
+/* Riêng IELTS: cách ôn phần nghe và đọc, và lịch mỗi ngày 1 giờ. */
+const CACHON_IELTS={
+ l:["Đọc câu hỏi trước, gạch keyword, đoán loại từ cần điền","Nghe lại kèm transcript, gạch chỗ paraphrase","Shadowing đoạn đó tới khi kịp tốc độ"],
+ r:["Skim cả đoạn để nắm ý chính","Scan theo keyword để tìm đúng câu chứa đáp án","Ghi lại cặp paraphrase giữa câu hỏi và bài đọc"]
+};
+const MOINGAY=["ngữ pháp và từ vựng","nghe, rồi nói theo","đọc, hoặc viết vài câu"];
+const MOINGAY_IELTS=["Vocabulary và Grammar theo topic","Listening, rồi shadowing hoặc trả lời một câu Speaking","Reading (Skim, Scan), hoặc viết một đoạn Writing"];
 const GIOI=["💎","Giữ phong độ","Luyện đề thật mỗi tuần, sửa từng lỗi nhỏ",""];
 const NUTLINK="Xem khóa học";
 /* Nút mở thẳng Zalo của thầy: điền số điện thoại ("09...") hoặc link Zalo ("https://..."). Để trống thì nút này ẩn.

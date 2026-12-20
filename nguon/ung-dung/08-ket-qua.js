@@ -157,10 +157,10 @@ function reveal(r,g,ok,n,best,sec,tu,TEN,tg){const TE=esc(TEN);const lv=$("#r1 .
   $("#tlo").textContent=`Lộ trình ${CC}của ${TEN}`;
   const dinh=t=>esc(t).replace(/ ([→–+]) ?/g,"\u00a0$1\u00a0"),N=nacCuaEm(r,g);let o="",cu=null;
   N.forEach((x,i)=>{if(x.ch!==cu){cu=x.ch;o+=`<li class="cho"><i class="dgo"></i><span class="e">${cu[0]}</span><div><b>${dinh(cu[1])}</b>${dinh(cu[2])}${i===0&&cu[3]?`<br><a class="btn" href="${esc(cu[3])}" target="_blank" rel="noopener">${esc(NUTLINK)}</a>`:""}</div></li>`}
-   o+=`<li class="cho nho" data-ct="nac:${i}"><i class="dgo"></i><span class="e"><i></i></span><div><b>${CC}${dinh(x.ten)}</b>${x.gio?`<span class="gio">+${x.gio} giờ</span>`:""}${XEM}</div></li>`});
+   o+=`<li class="cho nho" data-ct="nac:${i}"><i class="dgo"></i><span class="e"><i></i></span><div><b>${CC}${dinh(x.ten)}</b>${x.gio?`<span class="gio">${x.gio}+ giờ</span>`:""}${XEM}</div></li>`});
   if(!N.length)o=`<li class="cho" data-ct="nac:C1"><i class="dgo"></i><span class="e">${GIOI[0]}</span><div><b>${dinh(GIOI[1])}</b>${dinh(GIOI[2])}</div>${XEM}</li>`;
   const tong=N.reduce((a,x)=>a+x.gio,0);
-  $("#r3 .lo").innerHTML=`<li class="cho" data-ct="bac"><i class="dgo"></i><span class="e">📍</span><div><b>${TE} đang ở bậc ${LV[k]}</b></div>${XEM}</li>${o}<li class="cho dich0"><span class="cup"><span class="hq"></span><span class="e"><i>🏆</i></span></span><small>Đích của ${TE}</small><b>${r.thi==="CEFR"?"Bậc ":CC}${esc(d0)}</b>${tong?`<em>1 giờ mỗi ngày, khoảng ${Math.max(1,Math.round(tong/30))} tháng</em>`:""}</li>`};
+  $("#r3 .lo").innerHTML=`<li class="cho" data-ct="bac"><i class="dgo"></i><span class="e">📍</span><div><b>${TE} đang ở bậc ${LV[k]}</b></div>${XEM}</li>${o}<li class="cho dich0"><span class="cup"><span class="hq"></span><span class="e"><i>🏆</i></span></span><small>Đích của ${TE}</small><b>${r.thi==="CEFR"?"Bậc ":CC}${esc(d0)}</b>${tong?`<em>1 giờ mỗi ngày, khoảng ${baoLau(tong)}</em>`:""}</li>`};
  /* chạm vào một mục (sau khi lộ trình chiếu xong) thì mở tấm chi tiết */
  T[2].addEventListener("click",e=>{const x=e.target.closest("[data-ct]");if(!x||e.target.closest("a")||!T[2].classList.contains("mo"))return;keu("cham");moChiTiet(x.dataset.ct,r,g,TEN,tg)});
  const MO={

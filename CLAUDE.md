@@ -148,3 +148,5 @@ Thoáng, ít chữ, ít màu: xanh aqua #85CED1, xanh đậm #0B3338, vàng #FFD
 - Lộ trình: các nấc ở `MOCDO`, chữ từng nấc ở `CANHOC`, đề thi ở `DETHI`, cách ôn ở `CACHON` (đều trong `cau-hinh.js`, thầy duyệt chữ). Chạm vào mục nào thì mở tấm `#dct` (`08b-chi-tiet.js`), ghép từ bài làm của chính em đó. Không dùng AI, không có máy chủ.
 - Ô Rủ bạn bè tính mọi cỡ theo khung (`--c`, đơn vị cqh, cqw), nên iPad và máy tính tự to ra.
 - Viền số điểm (`so3` trong `08-thang-do.js`) phải mỏng.
+- Số giờ ở lộ trình để ước chừng, mỗi nấc "100+ giờ" (`GIONAC`), thầy không cần số chính xác (21/12).
+- Phần IELTS dùng thuật ngữ của kỳ thi (Writing Task 1 Line graph, Task 2 Opinion essay, Speaking Part 1, Skim, Scan): `CANHOC_IELTS`, `CACHON_IELTS`, `MOINGAY_IELTS`. Chứng chỉ khác dùng chữ chung ở `CANHOC`.

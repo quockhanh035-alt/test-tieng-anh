@@ -601,14 +601,13 @@ const NEN=["🌱","Khóa miễn phí A0 → A2","Câu chào, các thì cơ bản
 const TIEN=["🧱","Khóa tiền luyện thi A2 → B1","Chắc ngữ pháp, từ vựng rồi mới luyện đề",""];
 const LOTRINH={
  CEFR:{thi:["🚀","Lên bậc B2","Đọc nghe nhiều hơn, tập nói ra ý của mình",""],cao:["🧗","Chạm bậc C1","Dùng tiếng Anh linh hoạt khi học và làm",""],dich:["","","","B2","C1","C1"]},
- IELTS:{thi:["🎯","Luyện thi IELTS","Quen dạng bài, nhắm 5.5 – 6.5",""],cao:["🧗","IELTS nâng cao","Luyện đề thật, nhờ chấm kỹ Viết và Nói",""],dich:["","","","6.5","7.0+","7.0+"]},
+ IELTS:{thi:["🎯","Luyện thi IELTS","Quen dạng bài, nhắm 5.5 – 6.5",""],cao:["🧗","IELTS nâng cao","Luyện đề thật, nhờ chấm kỹ Writing và Speaking",""],dich:["","","","6.5","7.0+","7.0+"]},
  TOEIC:{thi:["🎯","Luyện thi TOEIC","Nghe và Đọc theo từng phần, nhắm 785",""],cao:["🧗","TOEIC nâng cao","Đọc nhanh hơn, bớt sai vì vội",""],dich:["","","","785+","945+","945+"]},
  APTIS:{thi:["🎯","Luyện thi APTIS","Ngữ pháp, từ vựng và đủ 4 kỹ năng",""],cao:["🧗","APTIS nâng cao","Nói và Viết gãy gọn, đúng giờ",""],dich:["","","","B2","C","C"]},
  VSTEP:{thi:["🎯","Luyện thi VSTEP","Đủ 4 kỹ năng, nhắm bậc 4",""],cao:["🧗","VSTEP nâng cao","Luyện Viết, Nói theo đề, nhắm 8.5",""],dich:["","","","Bậc 4","Bậc 5","Bậc 5"]}
 };
-/* Số giờ học, tính từ lúc chưa biết gì, để chạm tới đầu bậc A0, A1, A2, B1, B2, C1. Gồm giờ trên lớp và bài tập được giao.
-   Nguồn: Cambridge English, "Guided learning hours" (A1 90-100, A2 180-200, B1 350-400, B2 500-600, C1 700-800 giờ), lấy số ở giữa. Muốn dùng số theo kinh nghiệm dạy thì sửa ở đây; để [] thì ẩn số giờ. */
-const GIOHOC=[0,95,190,375,550,750];
+/* Số giờ cho mỗi nấc, hiện là "100+ giờ". Thầy chọn con số ước chừng, không cần chính xác (21/12). Cơ sở: Cambridge English ghi khoảng 200 giờ cho mỗi bậc CEFR từ A2 trở lên, mỗi nấc ở đây là nửa bậc. Để 0 thì ẩn. */
+const GIONAC=100;
 /* Các nấc trên lộ trình: [vị trí, tên nấc]. Vị trí 3 là vừa chạm B1, 3.5 là giữa B1, 4 là vừa chạm B2. */
 const MOCDO={
  CEFR:[[1,"A1"],[2,"A2"],[2.5,"A2+"],[3,"B1"],[3.5,"B1+"],[4,"B2"],[4.5,"B2+"],[5,"C1"]],
@@ -629,10 +628,22 @@ const CANHOC={
  5:{g:"Đảo ngữ, câu nhấn mạnh, cấu trúc nhượng bộ, thức giả định",v:"Sắc thái từ, thành ngữ, từ học thuật",l:"Nghe tranh luận, hiểu cả ý mỉa mai",r:"Đọc phê bình, nghiên cứu, hiểu hàm ý",n:"Nói trôi chảy, chọn cách nói hợp tình huống",w:"Lập luận chặt, giọng văn nhất quán",x:"trình bày và bảo vệ một quan điểm trong 5 phút"},
  6:{g:"Rà lại lỗi nhỏ còn sót khi nói và viết",v:"Mỗi tuần một chủ đề khó, ghi cả cụm, không ghi từ lẻ",l:"Nghe podcast dài, nhiều giọng",r:"Đọc sách, báo, bài nghiên cứu mỗi ngày",n:"Tranh luận, thuyết trình đều đặn",w:"Viết mỗi tuần một bài, nhờ người sửa",x:"dùng tiếng Anh để học thứ khác mà không thấy nặng"}
 };
+/* Riêng IELTS: cùng các nấc trên, viết bằng thuật ngữ của kỳ thi (thầy dặn 21/12). Dòng ngữ pháp dùng chung với CANHOC. */
+const CANHOC_IELTS={
+ 1:{v:"Topic Family, Food, Home, Daily routine",l:"Part 1: nghe tên, số điện thoại, giờ, giá tiền",r:"Tập Scan: tìm tên, con số, ngày tháng trong đoạn ngắn",n:"Part 1: tự giới thiệu, nói về quê, gia đình, nhà ở",w:"Viết câu đơn đúng chủ ngữ, động từ, làm nền cho Task 1 và Task 2",x:"trả lời được 5 câu hỏi Speaking Part 1 về bản thân"},
+ 2:{v:"Topic Shopping, Travel, Health, Weather",l:"Part 1: Form completion, nghe đánh vần tên và địa chỉ",r:"Scan email, thông báo, quảng cáo để tìm chi tiết",n:"Part 1: Hobbies, Food, Weather, mỗi câu trả lời 2 ý",w:"Làm quen Bar chart đơn giản: cao nhất, thấp nhất, tăng, giảm",x:"trả lời Speaking Part 1 mỗi câu được 2 ý, không dừng lâu"},
+ 2.5:{v:"Từ tả xu hướng: increase, decrease, remain stable. Collocation với make, do, have",l:"Part 1 và Part 2: Form completion, Multiple choice",r:"Skim lấy ý chính từng đoạn, Scan tìm chi tiết",n:"Part 2: nói 1 phút theo cue card tả người, tả nơi chốn",w:"Task 1: viết câu mở bài (paraphrase đề) và đoạn Overview",x:"nói được 1 phút theo một cue card Part 2"},
+ 3:{v:"Topic Work, Money, Environment, Personality",l:"Part 2: Map labelling, Multiple choice, Matching",r:"Passage 1: True / False / Not Given, Sentence completion",n:"Part 2: tả người, đồ vật, trải nghiệm, nói khoảng 1 phút rưỡi",w:"Task 1: Line graph, Bar chart. Task 2: một đoạn thân bài có ý chính, lý do, ví dụ",x:"viết được một bài Task 1 đủ Overview và số liệu"},
+ 3.5:{v:"Paraphrase, word form, collocation theo topic Education, Technology",l:"Part 3: Multiple choice, Matching, bắt được paraphrase",r:"Skim để làm Matching headings, Scan để làm Summary completion",n:"Part 2 nói đủ 2 phút. Part 3 trả lời có lý do và ví dụ",w:"Task 1: Pie chart, Table. Task 2: Opinion essay, Discussion essay về Education, Technology",x:"viết xong một bài Task 2 đủ 250 từ trong 40 phút"},
+ 4:{v:"Từ học thuật, từ tả số liệu: fluctuate, account for, peak at",l:"Part 4: Note completion, nghe bài giảng dài",r:"Yes / No / Not Given, Matching information, mỗi passage khoảng 20 phút",n:"Part 3: so sánh, nêu nguyên nhân, dự đoán tương lai",w:"Task 1: Process, Map, Mixed charts. Task 2: Problem and solution, Advantages and disadvantages về Environment, Health",x:"làm trọn 3 passage Reading trong 60 phút"},
+ 4.5:{v:"Less common vocabulary, collocation tự nhiên, tránh lặp từ của đề",l:"Cả 4 part, nhiều accent, tránh bẫy distractor",r:"Passage 3: theo được lập luận của tác giả, Skim nhanh hơn",n:"Mở rộng ý ở Part 3, sửa word stress, final sounds, intonation",w:"Task 1: chọn lọc và so sánh số liệu. Task 2: Two-part question về Crime, Government, Globalisation",x:"làm trọn một đề 4 kỹ năng, không kỹ năng nào dưới 6.0"},
+ 5:{v:"Dùng từ chính xác, idiom đúng chỗ, đúng sắc thái",l:"Nhắm khoảng 30 câu đúng trên 40, soát kỹ Part 3 và Part 4",r:"Nhắm khoảng 30 câu đúng trên 40 (Academic), soát từng câu Not Given",n:"Part 3 chủ đề trừu tượng, nói dài, ít ngập ngừng",w:"Task 2: quan điểm rõ suốt bài, mỗi đoạn một ý chính, nhiều câu không lỗi",x:"làm hai đề liên tiếp đều đạt 7.0"},
+ 6:{v:"Mỗi tuần một topic khó, ghi cả collocation và ví dụ",l:"Nghe podcast, bài giảng dài, rồi làm lại Part 4",r:"Đọc báo và bài nghiên cứu, luyện Passage 3",n:"Thu âm Part 2, Part 3, tự soát theo 4 tiêu chí chấm",w:"Mỗi tuần một Task 1 và một Task 2, nhờ giáo viên chấm",x:"giữ được điểm qua nhiều đề liên tiếp"}
+};
 /* Đề thi của từng chứng chỉ: dòng đầu cho lúc còn xây nền (dưới B1), dòng hai cho lúc luyện đề. Số câu, số phút theo VSTEP của ĐHQGHN, Aptis ESOL của British Council, ielts.org, ETS. */
 const DETHI={
  CEFR:["","Không cần luyện đề. Mỗi ngày nghe hoặc đọc một thứ mình thích"],
- IELTS:["Chưa cần luyện đề, chắc nền trước đã","Nghe 40 câu, Đọc 40 câu. Viết: Task 1 ít nhất 150 từ, Task 2 ít nhất 250 từ. Nói 3 phần"],
+ IELTS:["Chưa cần luyện đề, chắc nền trước đã","Listening 4 part, 40 câu. Reading 3 passage, 40 câu, 60 phút. Writing Task 1 ít nhất 150 từ, Task 2 ít nhất 250 từ. Speaking Part 1, 2, 3"],
  TOEIC:["Chưa cần luyện đề, chắc nền trước đã","Nghe 100 câu trong 45 phút, Đọc 100 câu trong 75 phút"],
  APTIS:["Chưa cần luyện đề, chắc nền trước đã","Ngữ pháp và Từ vựng 50 câu trong 25 phút, rồi tới Nghe, Nói, Đọc, Viết"],
  VSTEP:["Chưa cần luyện đề, chắc nền trước đã","Nghe 35 câu trong 40 phút, Đọc 40 câu trong 60 phút, Viết 2 bài, Nói 3 phần"]
@@ -644,6 +655,13 @@ const CACHON={
  l:["Nghe một đoạn ngắn 2 lần, chưa nhìn lời","Mở lời ra, gạch chỗ nghe sót","Nói đuổi theo tới khi kịp tốc độ"],
  r:["Đọc câu hỏi trước, gạch từ khóa","Tìm câu trong bài nói cùng ý bằng từ khác","Tự giải thích vì sao đáp án đó đúng"]
 };
+/* Riêng IELTS: cách ôn phần nghe và đọc, và lịch mỗi ngày 1 giờ. */
+const CACHON_IELTS={
+ l:["Đọc câu hỏi trước, gạch keyword, đoán loại từ cần điền","Nghe lại kèm transcript, gạch chỗ paraphrase","Shadowing đoạn đó tới khi kịp tốc độ"],
+ r:["Skim cả đoạn để nắm ý chính","Scan theo keyword để tìm đúng câu chứa đáp án","Ghi lại cặp paraphrase giữa câu hỏi và bài đọc"]
+};
+const MOINGAY=["ngữ pháp và từ vựng","nghe, rồi nói theo","đọc, hoặc viết vài câu"];
+const MOINGAY_IELTS=["Vocabulary và Grammar theo topic","Listening, rồi shadowing hoặc trả lời một câu Speaking","Reading (Skim, Scan), hoặc viết một đoạn Writing"];
 const GIOI=["💎","Giữ phong độ","Luyện đề thật mỗi tuần, sửa từng lỗi nhỏ",""];
 const NUTLINK="Xem khóa học";
 /* Nút mở thẳng Zalo của thầy: điền số điện thoại ("09...") hoặc link Zalo ("https://..."). Để trống thì nút này ẩn.
@@ -1827,10 +1845,10 @@ function reveal(r,g,ok,n,best,sec,tu,TEN,tg){const TE=esc(TEN);const lv=$("#r1 .
   $("#tlo").textContent=`Lộ trình ${CC}của ${TEN}`;
   const dinh=t=>esc(t).replace(/ ([→–+]) ?/g,"\u00a0$1\u00a0"),N=nacCuaEm(r,g);let o="",cu=null;
   N.forEach((x,i)=>{if(x.ch!==cu){cu=x.ch;o+=`<li class="cho"><i class="dgo"></i><span class="e">${cu[0]}</span><div><b>${dinh(cu[1])}</b>${dinh(cu[2])}${i===0&&cu[3]?`<br><a class="btn" href="${esc(cu[3])}" target="_blank" rel="noopener">${esc(NUTLINK)}</a>`:""}</div></li>`}
-   o+=`<li class="cho nho" data-ct="nac:${i}"><i class="dgo"></i><span class="e"><i></i></span><div><b>${CC}${dinh(x.ten)}</b>${x.gio?`<span class="gio">+${x.gio} giờ</span>`:""}${XEM}</div></li>`});
+   o+=`<li class="cho nho" data-ct="nac:${i}"><i class="dgo"></i><span class="e"><i></i></span><div><b>${CC}${dinh(x.ten)}</b>${x.gio?`<span class="gio">${x.gio}+ giờ</span>`:""}${XEM}</div></li>`});
   if(!N.length)o=`<li class="cho" data-ct="nac:C1"><i class="dgo"></i><span class="e">${GIOI[0]}</span><div><b>${dinh(GIOI[1])}</b>${dinh(GIOI[2])}</div>${XEM}</li>`;
   const tong=N.reduce((a,x)=>a+x.gio,0);
-  $("#r3 .lo").innerHTML=`<li class="cho" data-ct="bac"><i class="dgo"></i><span class="e">📍</span><div><b>${TE} đang ở bậc ${LV[k]}</b></div>${XEM}</li>${o}<li class="cho dich0"><span class="cup"><span class="hq"></span><span class="e"><i>🏆</i></span></span><small>Đích của ${TE}</small><b>${r.thi==="CEFR"?"Bậc ":CC}${esc(d0)}</b>${tong?`<em>1 giờ mỗi ngày, khoảng ${Math.max(1,Math.round(tong/30))} tháng</em>`:""}</li>`};
+  $("#r3 .lo").innerHTML=`<li class="cho" data-ct="bac"><i class="dgo"></i><span class="e">📍</span><div><b>${TE} đang ở bậc ${LV[k]}</b></div>${XEM}</li>${o}<li class="cho dich0"><span class="cup"><span class="hq"></span><span class="e"><i>🏆</i></span></span><small>Đích của ${TE}</small><b>${r.thi==="CEFR"?"Bậc ":CC}${esc(d0)}</b>${tong?`<em>1 giờ mỗi ngày, khoảng ${baoLau(tong)}</em>`:""}</li>`};
  /* chạm vào một mục (sau khi lộ trình chiếu xong) thì mở tấm chi tiết */
  T[2].addEventListener("click",e=>{const x=e.target.closest("[data-ct]");if(!x||e.target.closest("a")||!T[2].classList.contains("mo"))return;keu("cham");moChiTiet(x.dataset.ct,r,g,TEN,tg)});
  const MO={
@@ -2011,13 +2029,16 @@ const emo=(t,s)=>(EMO.find(x=>x[0].test(t))||[0,{g:"✏️",v:"🔤",l:"🎧",r:
    Không dùng AI và không gọi máy chủ: mọi lời khuyên ghép từ bài làm của chính học sinh và chữ thầy viết trong cau-hinh.js. */
 const XEM='<svg class="xem" viewBox="0 0 12 20" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3l6 7-6 7"/></svg>';
 const KNN={...KN,n:{c:"#D6336C",n:"#FBE0EA",p:"M12 4a3 3 0 0 1 3 3v5a3 3 0 0 1-6 0V7a3 3 0 0 1 3-3zM6 11.500a6 6 0 0 0 12 0M12 17.500V21"},w:{c:"#0E7F8A",n:"#D3F1F3",p:"M5 4h14v16H5zM8.500 9h7M8.500 12.500h7M8.500 16h4"}},TENKN={...SN,n:"Nói",w:"Viết"};
-/* các nấc còn phải qua, kèm số giờ: nội suy từ GIOHOC. Nấc đầu không báo dưới 50 giờ và bỏ qua nấc lẻ ở quá gần, vì bài test sai số cỡ nửa bậc */
-function nacCuaEm(r,g){const L=LOTRINH[r.thi],k=g.lv,x=Math.max(k,Math.min(k+.95,g.t-CUT));if(k>4)return[];const tran=k<2?(r.thi==="IELTS"?4.67:4):5,
- H=v=>{const a=Math.floor(v);return a>=5?GIOHOC[5]:GIOHOC[a]+(v-a)*(GIOHOC[a+1]-GIOHOC[a])},R=MOCDO[r.thi].filter(m=>m[0]>x&&m[0]<=tran&&!(m[0]%1&&m[0]-x<.25));let cu=x;
- return R.map(([v,ten],i)=>{const gio=GIOHOC.length?Math.max(i?10:50,Math.round((H(v)-H(cu))/10)*10):0;cu=v;return{v,ten,gio,ch:v<=2?NEN:v<=3?TIEN:v<(r.thi==="IELTS"?5:4.1)?L.thi:L.cao}})}
+/* các nấc còn phải qua, mỗi nấc GIONAC giờ. Bỏ qua nấc lẻ ở quá gần, vì bài test sai số cỡ nửa bậc */
+function nacCuaEm(r,g){const L=LOTRINH[r.thi],k=g.lv,x=Math.max(k,Math.min(k+.95,g.t-CUT));if(k>4)return[];const tran=k<2?(r.thi==="IELTS"?4.67:4):5;
+ const R=MOCDO[r.thi].filter(m=>m[0]>x&&m[0]<=tran&&!(m[0]%1&&m[0]-x<.25));
+ return R.map(([v,ten])=>({v,ten,gio:GIONAC,ch:v<=2?NEN:v<=3?TIEN:v<(r.thi==="IELTS"?5:4.1)?L.thi:L.cao}))}
+/* đổi giờ ra thời gian nói cho dễ hình dung, mỗi ngày 1 giờ */
+const baoLau=h=>{const m=Math.round(h/30),n=Math.round(m/6)/2;return m<12?m+" tháng":n%1?Math.floor(n)+" năm rưỡi":n+" năm"};
 /* kỹ năng thấp nhất, chỉ nêu khi thấp hơn hẳn, vì mỗi kỹ năng chỉ có vài câu */
 const yeuNhat=g=>{const L=SKILLS.filter(s=>g.skills[s]).sort((a,b)=>g.skills[a].t-g.skills[b].t);return L.length>1&&g.skills[L[L.length-1]].t-g.skills[L[0]].t>=.6?L[0]:""};
-const dongCT=(k,t,nhan="")=>`<li style="--kc:${KNN[k].c};--kn:${KNN[k].n}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${KNN[k].p}"/></svg><div><b>${TENKN[k]}${nhan?` <em>${nhan}</em>`:""}</b>${esc(t)}</div></li>`;
+const TENIELTS={g:"Grammar",v:"Vocabulary",l:"Listening",r:"Reading",n:"Speaking",w:"Writing"};
+const dongCT=(k,t,nhan="",T=TENKN)=>`<li style="--kc:${KNN[k].c};--kn:${KNN[k].n}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${KNN[k].p}"/></svg><div><b>${T[k]}${nhan?` <em>${nhan}</em>`:""}</b>${esc(t)}</div></li>`;
 /* một câu đã làm, viết lại thành câu hoàn chỉnh, kèm nghĩa và mẹo */
 function cauCT(i,c,TE){const q=BANK[i],k=q[4],ok=LADUNG(c),en=t=>`<span lang="en">${t}</span>`,dam=t=>`<mark>${esc(t)}</mark>`;let h="";
  if(k==="gap"||k==="drag"){const A=k==="gap"?[q[6][0]]:q[6][0];let n=0;h=en(q[5].split("___").map((p,j,L)=>esc(p)+(j<L.length-1?dam(A[n++]||""):"")).join(""))}
@@ -2033,11 +2054,11 @@ function moChiTiet(ct,r,g,TEN,tg){const d=$("#dct"),TE=esc(TEN),D=THANGDO[r.thi]
  if(ct==="bac"){const k=g.lv,L=["l","r","n","w"];dau=dinhDau("🌟",`${TE} ở bậc ${LV[k]}`);
   than=`<ul class="ctk">${L.map(s=>dongCT(s,LAMDUOC[k][s])).join("")}</ul><p class="ctn">Nói và Viết là mức thường gặp ở bậc ${LV[k]}, bài test chưa đo.</p>${k<5?`<h3>Lên ${LV[k+1]}, ${TE} sẽ làm được</h3><ul class="ctk">${L.map(s=>dongCT(s,LAMDUOC[k+1][s])).join("")}</ul>`:""}`}
  else if(ct.startsWith("cd:")){const ten=ct.slice(3),A=r.ans.filter(a=>tenCD(BANK[a[0]])===ten),dg=A.filter(a=>LADUNG(a[1])).length,s=BANK[A[0][0]][0],loi=dg<A.length;dau=dinhDau(emo(ten,s),esc(ten),`${TE} đúng ${dg}/${A.length} câu`);
-  const meo=s==="g"&&TIP[BANK[A[0][0]][3]];than=`<ul class="ctc">${A.map(a=>cauCT(a[0],a[1],TE)).join("")}</ul>${meo?`<div class="meo">💡 ${esc(meo)}</div>`:""}${loi?`<h3>${TE} ôn thế này</h3><ol class="ctb">${CACHON[s].map(x=>`<li>${esc(x)}</li>`).join("")}</ol>`:""}`}
- else{const N=nacCuaEm(r,g),x=ct==="nac:C1"?{v:6,ten:GIOI[1],gio:0,ch:GIOI}:N[+ct.slice(4)];if(!x)return;const C=CANHOC[x.v===3.67?3.5:x.v===4.67?4.5:x.v],de=DETHI[r.thi][x.v<=3?0:1],on=tg.w.filter(t=>r.ans.some(a=>tenCD(BANK[a[0]])===t&&BANK[a[0]][1]<=Math.ceil(x.v)));
-  dau=dinhDau(x.ch[0],(x.v===6?"":CC)+esc(x.ten),x.gio?`+${x.gio} giờ, khoảng ${Math.round(x.gio/30)} tháng`:"");
-  than=`<h3>${TE} cần học</h3><ul class="ctk">${["g","v","l","r","n","w"].map(s=>dongCT(s,C[s],s===yeu?"ưu tiên":"")).join("")}</ul>${on.length?`<h3>Vá trước những chỗ ${TE} vừa sai</h3><p class="ctt">${on.map(t=>`<span>${esc(t)}</span>`).join("")}</p>`:""}
-  <h3>Mỗi ngày 1 giờ</h3><ul class="ctg"><li><b>20 phút</b> ngữ pháp và từ vựng</li><li><b>20 phút</b> nghe, rồi nói theo</li><li><b>20 phút</b> đọc, hoặc viết vài câu</li>${yeu?`<li><b>Thêm 10 phút</b> ${SN[yeu].toLowerCase()}, kỹ năng đang thấp nhất</li>`:""}</ul>${de?`<h3>${r.thi==="CEFR"?"Luyện gì":"Đề "+r.thi}</h3><p class="ctp">${esc(de)}</p>`:""}
+  const meo=s==="g"&&TIP[BANK[A[0][0]][3]];than=`<ul class="ctc">${A.map(a=>cauCT(a[0],a[1],TE)).join("")}</ul>${meo?`<div class="meo">💡 ${esc(meo)}</div>`:""}${loi?`<h3>${TE} ôn thế này</h3><ol class="ctb">${(r.thi==="IELTS"&&CACHON_IELTS[s]||CACHON[s]).map(x=>`<li>${esc(x)}</li>`).join("")}</ol>`:""}`}
+ else{const N=nacCuaEm(r,g),x=ct==="nac:C1"?{v:6,ten:GIOI[1],gio:0,ch:GIOI}:N[+ct.slice(4)];if(!x)return;const ie=r.thi==="IELTS",vt=x.v===3.67?3.5:x.v===4.67?4.5:x.v,C={...CANHOC[vt],...(ie?CANHOC_IELTS[vt]:{})},T=ie?TENIELTS:TENKN,MN=ie?MOINGAY_IELTS:MOINGAY,de=DETHI[r.thi][x.v<=3?0:1],on=tg.w.filter(t=>r.ans.some(a=>tenCD(BANK[a[0]])===t&&BANK[a[0]][1]<=Math.ceil(x.v)));
+  dau=dinhDau(x.ch[0],(x.v===6?"":CC)+esc(x.ten),x.gio?`${x.gio}+ giờ, khoảng ${baoLau(x.gio)}`:"");
+  than=`<h3>${TE} cần học</h3><ul class="ctk">${["g","v","l","r","n","w"].map(s=>dongCT(s,C[s],s===yeu?"ưu tiên":"",T)).join("")}</ul>${on.length?`<h3>Vá trước những chỗ ${TE} vừa sai</h3><p class="ctt">${on.map(t=>`<span>${esc(t)}</span>`).join("")}</p>`:""}
+  <h3>Mỗi ngày 1 giờ</h3><ul class="ctg">${MN.map(t=>`<li><b>20 phút</b> ${esc(t)}</li>`).join("")}${yeu?`<li><b>Thêm 10 phút</b> ${ie?T[yeu]:SN[yeu].toLowerCase()}, kỹ năng đang thấp nhất</li>`:""}</ul>${de?`<h3>${r.thi==="CEFR"?"Luyện gì":"Đề "+r.thi}</h3><p class="ctp">${esc(de)}</p>`:""}
   <div class="meo">✅ ${TE} sẵn sàng lên nấc khi ${esc(C.x)}</div>`}
  ["--n1","--n2"].forEach((v,i)=>d.style.setProperty(v,D.nen[i]));d.classList.toggle("sang",r.thi==="VSTEP");d.querySelector(".ctd").innerHTML=dau;d.querySelector(".cth").innerHTML=than;moHop(d);d.querySelector(".cth").scrollTop=0}
 /* ---------- trang giáo viên: thêm #giaovien vào cuối địa chỉ ---------- */
