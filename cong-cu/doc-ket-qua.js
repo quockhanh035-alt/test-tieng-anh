@@ -3,7 +3,7 @@
 const fs=require('fs'),G=__dirname+'/../',R=f=>fs.readFileSync(G+f,'utf8'),M=G+'ma-hoc-sinh';
 const kq=R('nguon/ung-dung/08-ket-qua.js'),giai=kq.slice(0,kq.indexOf('/* ---------- kết quả'));
 if(!fs.existsSync(M))fs.mkdirSync(M);
-const van=fs.readdirSync(M).filter(f=>f.endsWith('.txt')).map(f=>fs.readFileSync(M+'/'+f,'utf8')).join('\n'),ma=[...new Set(van.match(/KB[12]-[\w-]+/g)||[])];
+const van=fs.readdirSync(M).filter(f=>f.endsWith('.txt')).map(f=>fs.readFileSync(M+'/'+f,'utf8')).join('\n'),ma=[...new Set(van.match(/KB[123]-[\w-]+/g)||[])];
 new Function('ma',R('nguon/ngan-hang-cau-hoi.js')+R('nguon/cham-diem.js')+giai+`
 const bai=ma.map(unpack).filter(Boolean);console.log(ma.length+' mã, đọc được '+bai.length+' bài');if(!bai.length)return console.log('Chưa có dữ liệu. Dán mã vào ma-hoc-sinh/*.txt');
 const C={};bai.forEach(r=>{const g=grade(r.ans);C['lv'+g.lv]=(C['lv'+g.lv]||0)+1});console.log('Phân bố bậc:',LV.map((l,i)=>l+' '+(C['lv'+i]||0)).join(', '));

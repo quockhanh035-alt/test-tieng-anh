@@ -11,13 +11,12 @@ async def main():
         b=await pw.chromium.launch()
         for sb in ['allow-scripts allow-same-origin']:
           for name,w,h,m,wrong in [('ipad',1106,829,True,.15),('ipadp',834,1112,True,.5),('phone',390,700,True,.4),('small',360,560,True,.3),('pc',1440,800,False,.2)]:
-            cx=await b.new_context(viewport={'width':w,'height':h},has_touch=m,is_mobile=m);p=await cx.new_page();er=[];p.on('pageerror',lambda e:er.append(str(e)[:200]))
+            cx=await b.new_context(viewport={'width':w,'height':h},has_touch=m,is_mobile=m);await cx.add_init_script(BOCHAO);p=await cx.new_page();er=[];p.on('pageerror',lambda e:er.append(str(e)[:200]))
             async def r(rt): await rt.fulfill(body=H if '/in' in rt.request.url else f'<meta name=viewport content="width=device-width"><body style="margin:0"><iframe sandbox="{sb}" src="/in?bc={BC}" style="border:0;display:block;width:100vw;height:100vh">',content_type='text/html; charset=utf-8',headers={'content-security-policy':CSP} if '/in' in rt.request.url else {})
             await p.route('http://t.test/*',r);await p.goto('http://t.test/');await p.wait_for_timeout(300);f=p.frames[1]
             tap=(lambda s:f.tap(s,timeout=3000)) if m else (lambda s:f.click(s,timeout=3000))
             await tap('#nm');await p.keyboard.type('An');
-            if w==834: await tap('.len button:nth-child(2)')
-            await tap('#st');await tap('#pk .op:nth-child(3)');await tap('#sy');await p.wait_for_timeout(2000);T=collections.Counter();bad=0;drags=0;N=await f.evaluate('N()')
+            await tap('#st');await tap('#pk .op:nth-child(3)');await tap('.len button:nth-child(%d)'%(2 if w==834 else 1));await p.wait_for_timeout(3900);T=collections.Counter();bad=0;drags=0;N=await f.evaluate('N()')
             async def drag(a,bx,by):
                 r=await f.evaluate("s=>{const e=document.querySelector(s);e.scrollIntoView({block:'nearest'});const r=e.getBoundingClientRect();return [r.left+r.width/2,r.top+r.height/2]}",a)
                 await p.mouse.move(*r);await p.mouse.down();await p.mouse.move((r[0]+bx)/2,(r[1]+by)/2,steps=3);await p.mouse.move(bx,by,steps=3);await p.mouse.up()
@@ -59,13 +58,15 @@ async def main():
                     if not await f.evaluate("!document.querySelector('#go').disabled"):
                         LOI+=1;print('  KẸT',i,k,'go',go,'keo',usedrag,await f.evaluate("[document.querySelector('#qb .in').innerText,document.querySelector('#work').innerText,phase,document.querySelector('#stage').scrollTop]"));await p.screenshot(path=ANH+'/ket.png');await f.evaluate("check(true)")
                         await p.wait_for_timeout(260);await tap('#go');continue
-                    await tap('#go')
+                    if await f.evaluate('phase')!='done':await tap('#go')   # câu sắp xếp đúng thì tự chấm
                 st=await f.evaluate("[phase,S.ans.at(-1)[1],document.querySelector('.fb').innerText]")
                 if st[0]!='done' or (st[1]==0)!=go: bad+=1;LOI+=1;print('  CHẤM LỆCH',i,k,go,usedrag,st)
                 if sb=='allow-scripts' and T[k]==1:
                     await p.wait_for_timeout(110);await p.screenshot(path=f'{ANH}/{name}-fb-{k}-{"ok" if go else "no"}.png')
                 await p.wait_for_timeout(230);await tap('#go')
-            await p.wait_for_timeout(300);ok=await f.is_visible('#res');lv=await f.inner_text('.lvl') if ok else '-'
+            await p.wait_for_timeout(300)
+            if await f.is_visible('#van0'):await tap('#van0');await p.wait_for_timeout(300)   # robot làm nhanh hơn người nên có lúc bị nhắc làm lại
+            ok=await f.is_visible('#res');lv=await f.inner_text('.lvl') if ok else '-'
             LOI+=len(er)+(not ok);print(name,dict(T),'| kéo',drags,'| lệch',bad,'| kết quả',lv,await f.evaluate("[...document.querySelectorAll('.st b')].map(e=>e.innerText).join(' ')"),er)
             if sb=='allow-scripts':
                 await p.wait_for_timeout(1700);await f.evaluate("scrollTo(0,0)");await p.screenshot(path=f'{ANH}/{name}-res.png')

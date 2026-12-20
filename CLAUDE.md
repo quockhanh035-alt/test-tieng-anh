@@ -83,6 +83,7 @@ python3 xay.py                          # ghép thành trang
 python3 kiem-tra/tat-ca.py nhanh        # khoảng 5 phút, dùng khi đang sửa
 python3 kiem-tra/tat-ca.py              # đủ 11 cỡ máy, bắt buộc trước khi đưa lên mạng
 python3 cong-cu/chup-man-hinh.py iphone-max     # ảnh 13 màn hình vào kiem-tra/anh/
+python3 kiem-tra/nguoi-dung.py anh      # 5 kiểu người dùng làm trọn bài, chụp ảnh vào kiem-tra/anh/nd-*
 ```
 
 ## Khi sửa mã (cả trưởng nhóm lẫn agent)
@@ -103,14 +104,40 @@ python3 cong-cu/chup-man-hinh.py iphone-max     # ảnh 13 màn hình vào kiem-
 Thoáng, ít chữ, ít màu: xanh aqua #85CED1, xanh đậm #0B3338, vàng #FFD978 làm điểm nhấn. Hiệu ứng đúng và combo phải nhanh, đã mắt. Chuyển trang mượt. Nhân vật là cái bảng đen có mặt, tay, chân. Chữ trên màn hình càng ngắn càng tốt.
 
 ## Bài học cũ
-- Tiếng có hai đường độc lập trong `03-am-thanh.js`: thẻ audio (iPhone dùng trước cho câu nghe) và Web Audio (hiệu ứng, Android dùng trước). Đừng tin `state==="running"`: Safari có lúc báo vậy mà câm, phải xem đồng hồ có chạy. Thẻ audio phải được phát trong cú chạm đầu thì sau này mới tự phát được. Sửa tiếng thì chạy `kiem-tra/tieng.py`. Học sinh mất tiếng: gửi link kèm `#tieng` để khám. Không nhét âm thanh vào mã chính, vì nút Bắt đầu sẽ chết nhiều giây trên mạng chậm.
+- Tiếng có hai đường độc lập trong `03-am-thanh.js`: thẻ audio (iPhone dùng trước) và Web Audio (Android, máy tính dùng trước). Câu nghe và hiệu ứng luôn đi CÙNG một đường (`duong`): trước 20/12 hiệu ứng chỉ đi Web Audio, nên trên iPhone thầy nghe được câu hỏi mà mất hết hiệu ứng. Trên iPhone, hiệu ứng được tính sẵn thành đoạn WAV (`taoHu`) rồi phát bằng 5 thẻ audio (`KENH`), hỏng thì quay về Web Audio. Đừng tin `state==="running"`: Safari có lúc báo vậy mà câm. Thẻ audio phải được phát trong cú chạm đầu (`moKenh`) thì sau này mới tự phát được. Sửa tiếng thì chạy `kiem-tra/tieng.py`. Học sinh mất tiếng: gửi link kèm `#tieng` để khám. Không nhét âm thanh vào mã chính, vì nút Bắt đầu sẽ chết nhiều giây trên mạng chậm.
 - Hiệu ứng: gọi `keu("tên", combo)` trong `03-bo-tieng.js`, không tự tạo tiếng ở chỗ khác. Sửa tiếng xong chạy `cong-cu/do-tieng.py ghi` để cân độ to, rồi `kiem-tra/tieng.py`. Bộ vang chỉ tạo một lần, tạo mỗi tiếng một bộ thì hết bộ nhớ.
 - Nút Kiểm tra, Tiếp tục không có tiếng riêng, để chuỗi combo liền tai.
 - Câu sắp xếp lệch chỗ đúng một từ: cho xem lại một lượt, giữ combo, ghi lựa chọn số 5, bộ chấm tính nửa điểm. Tính đủ điểm thì số học sinh bị báo cao bậc tăng từ 9% lên 15% (mô phỏng).
 - Đo "chữ không nhảy" và "không cuộn" bằng bộ kiểm tra, đừng tin mắt.
 - Không có iPhone thật để thử. Nói rõ điều này khi báo cáo thay đổi về cảm ứng, âm thanh hoặc mép màn hình.
 - Độ khó hiện là ước lượng, chưa hiệu chỉnh bằng học sinh thật. Giám khảo AI giúp bắt câu sai bậc, không thay được người thật.
-- Đổi bậc hoặc độ khó nhiều câu: tăng `THANG` (`03-am-thanh.js`) và số đầu mã trong `pack()`. Đổi số ô chữ của một câu: tăng `v` trong `draw()` và `06-mo-dau.js`. Quên thì học sinh mất tiếng, thấy ô hỏng hoặc bị so điểm hai thang khác nhau.
+- Đổi bậc hoặc độ khó nhiều câu: tăng `THANG` (`03-am-thanh.js`) và `BANTHANG` (`08-ket-qua.js`). Đổi số ô chữ của một câu: tăng `v` trong `draw()` và `06-mo-dau.js`. Quên thì học sinh mất tiếng, thấy ô hỏng hoặc bị so điểm hai thang khác nhau.
 - Rung máy: Android dùng `rung()`. iPhone từ iOS 26.5 chặn trang web tự rung, đừng thử lại các mẹo cũ; dùng rung lắc màn hình `lac()`.
 - Cửa sổ mở bằng `moHop()`, đóng bằng dấu X góc phải, tối đa một dòng giải thích. Thầy không thích chữ giải thích dài.
+- Màn chào (`06-mo-dau.js`): chữ ký đứng 1,5 giây rồi mờ đi, bàn tay TAP đợi học sinh chạm (cú chạm này mở tiếng cho iPhone), bảng ngủ rồi nháy mắt "tinh", hỏi tên, chọn mức, chọn số câu, đếm Ready 3 2 1 Start. Mỗi phiên chỉ chiếu một lần; bộ kiểm tra bỏ qua bằng `BOCHAO`.
+- Trang kết quả có bốn màn trong `reveal()`: `#r1` trình độ; `#r2` thang đo và bộ lọc CEFR, IELTS, TOEIC, APTIS, VSTEP (mỗi thang một kiểu biểu đồ, một bảng màu, vẽ trong `08-thang-do.js`); `#r3` tự chạy chậm từng ý rồi tới lộ trình theo chứng chỉ đã chọn (`LOTRINH` trong `cau-hinh.js`); `#r4` gửi thầy, mở quà, thách đấu. `#r2` và `#r4` phải vừa một màn hình, không cuộn. Phần tử chờ hiện mang lớp `cho`. Thầy không muốn dòng giải thích nào, nên chữ "ước tính" nằm ngay trong hình.
+- Hộp quà khóa tới khi học sinh gửi kết quả; chạm lần hai vẫn mở, không giữ học sinh lại. Lớp trang trí (tia sáng, sao) phải có `pointer-events:none`, từng có lần che mất nút Zalo.
+- App Claude chặn bảng chia sẻ (`navigator.share`), nên nút Gửi qua Zalo và Rủ bạn bè chỉ thử được trên link thật. Bảng chia sẻ chỉ gửi được cho người đã là bạn trên Zalo, vì vậy phải giữ nút Kết bạn với thầy.
+- Độ khó (`mucKho` trong `cham-diem.js`), luật thầy quyết chiều 19/12: 10 câu đầu dễ để giữ mạch; đã có combo x10 thì mỗi câu đúng lên nửa bậc (bài 40 câu: 0,3 bậc); sai 2 câu liên tiếp thì xuống nửa bậc; sai một câu thì giữ nguyên. Sửa chỗ này thì mô phỏng lại cả 25 và 40 câu rồi chạy `kiem-tra/nguoi-dung.py`.
+- Không còn nút "Tôi không chắc" (thầy bỏ 18/12): học sinh không biết sẽ đoán. Mô phỏng: tỉ lệ bị báo cao bậc tăng từ khoảng 6 đến 7% lên 13 đến 16%. Thầy chọn chấm khắt khe hơn (19/12): `GUESS` 0,25 và `CHAT` trừ 0,1 bậc, kéo về khoảng 9% (25 câu) và 6% (40 câu). Mã kết quả đổi sang số đầu 4.
+- Sao và hạt: `emit()` tự đổi hướng để không bay qua mép trên, vì trên iPhone mép trên trang nằm ngay dưới thanh tiêu đề.
+- Nút tròn có chiều sâu: lồng hai hình tròn (xem `.spk`), đừng dùng bóng đổ lệch xuống, nhìn sẽ thành bầu dục.
+- Cấm bôi đen chữ khi giữ ngón tay: đặt `user-select:none` cho mọi phần tử, chỉ mở ở ô gõ, ảnh kết quả (giữ để lưu) và trang giáo viên. Thêm ô gõ mới thì không cần làm gì.
+- Nút giữ (`giuNut`): màu dâng do mã tính từng khung hình, không dùng transition hay animation của CSS, vì hai thứ đó từng làm nút xanh ngay lập tức.
+- Làm vội (`khoan()`, màn `#r0`): từ 40% số câu vừa sai vừa bấm dưới 2,5 giây (4,5 giây với dạng kéo thả), hoặc trung bình dưới 3,5 giây một câu mà đúng dưới nửa. Luôn cho nút "Vẫn xem kết quả".
+- "Bạn làm tốt" (`tags`) chỉ khen chủ đề làm đúng hết và không quá nửa bậc trên sức. `luong.py` kiểm tra bằng 200 bài giả.
+- Đừng đặt lớp `c0` đến `c4` cho hình vẽ: trùng với lớp có sẵn, từng làm mất chân của bảng.
+- Trang kết quả trên máy thấp (dưới 700px): luật riêng nằm CUỐI `giao-dien.css`, đặt lên trên thì bị đè.
+- Máy nóng, giật: thầy KHÔNG muốn cắt bớt hiệu ứng, phải làm cho nhẹ. Hiệu ứng chạy mãi chỉ được dịch, xoay, phóng to, đổi độ trong, trên một miếng riêng. Không làm chuyển động cho phần bên trong SVG, bóng đổ, nền, màu. Muốn quầng sáng thở thì chồng một lớp bóng đứng yên rồi đổi độ trong (`.quang`, `.lq`). Thang đo dùng `tachLop()`, bảng nhảy dùng `tachMat()`, tia nắng là ảnh vẽ sẵn (`tiaAnh`). Sửa xong chạy `kiem-tra/nhe-may.py`: mọi màn phải gần 0 lần vẽ lại mỗi giây.
+- Glow cột CEFR: thầy thích quầng mềm của bản đầu (`.quang`), không dùng viền trắng dày.
 - Đừng đưa số câu cho giám khảo: ngân hàng xếp theo bậc nên nhìn số là đoán được bậc.
+- Tên lớp dùng chung là bẫy: miệng nhân vật và mỏm kéo từng cùng tên `mom`, làm miệng đè lên mắt và mỏm lệch khỏi giữa. Miệng là `.lam`, tay nắm là `.nkeo`. Đặt tên lớp mới thì tìm trong cả `nguon/` trước.
+- Tấm giải thích dưới đáy là một tấm liền khối bo góc, tay nắm ở giữa và nằm trong tấm, là con trực tiếp của `.foot`. Đừng để trong `.fb`: lúc `.fb` trượt lên thì tay nắm lệch chỗ.
+- Mặt nhân vật thu nhỏ bằng `width` và `height`, không dùng `transform`: miệng là miếng riêng đang chạy `transform` nên sẽ đứng lại chỗ cũ.
+- Mốc combo (x5, x10, ...): chữ to hiện `MOC` = 1,45 giây, lớp phủ `#veil.chan` chặn mọi cú chạm tới khi xong.
+- Sao trên thanh combo là dải ảnh vẽ sẵn lặp mãi (`saoThanh`), mỗi lần chấm gỡ dải cũ rồi mới đặt dải mới. Hạt nổ dán từ ảnh nhỏ (`hat`), chỉ xóa vùng vừa vẽ.
+- Thư, tin nhắn trong câu đọc: xuống dòng trước tên người viết, trang tự thêm gạch ngang và viết nghiêng (`thu`).
+- Trang kết quả: ba ô Đúng, Combo, Thời gian là ba khối màu nổi có chiều sâu, thầy đã bác bản một thẻ trắng phẳng (20/12). Kỹ năng là biểu tượng nhạt, thanh phẳng, chữ đậm.
+- Tên "Thầy Khánh IELTS" có ở tiêu đề trang, đầu trang kết quả, nút share, tin gửi thầy, lời thách đấu, ảnh kết quả, ảnh xem trước link và chữ ký màn chào. Thầy từng bảo bỏ (19/12) rồi bảo khôi phục hết (20/12): đừng tự bỏ lại.
+- Trình duyệt trong Zalo tự chèn mã riêng và mã đó hay hỏng (`zaloJSV2`, dòng 1). Hộp báo lỗi chỉ được hiện lỗi của chính trang, xem `loiNgoai` trong `trang.html`.
+- Mã kết quả KB3 (`pack`, `unpack`): cả bài nén thành một số lớn, dài khoảng 42 ký tự (25 câu) hoặc 57 (40 câu), bằng nửa mã cũ. Không chứa tên (trang giáo viên lấy tên từ dòng "Tên: bậc" trong tin nhắn) và không giữ thứ tự làm bài. Đổi thang điểm thì tăng `BANTHANG`. Mã KB1, KB2 vẫn phải đọc được.
