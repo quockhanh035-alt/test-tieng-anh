@@ -4,6 +4,7 @@ const GIOT=(()=>{
  const not=s=>523.25*2**(s/12);   // s = số nửa cung tính từ nốt Đô
  /* Combo 1 đến 4: bản thầy thích, leo từng nốt. Từ 6 trở đi: hợp âm căng dần rồi giải quyết ở mốc 10, 15, 20; mỗi chặng 5 câu nâng giọng thêm. */
  const LEO=[0,2,4,7,9,12],TANG=[0,2,4,5,7,9,9],NAC=[[0,7],[0,5,9],[4,7,12],[7,11,14,19]],CHU=[12,16,19,24],MOC=[[CHU],[[11,14,19,23],CHU],[[9,12,17,21],[11,14,19,23],CHU]];
+ const BAC=n=>n>=100?[-5,-3,-1,0,2,4,5,7,9,11,12,14,16,17,19,21,23,24][Math.min(17,n-100)]:[0,4,7,12,16,19][Math.min(5,n)];
  const TO=/*TO*/{bam:0.5,vao:0.52,muc:0.75,canh:0.98,cham:1.02,tha:0.48,cap:1.14,nham:0.64,dung:0.66,moc:0.44,sai:0.67,ketqua:0.44,bac:0.72,moi:0.54,nhay:0.52,giu:1.77,chup:0.87,viet:0.37}/*HET*/;
  const kho=new WeakMap(),phong=new WeakMap();   // phong: một bộ vang dùng chung cho mọi tiếng, tạo mỗi tiếng một bộ thì hết bộ nhớ
  /* tiếng gió và tiếng vang: tính một lần cho mỗi bộ phát */
@@ -35,7 +36,9 @@ const GIOT=(()=>{
    cap(){giot(not([0,4,7,12,16][n-1]),0,.9,.2);lanh(not([12,16,19,24,28][n-1]),.05,.5)},
    nham(){keo("sine",440,349,.12,0,.16,.5);keo("triangle",440,349,.12,0,.12,.14)},
    sai(){keo("sine",466,392,.16,0,.16,.5);keo("triangle",466,392,.12,0,.12,.12);keo("sine",370,294,.28,.15,.28,.5);keo("triangle",370,294,.22,.15,.22,.16)},
-   /* n từ 100 trở lên: thang dài (IELTS đi từng nửa band), mỗi nấc cao hơn nấc trước một bậc gam, lên đều từ đầu tới cuối, không lặp */bac(){const h=n>=100?[-5,-3,-1,0,2,4,5,7,9,11,12,14,16,17,19,21,23,24][Math.min(17,n-100)]:[0,4,7,12,16,19][n];giot(not(h),0,.9,.24);em(not(h),.01,.4,.08)},
+   /* leo thang. n dưới 100: thang ngắn, mỗi nấc nhảy một quãng rộng. 100 trở lên: thang dài (IELTS, lộ trình), lên đều từng bậc gam, không lặp. 200 trở lên: hợp âm chốt ở nấc cuối, luôn cao hơn nốt vừa kêu (200 + số nửa cung) */
+   bac(){if(n>=200){const h=n-200;[4,7,12].forEach((s,i)=>giot(not(h+s),i*.07,.75+.1*i,.2+.1*i));em(not(h+12),.15,.6,.1);lanh(not(Math.min(43,h+24)),.22,.6);lanh(not(Math.min(43,h+28)),.3,.4);return}
+    const h=BAC(n);giot(not(h),0,.9,.24);em(not(h),.01,.4,.08)},
    dung(){
     if(n<5){const a=not(LEO[j]),b=not(LEO[j+2]);giot(a,0,.9);giot(b,.08,1.1,.3);em(b,.09,.4,.1);return}
     const A=NAC[j],d=[.075,.055,.052,.042][j],z=(A.length-1)*d;
@@ -56,7 +59,7 @@ const GIOT=(()=>{
    chup(){gio(6500,3000,0,.024,2.4,.001,.6);gio(2300,900,.012,.034,1.7,.001,.9);gio(5200,2500,.085,.022,2.1,.001,.6);gio(1700,650,.1,.045,1.6,.001,.9);for(let i=0;i<20;i++)gio(1450+(i%2)*300,1250,.24+i*.031,.03,.2,.005,4)},
    /* nét bút viết ngày lên ảnh */
    viet(){gio(3000,5200,0,.07,.8,.015,1.3)},
-   moi(){giot(not(9),0,.9);giot(not(14),.09,.9);giot(not(19),.18,.8,.28);lanh(not(26),.26,.6)}})[luc]()},{LUC:["bac","bam","vao","muc","canh","cham","tha","cap","nham","dung","moc","sai","ketqua","moi","nhay","giu","chup","viet"]})})();
+   moi(){giot(not(9),0,.9);giot(not(14),.09,.9);giot(not(19),.18,.8,.28);lanh(not(26),.26,.6)}})[luc]()},{BAC,LUC:["bac","bam","vao","muc","canh","cham","tha","cap","nham","dung","moc","sai","ketqua","moi","nhay","giu","chup","viet"]})})();
 /* ---------- phát hiệu ứng trong app ---------- */
 /* Hiệu ứng đi cùng đường với câu nghe (biến duong), nên nghe được câu hỏi thì cũng nghe được hiệu ứng:
    "web": máy tạo tiếng ngay lúc cần, qua Web Audio (Android, máy tính).
@@ -76,7 +79,7 @@ function keuWeb(luc,n){try{wake();const c=ac,t=Date.now(),f=()=>{
  if(c.state==="running")f();else c.resume().then(()=>{if(c===ac&&Date.now()-t<400&&!dangDoc())f()}).catch(()=>{})}catch(e){}}
 /* KENH: 5 thẻ audio, mỗi thẻ nhớ đang giữ tiếng nào (k). khoHu: tiếng đang tính, sanHu: địa chỉ tiếng đã tính xong. */
 const KENH=Array.from({length:5},()=>{const a=new Audio();a.preload="auto";a.setAttribute("playsinline","");return{a,k:"",lan:0,mo:false}}),khoHu={},sanHu={};
-const tenHu=(luc,n)=>/^(cap|giu|bac|dung|moc)$/.test(luc)?luc+"-"+(n||1):luc,ranh=e=>e.a.paused||e.a.ended;
+/* nấc 0 phải khác nấc 1: từng dùng chung một tên nên hai nấc đầu của thang kêu y hệt nhau trên iPhone */const tenHu=(luc,n)=>/^(cap|giu|bac|dung|moc)$/.test(luc)?luc+"-"+(n===undefined?1:n):luc,ranh=e=>e.a.paused||e.a.ended;
 /* tính một hiệu ứng thành đoạn tiếng WAV, cắt phần im lặng ở cuối */
 function taoHu(luc,n){const k=tenHu(luc,n);return khoHu[k]||(khoHu[k]=(async()=>{
   const R=44100,c=new (window.OfflineAudioContext||window.webkitOfflineAudioContext)(2,R*(luc==="moc"||luc==="ketqua"?4:2),R);GIOT(c,raHu(c),luc,.005,n);
@@ -99,7 +102,7 @@ function napHu(luc,n){if(duong!=="the"||!huBat)return;const k=tenHu(luc,n);taoHu
 /* mở khóa 5 thẻ, phải nằm trong cú chạm của học sinh */
 function moKenh(){KENH.forEach(e=>{if(e.mo||!ranh(e))return;e.mo=true;e.k="";try{e.a.src=SILENT;const p=e.a.play();if(p&&p.catch)p.catch(x=>{if(x.name==="NotAllowedError")e.mo=false})}catch(x){e.mo=false}})}
 /* lúc rảnh tính sẵn các tiếng hay dùng, tiếng cần trước thì tính trước */
-if(duong==="the")(async()=>{const L=["cham","nhay","bam","muc","canh","vao","sai","nham","tha","ketqua","moi","chup","viet"].map(l=>[l]);for(let i=0;i<8;i++){if(i<5)L.push(["cap",i+1]);if(i&&i<6)L.push(["bac",i]);L.push(["giu",i+1])}
+if(duong==="the")(async()=>{const L=["cham","nhay","bam","muc","canh","vao","sai","nham","tha","ketqua","moi","chup","viet"].map(l=>[l]);for(let i=0;i<8;i++){if(i<5)L.push(["cap",i+1]);if(i<6)L.push(["bac",i]);L.push(["giu",i+1])}
  for(const [l,n] of L){try{await taoHu(l,n)}catch(e){}await new Promise(r=>setTimeout(r,60))}})();
 /* im dần trước khi đọc câu nghe */
 function imHu(){KENH.forEach(e=>{if(e.k&&!ranh(e))e.a.pause()});const g=huRa;huRa=null;if(g)try{g.gain.setTargetAtTime(0,g.context.currentTime,.08);setTimeout(()=>g.disconnect(),700)}catch(e){}}

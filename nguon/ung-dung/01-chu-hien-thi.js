@@ -13,4 +13,12 @@ const BH=[[["👀","Biết vài từ quen thuộc"],["👋","Chào hỏi đượ
 [["✈️","Tự xoay xở khi du lịch"],["🗣️","Kể chuyện, nêu ý kiến"],["🎧","Nghe hiểu chuyện quen"]],
 [["📰","Đọc hiểu bài khó"],["😎","Nói chuyện khá tự nhiên"],["✍️","Viết rõ ý, có lý lẽ"]],
 [["📚","Hiểu bài dài và khó"],["🤫","Hiểu cả ý nói ngầm"],["🎤","Nói trôi chảy, ít vấp"]]];
+/* Từng bậc làm được gì ở bốn kỹ năng: l nghe, r đọc, n nói, w viết. Viết gọn theo bảng tự đánh giá của CEFR. */
+const LAMDUOC=[
+{l:"Nghe ra vài từ quen khi nói thật chậm",r:"Nhận ra vài từ, tên và con số",n:"Chào hỏi, nói được tên mình",w:"Viết được tên, số và vài từ"},
+{l:"Hiểu câu rất ngắn về bản thân, gia đình",r:"Đọc biển báo, thực đơn, tin nhắn ngắn",n:"Hỏi và trả lời câu đơn giản về mình",w:"Điền phiếu thông tin, viết vài câu"},
+{l:"Nắm ý chính của thông báo ngắn, rõ",r:"Tìm thông tin trong quảng cáo, lịch, email",n:"Kể việc hằng ngày, mua đồ, hỏi đường",w:"Viết tin nhắn và email ngắn"},
+{l:"Nghe hiểu chuyện quen ở lớp, ở chỗ làm",r:"Đọc hiểu bài viết dùng từ thông dụng",n:"Kể chuyện, nêu ý kiến kèm lý do",w:"Viết đoạn văn liền mạch về chủ đề quen"},
+{l:"Theo được bài nói dài, tin tức, nhiều phim",r:"Đọc bài báo có quan điểm riêng",n:"Nói chuyện khá tự nhiên với người bản xứ",w:"Viết luận rõ ý, có lý lẽ hai phía"},
+{l:"Hiểu bài nói dài, cả khi ý không nói thẳng",r:"Hiểu văn bản dài, khó, nhiều văn phong",n:"Diễn đạt trôi chảy, ít phải tìm từ",w:"Viết chặt chẽ về chủ đề khó"}];
 const SN={g:"Ngữ pháp",v:"Từ vựng",l:"Nghe",r:"Đọc"}, TOTAL=25, N=()=>S&&S.total||TOTAL;

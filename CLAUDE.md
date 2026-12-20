@@ -128,7 +128,7 @@ Thoáng, ít chữ, ít màu: xanh aqua #85CED1, xanh đậm #0B3338, vàng #FFD
 - "Bạn làm tốt" (`tags`) chỉ khen chủ đề làm đúng hết và không quá nửa bậc trên sức. `luong.py` kiểm tra bằng 200 bài giả.
 - Đừng đặt lớp `c0` đến `c4` cho hình vẽ: trùng với lớp có sẵn, từng làm mất chân của bảng.
 - Trang kết quả trên máy thấp (dưới 700px): luật riêng nằm CUỐI `giao-dien.css`, đặt lên trên thì bị đè.
-- Máy nóng, giật: thầy KHÔNG muốn cắt bớt hiệu ứng, phải làm cho nhẹ. Hiệu ứng chạy mãi chỉ được dịch, xoay, phóng to, đổi độ trong, trên một miếng riêng. Không làm chuyển động cho phần bên trong SVG, bóng đổ, nền, màu. Muốn quầng sáng thở thì chồng một lớp bóng đứng yên rồi đổi độ trong (`.quang`, `.lq`). Thang đo dùng `tachLop()`, bảng nhảy dùng `tachMat()`, tia nắng là ảnh vẽ sẵn (`tiaAnh`). Sửa xong chạy `kiem-tra/nhe-may.py`: mọi màn phải gần 0 lần vẽ lại mỗi giây.
+- Máy nóng, giật: thầy KHÔNG muốn cắt bớt hiệu ứng, phải làm cho nhẹ. Hiệu ứng chạy mãi chỉ được dịch, xoay, phóng to, đổi độ trong, trên một miếng riêng. Không làm chuyển động cho phần bên trong SVG, bóng đổ, nền, màu. Muốn quầng sáng thở thì chồng một lớp bóng đứng yên rồi đổi độ trong (`.quang`, `.lq`). Thang đo dùng `tachNac()` (cột, sao, kim) và `tachLop()` (số điểm, lấp lánh), bảng nhảy dùng `tachMat()`, tia nắng là ảnh vẽ sẵn (`tiaAnh`). Sửa xong chạy `kiem-tra/nhe-may.py`: mọi màn phải gần 0 lần vẽ lại mỗi giây.
 - Glow cột CEFR: thầy thích quầng mềm của bản đầu (`.quang`), không dùng viền trắng dày.
 - Đừng đưa số câu cho giám khảo: ngân hàng xếp theo bậc nên nhìn số là đoán được bậc.
 - Tên lớp dùng chung là bẫy: miệng nhân vật và mỏm kéo từng cùng tên `mom`, làm miệng đè lên mắt và mỏm lệch khỏi giữa. Miệng là `.lam`, tay nắm là `.nkeo`. Đặt tên lớp mới thì tìm trong cả `nguon/` trước.
@@ -141,3 +141,10 @@ Thoáng, ít chữ, ít màu: xanh aqua #85CED1, xanh đậm #0B3338, vàng #FFD
 - Tên "Thầy Khánh IELTS" có ở tiêu đề trang, đầu trang kết quả, nút share, tin gửi thầy, lời thách đấu, ảnh kết quả, ảnh xem trước link và chữ ký màn chào. Thầy từng bảo bỏ (19/12) rồi bảo khôi phục hết (20/12): đừng tự bỏ lại.
 - Trình duyệt trong Zalo tự chèn mã riêng và mã đó hay hỏng (`zaloJSV2`, dòng 1). Hộp báo lỗi chỉ được hiện lỗi của chính trang, xem `loiNgoai` trong `trang.html`.
 - Mã kết quả KB3 (`pack`, `unpack`): cả bài nén thành một số lớn, dài khoảng 42 ký tự (25 câu) hoặc 57 (40 câu), bằng nửa mã cũ. Không chứa tên (trang giáo viên lấy tên từ dòng "Tên: bậc" trong tin nhắn) và không giữ thứ tự làm bài. Đổi thang điểm thì tăng `BANTHANG`. Mã KB1, KB2 vẫn phải đọc được.
+- Trang kết quả gọi học sinh bằng TÊN, không dùng chữ "bạn" (thầy dặn 20/12), trừ "Rủ bạn bè", "Kết bạn với thầy". Dùng `tenGoi()`: tên dài lấy hai chữ cuối. `luong.py` canh việc này.
+- Nhân vật ở thang đo và lộ trình là miếng riêng có bảng tên (`NV()`), nảy cả miếng. Đừng cho nét bên trong SVG tự chạy: từng bị cắt mất mép trên khi nảy.
+- Số điểm bay từ thang đo sang lộ trình: đo vị trí khi đã tắt hiệu ứng trồi của màn, đừng bật lại hiệu ứng đó giữa chừng, và chép cả nhịp đập (`ghiNhip`, `noiNhip`). Thiếu một trong ba thì số nhảy một cái lúc cất cánh hoặc hạ cánh. `luong.py` đo từng khung hình.
+- Tiếng leo thang: nấc 0 và nấc 1 từng trùng tên nên kêu y hệt nhau trên iPhone (`tenHu`). Nấc sau phải cao hơn nấc trước, tiếng chốt cao hơn nốt cuối.
+- Lộ trình: các nấc ở `MOCDO`, chữ từng nấc ở `CANHOC`, đề thi ở `DETHI`, cách ôn ở `CACHON` (đều trong `cau-hinh.js`, thầy duyệt chữ). Chạm vào mục nào thì mở tấm `#dct` (`08b-chi-tiet.js`), ghép từ bài làm của chính em đó. Không dùng AI, không có máy chủ.
+- Ô Rủ bạn bè tính mọi cỡ theo khung (`--c`, đơn vị cqh, cqw), nên iPad và máy tính tự to ra.
+- Viền số điểm (`so3` trong `08-thang-do.js`) phải mỏng.
