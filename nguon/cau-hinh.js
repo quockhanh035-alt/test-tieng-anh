@@ -10,8 +10,8 @@ const LOTRINH={
  APTIS:{thi:["🎯","Luyện thi APTIS","Ngữ pháp, từ vựng và đủ 4 kỹ năng",""],cao:["🧗","APTIS nâng cao","Nói và Viết gãy gọn, đúng giờ",""],dich:["","","","B2","C","C"]},
  VSTEP:{thi:["🎯","Luyện thi VSTEP","Đủ 4 kỹ năng, nhắm bậc 4",""],cao:["🧗","VSTEP nâng cao","Luyện Viết, Nói theo đề, nhắm 8.5",""],dich:["","","","Bậc 4","Bậc 5","Bậc 5"]}
 };
-/* Số giờ cho mỗi nấc, hiện là "100+ giờ". Thầy chọn con số ước chừng, không cần chính xác (21/12). Cơ sở: Cambridge English ghi khoảng 200 giờ cho mỗi bậc CEFR từ A2 trở lên, mỗi nấc ở đây là nửa bậc. Để 0 thì ẩn. */
-const GIONAC=100;
+/* Số giờ cho mỗi nấc, hiện là "90+ giờ". Thầy chọn con số ước chừng, không cần chính xác; 100 nghe nhiều quá (21/12). Cơ sở: Cambridge English ghi khoảng 200 giờ cho mỗi bậc CEFR từ A2 trở lên, mỗi nấc ở đây là nửa bậc. Để 0 thì ẩn. */
+const GIONAC=90;
 /* Các nấc trên lộ trình: [vị trí, tên nấc]. Vị trí 3 là vừa chạm B1, 3.5 là giữa B1, 4 là vừa chạm B2. */
 const MOCDO={
  CEFR:[[1,"A1"],[2,"A2"],[2.5,"A2+"],[3,"B1"],[3.5,"B1+"],[4,"B2"],[4.5,"B2+"],[5,"C1"]],

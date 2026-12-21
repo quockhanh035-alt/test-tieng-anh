@@ -64,11 +64,11 @@ function result(r,g,tu){
  const TAY=matchMedia("(pointer:coarse)").matches,SHR=!!navigator.share&&TAY,MO=!!ZALO&&(TAY||!/zaloapp\.com/.test(ZALO)); /* SHR: bảng chia sẻ của điện thoại. MO: mở thẳng Zalo thầy; link mã QR mở trên máy tính chỉ ra trang chủ Zalo nên ẩn */
  const VE='<button class="ve" type="button" aria-label="Quay lại"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>',ZLOGO='<img class="zlogo" src="data:image/png;base64,/*LOGOZALO*/" alt="" aria-hidden="true">';
  const hang=(e,t,ct)=>`<li class="cho" data-ct="${esc(ct)}"><span class="e">${e}</span><b>${t}</b>${XEM}</li>`,the=(lop,e,t,ds)=>ds?`<section class="card ${lop} cho"><h2><span class="e">${e}</span>${t}</h2><ul class="ds">${ds}</ul></section>`:"";
- $("#res").innerHTML=`<section class="trg" id="r1"><div class="top"><div class="brand">Thầy Khánh IELTS</div></div><h1 class="an">Kết quả của ${esc(r.name)}</h1><div class="bw"></div><div class="cards">
+ $("#res").innerHTML=`<section class="trg" id="r1"><h1 class="an">Kết quả của ${esc(r.name)}</h1><div class="bw"></div><div class="cards">
  <section class="card cho">${skillRows(g)}</section>
  <div class="st"><div class="cho">Đúng<b>0</b></div><div class="cho">Combo<b>x0</b></div><div class="cho">Thời gian<b>0:00</b></div></div>
  ${noL?`<p class="note cho">${TE} chưa làm phần nghe.</p>`:""}</div>
- <div class="chan cho"><button class="btn wide vangn" id="t2" style="${motDong("Xem báo cáo của "+TEN)}">Xem báo cáo của ${TE}</button></div></section>
+ <div class="chan cho"><div class="g1">${SHR||!MO?`<button class="btn zl xanh" id="zs1">${ZLOGO}Share cho thầy Khánh</button>`:`<a class="btn zl xanh" id="zl1" href="${esc(zaloUrl())}" target="_blank" rel="noopener">${ZLOGO}Share cho thầy Khánh</a>`}<button class="btn sec" id="im1" aria-label="Lưu ảnh kết quả">📸</button></div><button class="btn wide vangn giu" id="t2" style="${motDong("Xem báo cáo của "+TEN)}"><i></i><span>Xem báo cáo của ${TE}</span></button></div></section>
  <section class="trg" id="r2" hidden><div class="top">${VE}<h1 class="an">Thang đo trình độ</h1></div>
  <div class="khung"></div>
  <div class="loc" role="radiogroup" aria-label="Chọn chứng chỉ">${Object.keys(THANGDO).map(k=>`<button type="button" role="radio" data-k="${k}" style="--nut:${THANGDO[k].nut};--chu:${THANGDO[k].chu}">${k}</button>`).join("")}</div>
@@ -80,16 +80,17 @@ function result(r,g,tu){
  ${the("tC","🔥",`${TE} nên ôn lại`,tg.w.map(x=>hang(emo(x,tg.S0[x]),esc(x),"cd:"+x)).join(""))}
  <section class="card tD cho"><h2><span class="e">🗺️</span><span id="tlo"></span></h2><ol class="lo"></ol></section>
  <div class="dan">${NV("#F4BE66",TEN)}</div></div>
- <button class="btn wide giu cho" id="t4" style="${motDong(TEN+" đã hiểu trình độ của mình!")}"><i></i><span>${TE} đã hiểu trình độ của mình!</span></button></section>
+ <button class="btn wide giu cho khoa" id="t4"><i></i><span></span></button></section>
  <section class="trg" id="r4" hidden><div class="top">${VE}<button class="lai giu" id="again"><i></i><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12a8 8 0 1 1-2.6-5.900M20 3.500v4.800h-4.800"/></svg>Làm lại bài</span></button></div><h1 class="an">Gửi kết quả và thách bạn bè</h1><div class="bw"></div>
  <section class="card gui">${SHR||!MO?`<button class="btn zl xanh" id="zs">${ZLOGO}Share kết quả cho thầy Khánh!!!</button>`:`<a class="btn zl xanh" id="zl" href="${esc(zaloUrl())}" target="_blank" rel="noopener">${ZLOGO}Share kết quả cho thầy Khánh!!!</a>`}<div class="doi"><button class="btn sec" id="im"><span class="e">📸</span>Lưu ảnh kết quả</button>${SHR&&MO?`<a class="btn sec" id="zl" href="${esc(zaloUrl())}" target="_blank" rel="noopener"><span class="e vay">👋</span>Kết bạn với thầy</a>`:""}</div></section>
  <div class="o4"><span class="den" aria-hidden="true"></span><button class="qua khoa an0" id="qua" aria-label="Hộp quà"><span class="tia"></span>${QUA}<b></b></button>
  <button class="moi" hidden aria-label="Rủ bạn bè, xem tiếng Anh ai giỏi hơn"><span class="dau"><span class="mat">${NHO("#00A9B8","#fff","m1")}<b>${TE}</b></span><b class="vs">VS</b><span class="mat">${NHO("#7A2BF0","#fff","m2")}<b>Bạn bè</b></span></span><strong class="ai" aria-hidden="true">${[..."Xem tiếng Anh|ai giỏi hơn?"].map((c,i)=>c==="|"?"<br><u>&nbsp;</u>":`<i style="--i:${i}">${c===" "?"&nbsp;":c}</i>`).join("")}</strong><span class="m0">Rủ bạn bè ngay <i>👉</i></span></button></div></section>`;
  show("res");board($("#r1 .bw"),"win","up",`<div class="cua" style="font-size:min(1em,calc((100vw - 112px)/${em("Trình độ ước tính của "+r.name,600).toFixed(1)}))">Trình độ ước tính của ${esc(r.name)}</div><div class="lvl">${LV[g.lv]}</div>`,"21,18");$("#r1 .bw").classList.add("mua");tachMat($("#r1 .bw"));
  const w4=$("#r4 .bw");board(w4,"hi","one",'<div class="tx"></div>',"44,36");let cau="";const noi=t=>{cau=t;lay(w4,[[[esc(t),undefined,t]]],1.3,700);const x=w4.querySelector(".tx");if(!CALM)x.animate([{opacity:0,transform:"scale(.8)"},{opacity:1,transform:"none"}],{duration:260,easing:"cubic-bezier(.3,1.6,.5,1)"})};noi(`Cảm ơn ${TEN}!`);w4.classList.add("nhe");
- const giu=()=>{try{sessionStorage.setItem("kb_res",JSON.stringify({at:Date.now(),r}))}catch(_){}};
+ /* nhớ bài để quay lại từ Zalo không mất kết quả. tu: màn mở lại (gửi ở màn đầu thì về màn đầu, đi tiếp được) */
+ const giu=(tu=4)=>{try{sessionStorage.setItem("kb_res",JSON.stringify({at:Date.now(),r,tu}))}catch(_){}};
  /* gửi xong thì hộp quà mở khóa. Chưa gửi mà chạm quà: lần đầu bảng nhắc gửi thầy, lần sau vẫn mở, không giữ học sinh lại. */
- const qua=$("#qua"),nhan=qua.querySelector("b");let gui=tu===4,lan=0;/* lời nhắc dưới hộp quà chỉ hiện sau khi học sinh chạm thử vào hộp lúc còn khóa */nhan.textContent=gui?"Mở quà 🎁":`${TEN} share với thầy Khánh để nhận quà!!!`;nhan.hidden=!gui;if(gui)qua.classList.remove("khoa");
+ const qua=$("#qua"),nhan=qua.querySelector("b");let gui=!!tu,lan=0;/* lời nhắc dưới hộp quà chỉ hiện sau khi học sinh chạm thử vào hộp lúc còn khóa */nhan.textContent=gui?"Mở quà 🎁":`${TEN} share với thầy Khánh để nhận quà!!!`;nhan.hidden=!gui;if(gui)qua.classList.remove("khoa");
  const daGui=()=>{if(gui)return;gui=true;qua.classList.remove("khoa");nhan.textContent="Mở quà 🎁";nhan.hidden=false;noi(`${TEN} ơi, mở quà nào!`);mood(w4,"win","up");keu("cap",5);rung([20,40,40])};
  qua.onclick=()=>{if(qua.classList.contains("mo"))return;if(!gui&&!lan++){qua.classList.remove("lac");void qua.offsetWidth;qua.classList.add("lac");const z=$("#r4 .xanh");z.classList.remove("nhac");void z.offsetWidth;z.classList.add("nhac");nhan.hidden=false;nhan.classList.add("bong");noi(`${TEN} share trước nhé!`);mood(w4,"gap","one");keu("nham");return}
   qua.classList.add("mo");keu("moc",5);rung([25,40,25,40,70]);confetti();const b=qua.getBoundingClientRect();emit(b.left+b.width/2,b.top+b.height*.4,44,{a0:0,a1:6.283,v:230,T:820,c:PAL[3],s:13,star:true});mood(w4,"win","up");noi(`${TEN} thách đấu ngay!`);setTimeout(()=>{if(!$("#r4").hidden)noi(`Ai giỏi hơn ${TEN}?`)},2600);
@@ -100,10 +101,13 @@ function result(r,g,tu){
  THACH=LOIMOI.replace("{ten}",r.name).replace("{dung}",ok+"/"+r.ans.length).replace("{combo}",best);$("#diem").textContent=`${r.name}: ${ok}/${r.ans.length} câu, combo x${best}`;
  reveal(r,g,ok,r.ans.length,best,sec,tu,TEN,tg);
  const tin=()=>`Em chào thầy Khánh, em gửi kết quả test tiếng Anh ạ.\n${r.name}: ${LV[g.lv]}, IELTS ước tính ${ielts(g)}\nĐúng ${ok}/${r.ans.length}, combo x${best}, ${Math.max(1,Math.round(r.ms/6e4))} phút\n${SKILLS.filter(s=>g.skills[s]).map(s=>SN[s]+" "+LV[g.skills[s].lv]).join(", ")}\n${r.thi==="CEFR"?"":`Em muốn học ${r.thi}\n`}Mã: ${code}`;
- if(MO)$("#zl").onclick=e=>{if(!copyNow(tin())){e.preventDefault();toast("Không sao chép được, hãy dùng nút Lưu ảnh kết quả");return}giu();toast("Kết bạn xong, dán tin vào khung chat nhé 💬");setTimeout(daGui,600)};
+ /* hai chỗ gửi thầy: đáy màn đầu (học sinh hay gửi ngay ở đây) và màn cuối. Cùng một cách gửi. */
+ const quaZalo=m=>e=>{if(!copyNow(tin())){e.preventDefault();toast("Không sao chép được, hãy dùng nút Lưu ảnh kết quả");return}giu(m);toast("Kết bạn xong, dán tin vào khung chat nhé 💬");setTimeout(daGui,600)};
+ if(MO){$("#zl").onclick=quaZalo(4);if($("#zl1"))$("#zl1").onclick=quaZalo(1)}
  /* bảng chia sẻ mở với tin đã soạn sẵn; chép tin chỉ là đường lùi khi máy không có bảng chia sẻ */
- if($("#zs"))$("#zs").onclick=()=>{giu();if(!SHR){copy(tin(),"Đã chép kết quả, mở Zalo rồi dán gửi thầy").then(daGui);return}const c=copyOld(tin());navigator.share({text:tin()}).then(daGui).catch(e=>{if(e.name==="AbortError"||e.name==="InvalidStateError")return;toast(c?"Máy chưa mở được chia sẻ. Đã chép sẵn tin, dán vào Zalo nhé":"Không mở được, hãy dùng nút Lưu ảnh kết quả");if(c)daGui()})};
- $("#im").onclick=()=>{keu("chup");rung(20);const f=$("#flash");f.classList.remove("go");void f.offsetWidth;f.classList.add("go");picture(r,g,r.thi)};giuNut($("#again"),()=>{try{sessionStorage.removeItem("kb_res")}catch(_){}location.reload()})}
+ const chiaSe=m=>()=>{giu(m);if(!SHR){copy(tin(),"Đã chép kết quả, mở Zalo rồi dán gửi thầy").then(daGui);return}const c=copyOld(tin());navigator.share({text:tin()}).then(daGui).catch(e=>{if(e.name==="AbortError"||e.name==="InvalidStateError")return;toast(c?"Máy chưa mở được chia sẻ. Đã chép sẵn tin, dán vào Zalo nhé":"Không mở được, hãy dùng nút Lưu ảnh kết quả");if(c)daGui()})};
+ if($("#zs"))$("#zs").onclick=chiaSe(4);if($("#zs1"))$("#zs1").onclick=chiaSe(1);
+ $("#im").onclick=$("#im1").onclick=()=>{keu("chup");rung(20);const f=$("#flash");f.classList.remove("go");void f.offsetWidth;f.classList.add("go");picture(r,g,r.thi)};giuNut($("#again"),()=>{try{sessionStorage.removeItem("kb_res")}catch(_){}location.reload()})}
 const zaloUrl=()=>/^https:/.test(ZALO)?ZALO:"https://zalo.me/"+ZALO.replace(/\D/g,"");
 function copyOld(t){let ok=false;const a=document.createElement("textarea");a.value=t;a.readOnly=true;a.style.cssText="position:fixed;top:0;left:0;opacity:0;font-size:16px";document.body.append(a);a.select();a.setSelectionRange(0,t.length);try{ok=document.execCommand("copy")}catch(_){}a.remove();return ok}
 /* chép ngay trong cú chạm, không chờ, để trình duyệt vẫn cho mở Zalo */
@@ -152,17 +156,22 @@ function reveal(r,g,ok,n,best,sec,tu,TEN,tg){const TE=esc(TEN);const lv=$("#r1 .
    setTimeout(()=>{if(me!==luot||!con(2))return;if(i<B.length-1)return b(i+1);tach();no(nv1,.6,36,{v:170,T:760,c:PAL[1],s:12});kt(2,"bac",200+GIOT.BAC(dai?100+i:i));rung(30)},ms)};setTimeout(()=>b(0),260)};
  document.querySelectorAll("#r2 .loc button").forEach(b=>b.onclick=()=>{keu("muc");chon(b.dataset.k)});
  /* lộ trình theo chứng chỉ đã chọn và bậc hiện tại: mỗi chặng là một khóa, trong chặng có nhiều nấc điểm, bấm vào từng nấc để xem phải học gì */
+ /* nút cuối màn lộ trình: xám, ghi "Xem chi tiết 2/5" tới khi mở hết các mục của lộ trình, rồi mới xanh lên và giữ được (thầy dặn 21/12). Chạm lúc còn xám thì mở mục chưa xem kế tiếp. */
+ const muc=()=>[...document.querySelectorAll("#r3 .lo [data-ct]")],conLai=()=>muc().filter(e=>!e.classList.contains("da")).length;
+ const capNhat=()=>{const t4=$("#t4"),c=conLai(),L=muc().length,t=c?`Xem chi tiết ${L-c}/${L}`:`${TEN} đã hiểu trình độ của mình!`,cu=t4.classList.contains("khoa");t4.classList.toggle("khoa",!!c);t4.setAttribute("style",motDong(t));t4.querySelector("span").textContent=t;if(cu&&!c&&t4.classList.contains("hien")){t4.classList.remove("hien");void t4.offsetWidth;t4.classList.add("hien")}};
+ /* bàn tay ở màn chào chạm mẫu hai lần vào nút Xem đang thấy trên màn (không thấy thì chạm vào nút xám) */
+ const tayChi=()=>{const m=document.querySelector(".tp .cho0");if(CALM||!m||!conLai())return;const ok=e=>{const b=e.getBoundingClientRect();return b.top>60&&b.bottom<innerHeight-20},x=muc().filter(e=>!e.classList.contains("da")).map(e=>e.querySelector(".xp")).filter(e=>e&&ok(e)).pop()||$("#t4"),b=x.getBoundingClientRect(),d=document.createElement("div");d.className="tay1 tap";d.append(m.cloneNode(true));d.style.left=(b.left+scrollX+b.width/2-18)+"px";d.style.top=(b.top+scrollY+b.height/2-18)+"px";document.body.append(d);const bo=()=>d.remove();setTimeout(bo,2650);addEventListener("pointerdown",bo,{once:true})};
  const loTrinh=()=>{const L=LOTRINH[r.thi],k=g.lv,d0=k<2?L.dich[3]:k<4?L.dich[4]:L.dich[5],CC=r.thi==="CEFR"?"":r.thi+" ";
   const vs=r.thi==="VSTEP"?["","","","4.0 – 5.5 điểm","6.0 – 8.0 điểm","8.5 – 10 điểm"][k]:"";$("#r3 .tS").innerHTML=`<small>${r.thi} ước tính của ${TE}</small>${soAnh?`<span class="soa" role="img" aria-label="${quyDoi(r.thi,g)}">${soSvg(soAnh)}</span>`:`<strong style="${r.thi==="CEFR"?`--so:${LC[k]}`:""}">${quyDoi(r.thi,g)}</strong>`}${vs?`<em>${vs}</em>`:""}`;T[2].classList.toggle("sang",r.thi==="VSTEP");
   $("#tlo").textContent=`Lộ trình ${CC}của ${TEN}`;
   const dinh=t=>esc(t).replace(/ ([→–+]) ?/g,"\u00a0$1\u00a0"),N=nacCuaEm(r,g);let o="",cu=null;
   N.forEach((x,i)=>{if(x.ch!==cu){cu=x.ch;o+=`<li class="cho"><i class="dgo"></i><span class="e">${cu[0]}</span><div><b>${dinh(cu[1])}</b>${dinh(cu[2])}${i===0&&cu[3]?`<br><a class="btn" href="${esc(cu[3])}" target="_blank" rel="noopener">${esc(NUTLINK)}</a>`:""}</div></li>`}
-   o+=`<li class="cho nho" data-ct="nac:${i}"><i class="dgo"></i><span class="e"><i></i></span><div><b>${CC}${dinh(x.ten)}</b>${x.gio?`<span class="gio">${x.gio}+ giờ</span>`:""}${XEM}</div></li>`});
-  if(!N.length)o=`<li class="cho" data-ct="nac:C1"><i class="dgo"></i><span class="e">${GIOI[0]}</span><div><b>${dinh(GIOI[1])}</b>${dinh(GIOI[2])}</div>${XEM}</li>`;
+   o+=`<li class="cho nho" data-ct="nac:${i}"><i class="dgo"></i><span class="e"><i></i></span><div><b>${CC}${dinh(x.ten)}</b>${x.gio?`<span class="gio">${x.gio}+ giờ</span>`:""}${XP}</div></li>`});
+  if(!N.length)o=`<li class="cho" data-ct="nac:C1"><i class="dgo"></i><span class="e">${GIOI[0]}</span><div><b>${dinh(GIOI[1])}</b>${dinh(GIOI[2])}</div>${XP}</li>`;
   const tong=N.reduce((a,x)=>a+x.gio,0);
-  $("#r3 .lo").innerHTML=`<li class="cho" data-ct="bac"><i class="dgo"></i><span class="e">📍</span><div><b>${TE} đang ở bậc ${LV[k]}</b></div>${XEM}</li>${o}<li class="cho dich0"><span class="cup"><span class="hq"></span><span class="e"><i>🏆</i></span></span><small>Đích của ${TE}</small><b>${r.thi==="CEFR"?"Bậc ":CC}${esc(d0)}</b>${tong?`<em>1 giờ mỗi ngày, khoảng ${baoLau(tong)}</em>`:""}</li>`};
+  $("#r3 .lo").innerHTML=`<li class="cho" data-ct="bac"><i class="dgo"></i><span class="e">📍</span><div><b>${TE} đang ở bậc ${LV[k]}</b></div>${XP}</li>${o}<li class="cho dich0"><span class="cup"><span class="hq"></span><span class="e"><i>🏆</i></span></span><small>Đích của ${TE}</small><b>${r.thi==="CEFR"?"Bậc ":CC}${esc(d0)}</b>${tong?`<em>1 giờ mỗi ngày, khoảng ${baoLau(tong)}</em>`:""}</li>`;capNhat()};
  /* chạm vào một mục (sau khi lộ trình chiếu xong) thì mở tấm chi tiết */
- T[2].addEventListener("click",e=>{const x=e.target.closest("[data-ct]");if(!x||e.target.closest("a")||!T[2].classList.contains("mo"))return;keu("cham");moChiTiet(x.dataset.ct,r,g,TEN,tg)});
+ T[2].addEventListener("click",e=>{const x=e.target.closest("[data-ct]");if(!x||e.target.closest("a")||!T[2].classList.contains("mo"))return;keu("cham");if(x.closest(".lo")){x.classList.add("da");capNhat()}moChiTiet(x.dataset.ct,r,g,TEN,tg)});
  const MO={
   /* màn 1: bậc đếm lên, từng kỹ năng, ba ô số, lời ghi, rồi nút */
   1(){lv.textContent=LV[0];sk.forEach(e=>e.style.width="0");const buoc=k=>{if(!con(1)||xongTr[1])return;if(k>g.lv){rb.classList.add("ok");confetti();keu("ketqua");rung([30,50,30,50,90]);no(lv,.5,46,{v:240,T:760,c:PAL[1],s:13});return cho(1300,tiep)}
@@ -181,7 +190,7 @@ function reveal(r,g,ok,n,best,sec,tu,TEN,tg){const TE=esc(TEN);const lv=$("#r1 .
    ["touchstart","wheel","keydown"].forEach(t=>T[2].addEventListener(t,()=>{if(xongTr[3])tha=true},{passive:true}));
    /* tới đích: hào quang mở ra sau cúp, giấy màu và sao phun lên từ chính cái cúp, ba đợt nhỏ dần */
    const cup=e=>{const c=e.querySelector(".cup");kt(3,"moc",10);rung([30,40,30,40,90]);[0,260,560,950].forEach((d,k)=>setTimeout(()=>{if(!con(3))return;const q=c.getBoundingClientRect(),x=q.left+q.width/2,y=q.top+q.height*.42;emit(x,y,[46,30,24,18][k],{a0:3.5,a1:5.92,v:[270,220,180,150][k],T:1500,g:210,c:PAL[k%2?1:3],s:13});emit(x,y,[22,12,10,8][k],{a0:0,a1:6.283,v:150,T:900,g:30,c:PAL[1],s:12,star:true})},d))};
-   const b=i=>{if(!con(3)||xongTr[3])return;if(i===E.length){setTimeout(()=>{if(!con(3))return;xongTr[3]=true;T[2].classList.remove("dangchay");T[2].classList.add("mo");hien(t4);kt(3,"vao");keo(1e6);t4.classList.add("moi0")},1900);return}
+   const b=i=>{if(!con(3)||xongTr[3])return;if(i===E.length){setTimeout(()=>{if(!con(3))return;xongTr[3]=true;T[2].classList.remove("dangchay");T[2].classList.add("mo");hien(t4);kt(3,"vao");keo(1e6);t4.classList.add("moi0");setTimeout(()=>{if(con(3))tayChi()},900)},1900);return}
     const e=E[i],the=e.matches("section"),so=e.matches(".tS"),lo=!!e.closest(".lo"),dich=e.matches(".dich0");hien(e);const q=e.getBoundingClientRect(),c=dl.getBoundingClientRect();
     if(so||dich)dan.classList.remove("co");else{dan.style.transform=`translate(0,${(q.top-c.top+(the?12:Math.min(40,q.height/2)-18)).toFixed(0)}px)`;dan.classList.add("co");dan.firstChild.animate([{transform:"none"},{transform:"translateY(-13px) scale(.96,1.06)",offset:.4},{transform:"translateY(0) scale(1.08,.92)",offset:.78},{transform:"none"}],{duration:520,easing:"ease-out"})}
     if(so)no(e,.55,30,{v:170,T:760,c:PAL[1],s:12});else if(!the&&!dich)no(e.querySelector(".e"),.5,lo?14:7,{v:lo?90:56,T:520,c:PAL[lo?1:0],s:9});
@@ -198,14 +207,14 @@ function reveal(r,g,ok,n,best,sec,tu,TEN,tg){const TE=esc(TEN);const lv=$("#r1 .
   /* màn 4: bảng cảm ơn, nháy mắt, rồi đưa hộp quà ra */
   4(){const w=$("#r4 .bw"),q=$("#qua"),dua=()=>{q.classList.remove("an0");q.classList.add("ra")};if(xongTr[4])return dua();xongTr[4]=true;cho(620,()=>{if(con(4))nhayMat(w)});cho(1500,()=>{if(!con(4))return;mood(w,"win","up");dua();kt(4,"vao");rung(20)})}};
  const mo=k=>{if(tr===1)het(1);if(tr===3)het(3);hang=[];luot++;tr=k;T.forEach((e,i)=>{e.style.animation="";e.hidden=i!==k-1});scrollTo(0,0);fitAll();if(k===1&&xongTr[1])return;if(k===3&&xongTr[3]){xongTr[3]=false;T[2].querySelectorAll(".hien").forEach(e=>{e.classList.remove("hien");e.classList.add("cho")})}MO[k]()};
- $("#t2").onclick=()=>{keu("canh");mo(2)};giuNut(t3,()=>{keu("canh");soAnh=layAnh();bay=!!soAnh;mo(3)});giuNut($("#t4"),()=>{keu("vao");mo(4)});document.querySelectorAll("#res .ve").forEach((b,i)=>b.onclick=()=>{keu("cham");mo(i+1)});
+ giuNut($("#t2"),()=>{keu("canh");mo(2)});giuNut(t3,()=>{keu("canh");soAnh=layAnh();bay=!!soAnh;mo(3)});giuNut($("#t4"),()=>{keu("vao");mo(4)},()=>!conLai());$("#t4").addEventListener("pointerup",()=>{const x=muc().find(e=>!e.classList.contains("da"));if(x&&T[2].classList.contains("mo"))x.click()});document.querySelectorAll("#res .ve").forEach((b,i)=>b.onclick=()=>{keu("cham");mo(i+1)});
  /* sốt ruột thì chạm vào màn 1: hiện hết ngay */
  $("#r1").onclick=e=>{if(!xongTr[1]&&!e.target.closest("button")){hang=[];het(1);if(rb.classList.contains("ok"))keu("cham");else{rb.classList.add("ok");confetti();keu("ketqua")}}};
  if(CALM||tu)[1,2,3].forEach(k=>het(k));mo(tu||1)}
 /* nút phải bấm giữ: màu dâng dần trong 1,2 giây theo đúng ngón tay, tiếng leo tám nấc, thả sớm thì tụt về. Bàn phím và máy đọc màn hình: bấm thường là được. */
-function giuNut(b,xong){let t0=0,n=0;const i=b.querySelector("i"),dat=(p,mem)=>{i.style.transition=mem?"transform .28s ease-out":"none";i.style.transform=`scaleX(${p})`};
+function giuNut(b,xong,duoc=()=>true){let t0=0,n=0;const i=b.querySelector("i"),dat=(p,mem)=>{i.style.transition=mem?"transform .28s ease-out":"none";i.style.transform=`scaleX(${p})`};
  const bo=()=>{if(!t0)return;t0=0;b.classList.remove("dang");dat(0,true);keu("tha");toast("Giữ lâu hơn một chút nhé")};
- const bat=e=>{if(t0||e.button>0)return;t0=performance.now();n=0;b.classList.add("dang");(function f(){if(!t0)return;const p=Math.min(1,(performance.now()-t0)/1200),k=Math.min(8,1+Math.floor(p*8));dat(p);if(k>n){n=k;keu("giu",n);rung(8)}if(p<1)return requestAnimationFrame(f);t0=0;b.classList.remove("dang");rung([20,30,60]);xong();dat(0)})()};
+ const bat=e=>{if(t0||e.button>0||!duoc())return;t0=performance.now();n=0;b.classList.add("dang");(function f(){if(!t0)return;const p=Math.min(1,(performance.now()-t0)/1200),k=Math.min(8,1+Math.floor(p*8));dat(p);if(k>n){n=k;keu("giu",n);rung(8)}if(p<1)return requestAnimationFrame(f);t0=0;b.classList.remove("dang");rung([20,30,60]);xong();dat(0)})()};
  b.addEventListener("pointerdown",bat);["pointerup","pointercancel","pointerleave"].forEach(t=>b.addEventListener(t,bo));b.addEventListener("touchstart",e=>{if(e.cancelable)e.preventDefault()},{passive:false});b.addEventListener("click",e=>{if(e.detail===0&&!t0)xong()})}
 function confetti(){if(matchMedia("(prefers-reduced-motion:reduce)").matches)return;const c=["#FFD978","#fff","#17474C","#F59CA6"];for(let i=0;i<48;i++){const e=document.createElement("i");e.className="cf";e.style.cssText=`left:${Math.random()*93}vw;background:${c[i%4]};animation-duration:${.9+Math.random()*.7}s;animation-delay:${Math.random()*.2}s`;document.body.append(e);setTimeout(()=>e.remove(),2200)}}
 
@@ -252,4 +261,4 @@ let THACH="";
 function thachDau(){const t=THACH+" "+SITE_URL;if(navigator.share&&matchMedia("(pointer:coarse)").matches)navigator.share({text:t}).catch(e=>{if(e.name!=="AbortError"&&e.name!=="InvalidStateError")copy(t,"Đã chép lời thách đấu")});else copy(t,"Đã chép lời thách đấu, dán để gửi")}
 $("#si").onclick=()=>{keu("bam");thachDau()};
 /* sang Zalo rồi quay lại mà trang bị tải lại: hiện lại kết quả, không bắt làm lại từ đầu */
-try{const x=JSON.parse(sessionStorage.getItem("kb_res")||"null");if(x&&Date.now()-x.at<36e5&&!location.hash&&x.r.ans.every(a=>BANK[a[0]]))setTimeout(()=>result(x.r,grade(x.r.ans),4),0)}catch(e){}
+try{const x=JSON.parse(sessionStorage.getItem("kb_res")||"null");if(x&&Date.now()-x.at<36e5&&!location.hash&&x.r.ans.every(a=>BANK[a[0]]))setTimeout(()=>result(x.r,grade(x.r.ans),x.tu||4),0)}catch(e){}

@@ -498,3 +498,13 @@ body:has(#start:not([hidden])) #boqua,body:has(#pick:not([hidden])) #boqua,body:
 @media(max-height:600px) and (max-width:699px){.foot.one .fi{gap:2px;padding-top:3px;padding-bottom:8px}.foot.one .fb h2{font-size:16px;line-height:1}.foot.one #go{min-height:44px;padding-top:7px;padding-bottom:7px}}
 /* bước co cuối sau khi chấm (câu nối cặp trên máy thấp): hàng thấp hơn để lời khen và nút vẫn vừa màn */
 #work.c5 .op,#work.c5 .pr{min-height:30px!important;font-size:12.5px;padding-top:0!important;padding-bottom:0!important}#work.c5 .prs,#work.c5 .opts{row-gap:4px}
+
+/* màn đầu: gửi thầy ngay ở đáy (21/12), nút xem báo cáo phải giữ */
+#r1 .g1{display:flex;gap:12px;margin-bottom:16px}#r1 .g1 .zl{flex:1;display:flex;align-items:center;justify-content:center;gap:9px;min-height:58px;padding:0 14px;font-size:min(19px,4.3vw);white-space:nowrap;background:linear-gradient(#2E86FF,#0068FF);color:#fff;box-shadow:inset 0 2px 0 rgba(255,255,255,.4),0 6px 0 #0047B3,0 14px 18px -5px rgba(0,71,179,.55)}#r1 .g1 .zlogo{width:28px;height:28px}#r1 #im1{width:62px;min-height:58px;padding:0;font-size:26px;flex:none}
+#r1 #t2{min-height:58px}#r1 #t2.dang{color:#fff}
+/* lộ trình: nút Xem vàng, đã xem thì nhạt và có ✓ */
+.xp{margin-left:auto;flex:none;padding:6px 13px 5px;border-radius:999px;background:#FFD978;color:#0B3338;font-size:14px;font-weight:800;line-height:1.2;box-shadow:0 3px 0 #C9962B;opacity:0;transition:opacity .4s}.mo .xp{opacity:1}.lo .da .xp{background:rgba(255,255,255,.22);color:#fff;box-shadow:none}.lo .da .xp:before{content:"✓ "}
+/* nút cuối lộ trình: xám tới khi xem hết, rồi xanh ngọc */
+#t4{background:linear-gradient(#1FB5BF,#0E8E98);box-shadow:0 6px 0 #0A6A72,0 16px 22px -6px rgba(4,40,44,.4)}#t4.khoa{background:#D3DCDD;color:#566B6E;box-shadow:0 6px 0 #A9B9BB}#t4.khoa.moi0{animation:none}
+.tay1{position:absolute;z-index:60;width:150px;height:156px;transform:scale(.55);transform-origin:0 0;pointer-events:none}
+@media(max-height:700px){#r1 .g1{margin-bottom:10px}#r1 .g1 .zl,#r1 #im1,#r1 #t2{min-height:48px}}

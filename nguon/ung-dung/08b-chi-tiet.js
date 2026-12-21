@@ -1,5 +1,7 @@
 /* ---------- tấm chi tiết của màn lộ trình: làm được gì, từng chủ điểm, từng nấc ----------
    Không dùng AI và không gọi máy chủ: mọi lời khuyên ghép từ bài làm của chính học sinh và chữ thầy viết trong cau-hinh.js. */
+/* nút Xem ở lộ trình: nút vàng có chữ, xem rồi thì nhạt đi và có dấu ✓ */
+const XP='<span class="xp">Xem</span>';
 const XEM='<svg class="xem" viewBox="0 0 12 20" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3l6 7-6 7"/></svg>';
 const KNN={...KN,n:{c:"#D6336C",n:"#FBE0EA",p:"M12 4a3 3 0 0 1 3 3v5a3 3 0 0 1-6 0V7a3 3 0 0 1 3-3zM6 11.500a6 6 0 0 0 12 0M12 17.500V21"},w:{c:"#0E7F8A",n:"#D3F1F3",p:"M5 4h14v16H5zM8.500 9h7M8.500 12.500h7M8.500 16h4"}},TENKN={...SN,n:"Nói",w:"Viết"};
 /* các nấc còn phải qua, mỗi nấc GIONAC giờ. Bỏ qua nấc lẻ ở quá gần, vì bài test sai số cỡ nửa bậc */

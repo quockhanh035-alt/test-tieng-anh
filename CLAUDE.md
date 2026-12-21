@@ -138,7 +138,7 @@ Thoáng, ít chữ, ít màu: xanh aqua #85CED1, xanh đậm #0B3338, vàng #FFD
 - Sao trên thanh combo là dải ảnh vẽ sẵn lặp mãi (`saoThanh`), mỗi lần chấm gỡ dải cũ rồi mới đặt dải mới. Hạt nổ dán từ ảnh nhỏ (`hat`), chỉ xóa vùng vừa vẽ.
 - Thư, tin nhắn trong câu đọc: xuống dòng trước tên người viết, trang tự thêm gạch ngang và viết nghiêng (`thu`).
 - Trang kết quả: ba ô Đúng, Combo, Thời gian là ba khối màu nổi có chiều sâu, thầy đã bác bản một thẻ trắng phẳng (20/12). Kỹ năng là biểu tượng nhạt, thanh phẳng, chữ đậm.
-- Tên "Thầy Khánh IELTS" có ở tiêu đề trang, đầu trang kết quả, nút share, tin gửi thầy, lời thách đấu, ảnh kết quả, ảnh xem trước link và chữ ký màn chào. Thầy từng bảo bỏ (19/12) rồi bảo khôi phục hết (20/12): đừng tự bỏ lại.
+- Tên "Thầy Khánh IELTS" có ở tiêu đề trang, nút share, tin gửi thầy, lời thách đấu, ảnh kết quả, ảnh xem trước link và chữ ký màn chào. Thầy từng bảo bỏ (19/12) rồi bảo khôi phục hết (20/12): đừng tự bỏ lại. Riêng dòng tên ở đầu trang kết quả thầy bảo bỏ để lấy chỗ (21/12).
 - Trình duyệt trong Zalo tự chèn mã riêng và mã đó hay hỏng (`zaloJSV2`, dòng 1). Hộp báo lỗi chỉ được hiện lỗi của chính trang, xem `loiNgoai` trong `trang.html`.
 - Mã kết quả KB3 (`pack`, `unpack`): cả bài nén thành một số lớn, dài khoảng 42 ký tự (25 câu) hoặc 57 (40 câu), bằng nửa mã cũ. Không chứa tên (trang giáo viên lấy tên từ dòng "Tên: bậc" trong tin nhắn) và không giữ thứ tự làm bài. Đổi thang điểm thì tăng `BANTHANG`. Mã KB1, KB2 vẫn phải đọc được.
 - Trang kết quả gọi học sinh bằng TÊN, không dùng chữ "bạn" (thầy dặn 20/12), trừ "Rủ bạn bè", "Kết bạn với thầy". Dùng `tenGoi()`: tên dài lấy hai chữ cuối. `luong.py` canh việc này.
@@ -148,5 +148,7 @@ Thoáng, ít chữ, ít màu: xanh aqua #85CED1, xanh đậm #0B3338, vàng #FFD
 - Lộ trình: các nấc ở `MOCDO`, chữ từng nấc ở `CANHOC`, đề thi ở `DETHI`, cách ôn ở `CACHON` (đều trong `cau-hinh.js`, thầy duyệt chữ). Chạm vào mục nào thì mở tấm `#dct` (`08b-chi-tiet.js`), ghép từ bài làm của chính em đó. Không dùng AI, không có máy chủ.
 - Ô Rủ bạn bè tính mọi cỡ theo khung (`--c`, đơn vị cqh, cqw), nên iPad và máy tính tự to ra.
 - Viền số điểm (`so3` trong `08-thang-do.js`) phải mỏng.
-- Số giờ ở lộ trình để ước chừng, mỗi nấc "100+ giờ" (`GIONAC`), thầy không cần số chính xác (21/12).
+- Số giờ ở lộ trình để ước chừng, mỗi nấc "90+ giờ" (`GIONAC`, thầy thấy 100 nghe nhiều quá), thầy không cần số chính xác (21/12).
 - Phần IELTS dùng thuật ngữ của kỳ thi (Writing Task 1 Line graph, Task 2 Opinion essay, Speaking Part 1, Skim, Scan): `CANHOC_IELTS`, `CACHON_IELTS`, `MOINGAY_IELTS`. Chứng chỉ khác dùng chữ chung ở `CANHOC`.
+- Màn kết quả đầu có nút Share cho thầy Khánh và nút lưu ảnh (21/12): học sinh quen chụp màn hình ở đây rồi gửi luôn, ảnh chụp thì không có mã. Gửi từ đây, quay lại thì về màn đầu, quà đã mở khóa. Nút "Xem báo cáo" phải bấm giữ.
+- Nút cuối lộ trình (`#t4`): xám, ghi "Xem chi tiết 2/5" tới khi mở hết các mục `.lo [data-ct]`, rồi mới xanh và giữ được (`capNhat`, `conLai`). Chạm lúc còn xám thì mở mục chưa xem kế tiếp. Bộ kiểm tra muốn giữ nút này phải gắn lớp `da` cho các mục trước.
