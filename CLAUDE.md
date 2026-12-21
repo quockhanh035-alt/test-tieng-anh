@@ -152,3 +152,5 @@ Thoáng, ít chữ, ít màu: xanh aqua #85CED1, xanh đậm #0B3338, vàng #FFD
 - Phần IELTS dùng thuật ngữ của kỳ thi (Writing Task 1 Line graph, Task 2 Opinion essay, Speaking Part 1, Skim, Scan): `CANHOC_IELTS`, `CACHON_IELTS`, `MOINGAY_IELTS`. Chứng chỉ khác dùng chữ chung ở `CANHOC`.
 - Màn kết quả đầu có nút Share cho thầy Khánh và nút lưu ảnh (21/12): học sinh quen chụp màn hình ở đây rồi gửi luôn, ảnh chụp thì không có mã. Gửi từ đây, quay lại thì về màn đầu, quà đã mở khóa. Nút "Xem báo cáo" phải bấm giữ.
 - Nút cuối lộ trình (`#t4`): xám, ghi "Xem chi tiết 2/5" tới khi mở hết các mục `.lo [data-ct]`, rồi mới xanh và giữ được (`capNhat`, `conLai`). Chạm lúc còn xám thì mở mục chưa xem kế tiếp. Bộ kiểm tra muốn giữ nút này phải gắn lớp `da` cho các mục trước.
+- Rời màn lộ trình là lộ trình được vẽ lại (`het(3)` gọi `loTrinh()`): dấu đã xem phải giữ trong `DAXEM`, không thì nút cuối xám lại và cú thả tay sau khi giữ mở nhầm tấm chi tiết ở màn sau (lỗi thầy gặp 21/12).
+- "Nên ôn lại" (`tags().w`) chỉ lấy chủ điểm NGỮ PHÁP học sinh làm sai trong bài, dễ trước, tối đa 4 (thầy dặn 21/12).
