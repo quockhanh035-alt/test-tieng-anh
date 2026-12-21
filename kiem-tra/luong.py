@@ -87,7 +87,7 @@ async def main():
         for ten,(w,h) in MAY.items():
             er=[];p=await mo(b,w,h,loi=er);V=p.evaluate;x=[]
             for L in (0,3,5):
-                await V("L=>{ZALO='0900000000';const D=BANK.map((q,i)=>i).filter(i=>BANK[i][1]===Math.max(1,L)).slice(0,60),a=[];for(let i=0;i<25;i++)a.push([D[(i*7)%D.length],L?0:4]);S={name:'Nguyễn Hoàng Phương Uyên',total:25,start:3,active:SKILLS.slice(),ans:[...new Map(a)],ms:6e5,st:0};finish();const t=document.querySelector('#r1 .brand');t.click()}",L)
+                await V("L=>{ZALO='0900000000';const D=BANK.map((q,i)=>i).filter(i=>BANK[i][1]===Math.max(1,L)).slice(0,60),a=[];for(let i=0;i<25;i++)a.push([D[(i*7)%D.length],L?0:4]);S={name:'Nguyễn Hoàng Phương Uyên',total:25,start:3,active:SKILLS.slice(),ans:[...new Map(a)],ms:6e5,st:0};finish();const t=document.querySelector('#r1 .bw');t.click()}",L)
                 for m in (1,2,3,4):
                     if m>1:await V("m=>$('#t'+m).click()",m)
                     await V("document.querySelectorAll('#res .cho').forEach(e=>e.classList.remove('cho'))");await p.wait_for_timeout(450 if m==1 else 60)

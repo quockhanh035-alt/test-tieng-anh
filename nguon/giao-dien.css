@@ -508,3 +508,4 @@ body:has(#start:not([hidden])) #boqua,body:has(#pick:not([hidden])) #boqua,body:
 #t4{background:linear-gradient(#1FB5BF,#0E8E98);box-shadow:0 6px 0 #0A6A72,0 16px 22px -6px rgba(4,40,44,.4)}#t4.khoa{background:#D3DCDD;color:#566B6E;box-shadow:0 6px 0 #A9B9BB}#t4.khoa.moi0{animation:none}
 .tay1{position:absolute;z-index:60;width:150px;height:156px;transform:scale(.55);transform-origin:0 0;pointer-events:none}
 @media(max-height:700px){#r1 .g1{margin-bottom:10px}#r1 .g1 .zl,#r1 #im1,#r1 #t2{min-height:48px}}
+#r1 .lvl{font-size:clamp(4.2em,11.5dvh,5.6em)}@media(max-height:700px){#r1 .lvl{font-size:3.1em}}@media(max-height:520px){#r1 .lvl{font-size:2.6em}}

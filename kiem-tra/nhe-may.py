@@ -29,7 +29,7 @@ async def main():
         await p.wait_for_selector('#r1 .chan:not(.cho)',timeout=20000);await p.wait_for_timeout(1500);await xem('trình độ, bảng nhảy',7);await V("$('#t2').click()")
         for k,it in (('CEFR',5),('IELTS',7),('TOEIC',3),('APTIS',2),('VSTEP',3)):
             await V("k=>$('#r2 [data-k='+k+']').click()",k);await p.wait_for_timeout(4200);await xem('thang '+k,it)
-        await V("$('#r2 [data-k=IELTS]').click()");await p.wait_for_timeout(3600);await V("$('#t3').click()");await p.wait_for_selector('#t4.moi0',timeout=60000);await p.wait_for_timeout(1500);await xem('lộ trình, cúp',15)
+        await V("$('#r2 [data-k=IELTS]').click()");await p.wait_for_timeout(3600);await V("$('#t3').click()");await p.wait_for_selector('#t4.moi0',timeout=60000);await p.wait_for_timeout(4200);await xem('lộ trình, cúp',15)  # đợi bàn tay chạm mẫu (khoảng 3,5 giây) đi khỏi
         await V("$('#t4').click()");await p.wait_for_timeout(4000);await xem('màn cuối',4);await V("$('#zs').click()");await p.wait_for_timeout(2000);await xem('hộp quà mở khóa',5);await V("$('#qua').click()");await p.wait_for_timeout(3000);await xem('thách đấu',6)
         LOI+=len(er);print(er or '');await b.close()
 asyncio.run(main());print('TỔNG LỖI',LOI);raise SystemExit(1 if LOI else 0)
