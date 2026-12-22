@@ -1,12 +1,12 @@
 == chromium | bo-cuc-1
-ĐẠT  bo-cuc-1 (52s)
-KẾT LUẬN: đạt hết | 1 bài, 53s
+ĐẠT  bo-cuc-1 (53s)
+KẾT LUẬN: đạt hết | 1 bài, 54s
 == chromium | bo-cuc-2
-ĐẠT  bo-cuc-2 (59s)
-KẾT LUẬN: đạt hết | 1 bài, 60s
+ĐẠT  bo-cuc-2 (45s)
+KẾT LUẬN: đạt hết | 1 bài, 47s
 == chromium | bo-cuc-3
 ĐẠT  bo-cuc-3 (35s)
-KẾT LUẬN: đạt hết | 1 bài, 38s
+KẾT LUẬN: đạt hết | 1 bài, 39s
 == chromium | keo-tha cham-mot-lan cau-hoi gui-an-danh
 ĐẠT  keo-tha (46s)
 ĐẠT  gui-an-danh (6s)
@@ -14,91 +14,29 @@ KẾT LUẬN: đạt hết | 1 bài, 38s
 ĐẠT  cau-hoi (0s)
 KẾT LUẬN: đạt hết | 4 bài, 62s
 == chromium | lam-bai
-ĐẠT  lam-bai (163s)
-KẾT LUẬN: đạt hết | 1 bài, 164s
+ĐẠT  lam-bai (154s)
+KẾT LUẬN: đạt hết | 1 bài, 154s
 == chromium | luong-1
-ĐẠT  luong-1 (85s)
-KẾT LUẬN: đạt hết | 1 bài, 85s
+ĐẠT  luong-1 (88s)
+KẾT LUẬN: đạt hết | 1 bài, 91s
 == chromium | luong-2
-ĐẠT  luong-2 (172s)
-KẾT LUẬN: đạt hết | 1 bài, 172s
+ĐẠT  luong-2 (183s)
+KẾT LUẬN: đạt hết | 1 bài, 183s
 == chromium | luong-3
-ĐẠT  luong-3 (92s)
-KẾT LUẬN: đạt hết | 1 bài, 93s
+ĐẠT  luong-3 (98s)
+KẾT LUẬN: đạt hết | 1 bài, 98s
 == chromium | luong-4
-ĐẠT  luong-4 (55s)
+ĐẠT  luong-4 (54s)
 KẾT LUẬN: đạt hết | 1 bài, 55s
 == chromium | mat-chu
-ĐẠT  mat-chu (59s)
-KẾT LUẬN: đạt hết | 1 bài, 59s
+ĐẠT  mat-chu (48s)
+KẾT LUẬN: đạt hết | 1 bài, 49s
 == chromium | nguoi-dung
-ĐẠT  nguoi-dung (108s)
+ĐẠT  nguoi-dung (109s)
 KẾT LUẬN: đạt hết | 1 bài, 110s
 == chromium | nhe-may
-ĐẠT  nhe-may (127s)
-KẾT LUẬN: đạt hết | 1 bài, 128s
+ĐẠT  nhe-may (129s)
+KẾT LUẬN: đạt hết | 1 bài, 130s
 == chromium | tieng
-ĐẠT  tieng (110s)
-KẾT LUẬN: đạt hết | 1 bài, 111s
-== webkit | bo-cuc-1
-ĐẠT  bo-cuc-1 (83s)
-KẾT LUẬN: đạt hết | 1 bài, 85s
-== webkit | lam-bai
-ĐẠT  lam-bai (164s)
-KẾT LUẬN: đạt hết | 1 bài, 165s
-== webkit | luong-1
-HỎNG luong-1 (86s)
-  Chạy lại một mình luong-1: ĐẠT (82s). Lần đầu hỏng ở:
-     LỖI  chọn mức, iphone-max: bong bóng đúng mức, vừa chỗ, không cuộn (['1 ô bị xê dịch', '2 ô bị xê dịch', '3 ô bị xê dịch', '4 ô bị xê dịch'], [])
-     LỖI  Share ở màn 1: đang chụp ảnh thì chưa mở bảng chia sẻ, nút còn ẩn
-     LỖI  Share ở màn 1: chụp xong tự mở một lần, có ảnh và tin có mã, dưới 3,5 giây, còn trong hạn của cú chạm [[], 1141]
-     LỖI  Share ở màn 1: gửi xong thì khung ảnh đóng, quà mở khóa
-KẾT LUẬN: đạt hết | 1 bài, 169s
-== webkit | luong-2
-== webkit | luong-3
-HỎNG luong-3 (85s)
-  Chạy lại một mình luong-3: VẪN HỎNG (103s). Lần đầu hỏng ở:
-     BA LỖI THẦY BÁO 22/12, 22:23
-     playwright._impl._errors.Error: Page.evaluate: ReferenceError: Can't find variable: HG
-t  iphone 
-  đạt  iphone-cu 
-  đạt  android 
-  đạt  iphone-se 
-  đạt  may-nho 
-  đạt  may-rat-nho 
-  đạt  ipad-doc 
-  đạt  ipad-ngang 
-  đạt  ipad-mini 
-  đạt  may-tinh 
-BA LỖI THẦY BÁO 22/12, 22:23
-  đạt  iphone: mở link thì ô tên trống, không nhớ tên người làm trước 
-  đạt  iphone: đang đếm Ready 3 2 1 thì không thấy nút Kiểm tra, vào câu hỏi mới hiện 
-  đạt  iphone: dấu ✕ nổi y như dấu ?, chân nằm dưới, không ló lên trên 
-  đạt  iphone: không có lỗi mã 
-  đạt  may-rat-nho: mở link thì ô tên trống, không nhớ tên người làm trước 
-  đạt  may-rat-nho: đang đếm Ready 3 2 1 thì không thấy nút Kiểm tra, vào câu hỏi mới hiện 
-  đạt  may-rat-nho: dấu ✕ nổi y như dấu ?, chân nằm dưới, không ló lên trên 
-  đạt  may-rat-nho: không có lỗi mã 
-  đạt  tấm chi tiết toàn gạch đầu dòng, mỗi gạch một hàng, may-nho 
-  đạt  tấm chi tiết toàn gạch đầu dòng, mỗi gạch một hàng, iphone 
-  đạt  tấm chi tiết toàn gạch đầu dòng, mỗi gạch một hàng, ipad-doc 
-  LỖI  hướng dẫn 3 bước, iphone: hiện cùng bảng chia sẻ, nằm nửa trên, đóng bảng chia sẻ thì mất [False, True, True, True, False, True]
-  đạt  sang Zalo rồi quay lại: hướng dẫn mất, gửi xong đóng khung ảnh 
-  đạt  không có lỗi mã 
-  đạt  hướng dẫn 3 bước, may-rat-nho: hiện cùng bảng chia sẻ, nằm nửa trên, đóng bảng chia sẻ thì mất 
-  đạt  sang Zalo rồi quay lại: hướng dẫn mất, gửi xong đóng khung ảnh 
-  đạt  không có lỗi mã 
-  đạt  hướng dẫn 3 bước, iphone-max: hiện cùng bảng chia sẻ, nằm nửa trên, đóng bảng chia sẻ thì mất 
-  đạt  sang Zalo rồi quay lại: hướng dẫn mất, gửi xong đóng khung ảnh 
-  đạt  không có lỗi mã 
-  đạt  hai nút dưới ảnh giống hệt hai nút ở màn cuối 
-  đạt  thang IELTS đang chạy: nút dưới xám, giữ không ăn; chạy xong thì sáng lên 
-  đạt  thang TOEIC đang chạy: nút dưới xám, giữ không ăn; chạy xong thì sáng lên 
-  đạt  quay lại thang đã xem: hiện luôn, không chạy lại, nút sáng ngay 
-  đạt  giữ nút lúc đã sáng thì sang lộ trình 
-  đạt  từ lộ trình quay lại: thang hiện luôn, nút sáng 
-  đạt  không có lỗi mã 
-TỔNG LỖI 1
-
-KẾT LUẬN: CHƯA ĐƯỢC đưa lên mạng, hỏng: luong-3 | 1 bài, 188s
-== webkit | luong-4
+ĐẠT  tieng (112s)
+KẾT LUẬN: đạt hết | 1 bài, 113s

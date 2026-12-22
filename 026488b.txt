@@ -1,0 +1,42 @@
+== chromium | bo-cuc-1
+ĐẠT  bo-cuc-1 (53s)
+KẾT LUẬN: đạt hết | 1 bài, 54s
+== chromium | bo-cuc-2
+ĐẠT  bo-cuc-2 (45s)
+KẾT LUẬN: đạt hết | 1 bài, 47s
+== chromium | bo-cuc-3
+ĐẠT  bo-cuc-3 (35s)
+KẾT LUẬN: đạt hết | 1 bài, 39s
+== chromium | keo-tha cham-mot-lan cau-hoi gui-an-danh
+ĐẠT  keo-tha (46s)
+ĐẠT  gui-an-danh (6s)
+ĐẠT  cham-mot-lan (9s)
+ĐẠT  cau-hoi (0s)
+KẾT LUẬN: đạt hết | 4 bài, 62s
+== chromium | lam-bai
+ĐẠT  lam-bai (154s)
+KẾT LUẬN: đạt hết | 1 bài, 154s
+== chromium | luong-1
+ĐẠT  luong-1 (88s)
+KẾT LUẬN: đạt hết | 1 bài, 91s
+== chromium | luong-2
+ĐẠT  luong-2 (183s)
+KẾT LUẬN: đạt hết | 1 bài, 183s
+== chromium | luong-3
+ĐẠT  luong-3 (98s)
+KẾT LUẬN: đạt hết | 1 bài, 98s
+== chromium | luong-4
+ĐẠT  luong-4 (54s)
+KẾT LUẬN: đạt hết | 1 bài, 55s
+== chromium | mat-chu
+ĐẠT  mat-chu (48s)
+KẾT LUẬN: đạt hết | 1 bài, 49s
+== chromium | nguoi-dung
+ĐẠT  nguoi-dung (109s)
+KẾT LUẬN: đạt hết | 1 bài, 110s
+== chromium | nhe-may
+ĐẠT  nhe-may (129s)
+KẾT LUẬN: đạt hết | 1 bài, 130s
+== chromium | tieng
+ĐẠT  tieng (112s)
+KẾT LUẬN: đạt hết | 1 bài, 113s
