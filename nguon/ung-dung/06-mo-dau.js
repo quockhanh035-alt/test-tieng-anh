@@ -2,11 +2,12 @@
 let S=null, cur=null, t0=0;
 const saved=store.get("kb_cur",null);
 if(saved&&Array.isArray(saved.ans)&&saved.ans.length&&saved.ans.every(x=>BANK[x[0]])&&Date.now()-saved.at<864e5){const b=$("#resume");b.hidden=false;b.textContent=`Làm tiếp bài của ${saved.name} (câu ${saved.ans.length+1}/${saved.total||TOTAL})`;b.onclick=()=>{S=saved;keu("bam");if(S.cur&&S.cur.v!==3)S.cur=null;try{if(S.ans.length>=N()){t0=Date.now();finish()}else leave("start",begin)}catch(e){store.del("kb_cur");location.reload()}}}
-$("#nm").value=store.get("kb_name","");
+/* ô tên luôn trống khi mở link (thầy dặn 22/12): máy không nhớ tên người làm trước, xóa cả tên bản cũ đã lưu */
+store.del("kb_name");$("#nm").value="";
 $("#nm").onkeydown=e=>{if(e.key==="Enter"&&!e.isComposing){e.preventDefault();enterName()}};
 function press(el,fn){let y=null;el.addEventListener("touchstart",e=>{y=e.touches[0].clientY},{passive:true});el.addEventListener("touchend",e=>{if(y===null||el.disabled)return;const d=Math.abs(e.changedTouches[0].clientY-y);y=null;if(d>14)return;e.preventDefault();wake();fn()});el.addEventListener("click",fn)}
 const enterName=()=>{const n=$("#nm").value.trim();if(!n)return;
- store.set("kb_name",n);S={name:n,total:TOTAL,start:1,active:SKILLS.slice(),ans:[],ms:0,st:0,at:Date.now()};$("#nm").blur();keu("bam");show("pick")};
+ S={name:n,total:TOTAL,start:1,active:SKILLS.slice(),ans:[],ms:0,st:0,at:Date.now()};$("#nm").blur();keu("bam");show("pick")};
 document.querySelectorAll(".hu").forEach((b,_,L)=>{const v=()=>L.forEach(x=>x.setAttribute("aria-pressed",huBat));v();b.onclick=()=>{huBat=!huBat;store.set("kb_hu2",huBat);v();if(huBat)keu("muc");else imHu();toast(huBat?"Đã bật hiệu ứng":"Đã tắt hiệu ứng")}});
 press($("#st"),enterName);const named=()=>$("#st").disabled=!$("#nm").value.trim();["input","change","keyup","blur"].forEach(e=>$("#nm").addEventListener(e,named));addEventListener("pageshow",named);named();
 /* chọn mức, rồi chọn số câu: ô vừa chạm sáng lên một nhịp rồi mới sang màn sau */
