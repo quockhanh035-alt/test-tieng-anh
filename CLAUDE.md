@@ -140,7 +140,7 @@ Thoáng, ít chữ, ít màu: xanh aqua #85CED1, xanh đậm #0B3338, vàng #FFD
 - Màu combo (`TIER`): x5 vàng, x10 cam, từ x15 đỏ tím (thầy dặn 22/12).
 - Tiếng combo (thầy chê hai lần 22/12: giật mình, còn tiếng nảy, leo quá nhanh): câu 1 đến 4 giữ nguyên bản thầy thích; từ câu 6 cũng chỉ hai nốt như vậy, mỗi chặng nâng giọng (`TANG`), có hợp âm mềm đỡ dưới. Mốc x5, x10... là hợp âm dâng từ từ 0,11 giây rồi ngân, khoảng -18,5 dB. Trong combo KHÔNG dùng `bup`, `gio` hay chùm nốt leo nhanh. Mốc vẫn phải ngân dài, vì bản đầu tiên từng bị chê chìm và đứt đoạn.
 - Chọn từ, chọn đáp án lúc làm bài: tiếng `chon` (gió thoảng, -33 dB), không có nốt nhạc để không xen vào chuỗi combo. `cham` và `tha` có nốt, chỉ còn dùng ở màn chào và trang kết quả.
-- Tiếng bút viết ngày (`viet`) là MỘT tiếng liền 1,5 giây cho cả 10 chữ, gọi một lần, để nhỏ thôi (-34 dB, thầy dặn). Đổi nhịp chữ hiện trong `picture()` thì đổi cả `NET` trong `nganBut`.
+- Tiếng bút viết ngày (`viet`) là MỘT tiếng liền 1,5 giây cho cả 10 chữ, gọi một lần, khoảng -28 dB (bản đầu -25 thầy thấy to, -34 thì quá nhỏ). Đổi nhịp chữ hiện trong `picture()` thì đổi cả `NET` trong `nganBut`.
 - Trên iPhone hiệu ứng được tính bằng bộ chặn đỉnh vừa tạo, bộ này nuốt mất phần đầu của tiếng rất ngắn: đo trên Chromium, `cham` nhỏ hơn trên Android khoảng 9 dB, `muc` khoảng 6 dB. Chưa sửa, chưa đo trên iPhone thật.
 - Thư, tin nhắn trong câu đọc: xuống dòng trước tên người viết, trang tự thêm gạch ngang và viết nghiêng (`thu`).
 - Trang kết quả: ba ô Đúng, Combo, Thời gian là ba khối màu nổi có chiều sâu, thầy đã bác bản một thẻ trắng phẳng (20/12). Kỹ năng là biểu tượng nhạt, thanh phẳng, chữ đậm.

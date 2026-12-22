@@ -6,7 +6,7 @@ const GIOT=(()=>{
     Combo KHÔNG có tiếng nảy trầm, tiếng gió rít hay chùm nốt leo nhanh (thầy chê 22/12). HOP: các hợp âm của mốc combo */
  const LEO=[0,2,4,7,9,12],TANG=[2,4,5,7,9,9],HOP=[[-3,4,9,12],[0,5,9,12],[0,4,7,12]];
  const BAC=n=>n>=100?[-5,-3,-1,0,2,4,5,7,9,11,12,14,16,17,19,21,23,24][Math.min(17,n-100)]:[0,4,7,12,16,19][Math.min(5,n)];
- const TO=/*TO*/{bam:0.5,vao:0.52,muc:0.75,canh:0.98,cham:1.02,chon:0.19,tha:0.48,cap:1.14,nham:0.64,dung:0.66,moc:0.53,sai:0.67,ketqua:0.44,bac:0.72,moi:0.54,nhay:0.52,giu:1.77,chup:0.87,viet:0.05}/*HET*/;
+ const TO=/*TO*/{bam:0.5,vao:0.52,muc:0.75,canh:0.98,cham:1.02,chon:0.19,tha:0.48,cap:1.14,nham:0.64,dung:0.66,moc:0.53,sai:0.67,ketqua:0.44,bac:0.72,moi:0.54,nhay:0.52,giu:1.77,chup:0.87,viet:0.09}/*HET*/;
  const kho=new WeakMap(),phong=new WeakMap();   // phong: một bộ vang dùng chung cho mọi tiếng, tạo mỗi tiếng một bộ thì hết bộ nhớ
  /* tiếng gió và tiếng vang: tính một lần cho mỗi bộ phát */
  function vat(c){let v=kho.get(c);if(v)return v;const s=c.sampleRate,m=Math.round(s*.45),gio=c.createBuffer(1,s>>1,s),vang=c.createBuffer(2,m,s);let x=7;const r=()=>(x=x*16807%2147483647)/1073741823-1;
