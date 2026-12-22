@@ -16,7 +16,7 @@ SOI="""()=>{const DUOC=new Set(['transform','opacity','rotate','scale','translat
 async def main():
     global LOI
     async with async_playwright() as pw:
-        b=await pw.chromium.launch();er=[];p=await mo(b,430,819,loi=er,cho=5000);V=p.evaluate;c=await p.context.new_cdp_session(p)
+        b=await trinh_duyet(pw);er=[];p=await mo(b,430,819,loi=er,cho=5000);V=p.evaluate;c=await p.context.new_cdp_session(p)
         async def xem(ten,it):
             global LOI
             n,o=await V(SOI);ev=[];xong=asyncio.Event();h=lambda e:ev.extend(e['value']);k=lambda e:xong.set();c.on('Tracing.dataCollected',h);c.on('Tracing.tracingComplete',k)

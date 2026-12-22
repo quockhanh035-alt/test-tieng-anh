@@ -12,3 +12,5 @@ async def mo(b,w,h,duoi='',cho=400,loi=None,cx=None,chao=False):   # chao: có x
     await cx.route(DIACHI+'**',r);p=await cx.new_page()
     if loi is not None:p.on('pageerror',lambda e:loi.append(str(e)[:200]))
     await p.goto(DIACHI+duoi);await p.wait_for_timeout(cho);return p
+async def trinh_duyet(pw):   # TRINHDUYET=webkit: loại của Safari, chỉ cài được trên máy GitHub. Không nắn nét chữ theo điểm ảnh, vì điện thoại không làm vậy (nắn thì chữ rộng thêm vài điểm, báo tràn oan)
+    return await (pw.webkit.launch() if os.environ.get('TRINHDUYET')=='webkit' else pw.chromium.launch(args=['--font-render-hinting=none']))

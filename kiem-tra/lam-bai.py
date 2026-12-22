@@ -8,7 +8,7 @@ CSP="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; 
 async def main():
     global LOI
     async with async_playwright() as pw:
-        b=await pw.chromium.launch()
+        b=await trinh_duyet(pw)
         for sb in ['allow-scripts allow-same-origin']:
           for name,w,h,m,wrong in [('ipad',1106,829,True,.15),('ipadp',834,1112,True,.5),('phone',390,700,True,.4),('small',360,560,True,.3),('pc',1440,800,False,.2)]:
             cx=await b.new_context(viewport={'width':w,'height':h},has_touch=m,is_mobile=m);await cx.add_init_script(BOCHAO);p=await cx.new_page();er=[];p.on('pageerror',lambda e:er.append(str(e)[:200]))

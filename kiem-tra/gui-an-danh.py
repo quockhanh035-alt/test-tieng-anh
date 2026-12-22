@@ -14,7 +14,7 @@ BAI="(n,tong)=>{const a=[];while(a.length<n)a.push([nextItem(a,2,SKILLS,new Set(
 AN="h=>{Object.defineProperty(document,'visibilityState',{configurable:true,get:()=>h?'hidden':'visible'});document.dispatchEvent(new Event('visibilitychange'))}"
 async def main():
     async with async_playwright() as pw:
-        b=await pw.chromium.launch()
+        b=await trinh_duyet(pw)
         async def trang(than=HS,duoi='',hong=False):
             cx=await b.new_context(viewport={'width':390,'height':664},has_touch=True,is_mobile=True);await cx.add_init_script(BOCHAO);T=[];er=[]
             async def r(rt):

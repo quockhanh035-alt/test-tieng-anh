@@ -8,7 +8,7 @@ def dung(t,ok,x=''):
 DAT="""([k,st])=>{const i=typeof k==='number'?k:BANK.findIndex(q=>(q[4]==='q'?q[0]:q[4])===k);S={name:'x',total:25,start:1,active:SKILLS.slice(),ans:[[0,0]],ms:0,st};show('quiz');t0=Date.now();const q=BANK[i],n=q[6][0].length+(q[6][1]||[]).length;cur=S.cur={i,plays:3,v:3,p:CHOICE[q[4]]?[2,1,3,0]:[...Array(n).keys()].reverse()};render();NK.length=0}"""
 async def main():
     async with async_playwright() as pw:
-        b=await pw.chromium.launch();er=[];p=await mo(b,360,640,loi=er);V=p.evaluate
+        b=await trinh_duyet(pw);er=[];p=await mo(b,360,640,loi=er);V=p.evaluate
         await p.tap('#start .bw');await p.wait_for_timeout(200);await V("()=>{window.NK=[];const k0=keu;keu=(l,n)=>{NK.push(l+(n||''));k0(l,n)}}")
         for k in ('pic','r','l'):
             await V(DAT,[k,3]);dung(k+': không có nút Kiểm tra, nút Tiếp tục còn khóa',await V("$('#go').disabled&&$('#go').textContent==='Tiếp tục'&&!/không chắc/i.test($('#quiz').innerText)"));await p.wait_for_timeout(300)

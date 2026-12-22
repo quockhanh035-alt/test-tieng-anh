@@ -13,7 +13,7 @@ Hệ quả: dùng cách này để **bắt câu đặt sai bậc** và **canh c�
 
 ## Quy trình (theo cách "basket" trong sổ tay của Hội đồng Châu Âu, có làm kín)
 1. `node cong-cu/phieu-giam-khao.js tao <thư mục> [khoảng câu] [số giám khảo]`: câu được xáo, đổi sang mã K001..., giấu số câu vì số câu lộ bậc. Mỗi câu hai giám khảo.
-2. Mỗi giám khảo là một phiên `giam-khao-cefr` MỚI, chỉ nhận phiếu của mình. Không cho xem file `khoa.json`, ngân hàng, hay phiếu người khác.
+2. Mỗi giám khảo là một phiên `duyet-cau-hoi` (việc B) MỚI, chỉ nhận phiếu của mình. Không cho xem file `khoa.json`, ngân hàng, hay phiếu người khác.
 3. Câu hỏi đặt cho giám khảo: "Người học vừa chạm bậc nào thì làm đúng câu này khoảng 2 trong 3 lần?" Ghi số từ 0,5 đến 6,0, ví dụ 3,2.
 4. `node cong-cu/phieu-giam-khao.js gop <thư mục>`: so đáp án, đo hai giám khảo lệch nhau bao nhiêu, so với bậc đang ghi.
 

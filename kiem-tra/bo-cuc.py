@@ -7,7 +7,7 @@ BAD=0;LS=sys.argv[1] if len(sys.argv)>1 else DANG;MS=sys.argv[2].split(",") if l
 async def main():
     global BAD
     async with async_playwright() as pw:
-        b=await pw.chromium.launch()
+        b=await trinh_duyet(pw)
         for ten in MS:
             w,h=MAY[ten];er=[];p=await mo(b,w,h,loi=er)
             for L in LS:

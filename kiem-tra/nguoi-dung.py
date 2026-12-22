@@ -61,5 +61,5 @@ async def lam(b,vai,ten,suc,khai,so,may):
     print(f"{vai:10} {may:12} sức giả định {suc}: kết quả {kq['bac']}, {kq['so']}, {moc} mốc combo\n   mức khó từng câu: {' '.join(f'{d:.1f}' for d in D)}");await p.context.close()
 async def main():
     async with async_playwright() as pw:
-        b=await pw.chromium.launch();await asyncio.gather(*[lam(b,*x) for x in NGUOI[:3]]);await asyncio.gather(*[lam(b,*x) for x in NGUOI[3:]]);await b.close()
+        b=await trinh_duyet(pw);await asyncio.gather(*[lam(b,*x) for x in NGUOI[:3]]);await asyncio.gather(*[lam(b,*x) for x in NGUOI[3:]]);await b.close()
 asyncio.run(main());print('TỔNG LỖI',LOI);raise SystemExit(1 if LOI else 0)

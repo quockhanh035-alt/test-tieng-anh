@@ -31,9 +31,7 @@ jobs:
       - uses: actions/setup-python@v5
         with: {python-version: '3.12'}
       - run: pip install -q playwright segno pillow numpy soundfile && playwright install --with-deps ${{ matrix.may }}
-      - if: matrix.may == 'webkit'
-        run: sed -i 's/pw\.chromium\./pw.webkit./' kiem-tra/*.py
-      - run: SO=1 python3 kiem-tra/chay-nhanh.py ${{ matrix.bai }} 2>&1 | tee kq.txt
+      - run: TRINHDUYET=${{ matrix.may }} SO=1 python3 kiem-tra/chay-nhanh.py ${{ matrix.bai }} 2>&1 | tee kq.txt
       - if: always()
         run: mkdir -p ra && { echo "== ${{ matrix.may }} | ${{ matrix.bai }}"; cat kq.txt; } > "ra/$(echo '${{ matrix.may }}-${{ matrix.bai }}' | tr ' ' '_').txt"
       - if: always()

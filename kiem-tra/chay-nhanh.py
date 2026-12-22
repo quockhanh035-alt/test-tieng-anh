@@ -22,7 +22,8 @@ def chia_luong(n):
             if k:muc.append(cur[:k])
             cur=cur[k:]
         cur.append(s)
-    muc.append(cur)
+    muc.append(cur);wk=os.environ.get('TRINHDUYET')=='webkit'
+    if wk:muc=[q for q in muc if 'new_cdp_session' not in ast.unparse(ast.Module(q,[]))]   # cách đo này chỉ Chromium có
     chung={}                                             # đoạn mã dùng chung giữa các mục (KQ, XEP...): phần nào cũng có
     for s in B:
         if isinstance(s,ast.Assign) and isinstance(s.targets[0],ast.Name) and not any(isinstance(x,(ast.Await,ast.Call)) for x in ast.walk(s.value)) and any(isinstance(x,ast.Constant) and isinstance(x.value,str) and len(x.value)>20 for x in ast.walk(s.value)):chung.setdefault(s.targets[0].id,s)
@@ -32,7 +33,7 @@ def chia_luong(n):
     dem=ast.parse("class _K:\n    async def close(self):pass\nclass _P:\n    context=_K()\n").body;goc=B[:];ra=[]
     for t,ds in enumerate(nhom):
         w.body=[goc[0],*chung.values(),*ast.parse("p=_P();er=[]").body,*[s for j in sorted(ds) for s in muc[j]],goc[-1]]
-        (G/K/f'_luong{t+1}.py').write_text(ast.unparse(ast.Module([*m.body[:1],*dem,*m.body[1:]],[])),encoding='utf-8');ra.append(f'_luong{t+1}.py')
+        (G/K/f'_luong{t+1}.py').write_text((lambda x:x.replace(", permissions=['clipboard-read', 'clipboard-write']",'') if wk else x)(ast.unparse(ast.Module([*m.body[:1],*dem,*m.body[1:]],[]))),encoding='utf-8');ra.append(f'_luong{t+1}.py')
     return ra
 def lien_quan():
     r=lambda *a:subprocess.run(['git',*a],capture_output=True,text=True).stdout

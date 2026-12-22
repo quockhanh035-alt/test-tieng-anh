@@ -8,7 +8,7 @@ def dung(ten,ok,them=''):
     global LOI;LOI+=not ok;print('  đạt ' if ok else '  LỖI ',ten,'' if ok else them)
 async def main():
     async with async_playwright() as pw:
-        b=await pw.chromium.launch()
+        b=await trinh_duyet(pw)
         for duoi in ('','?chon'):
             er=[];p=await mo(b,430,775,duoi,loi=er);V=p.evaluate;print('LINK',duoi or '(thường)')
             dung('mở ra trang đầu',await p.is_visible('#start') and not await p.is_visible('#quiz'))

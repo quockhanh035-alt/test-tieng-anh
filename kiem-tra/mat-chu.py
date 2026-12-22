@@ -8,7 +8,7 @@ MS=sys.argv[1].split(",") if len(sys.argv)>1 and sys.argv[1]!='in' else list(MAY
 async def main():
     global BAD
     async with async_playwright() as pw:
-        b=await pw.chromium.launch()
+        b=await trinh_duyet(pw)
         for ten in MS:
             w,h=MAY[ten];er=[];p=await mo(b,w,h,loi=er)
             R=await p.evaluate("""()=>{LAY='a';size();S={name:'x',total:25,start:1,active:SKILLS.slice(),ans:[[0,0]],ms:0,st:1};show('quiz');window.burst=()=>{};

@@ -6,7 +6,7 @@ BC=sys.argv[1] if len(sys.argv)>1 else DANG;LOI=0
 async def main():
     global LOI
     async with async_playwright() as pw:
-        b=await pw.chromium.launch()
+        b=await trinh_duyet(pw)
         for w,h in [(1106,829),(390,700),(360,560)]:
             p=await mo(b,w,h,'?bc='+BC);await p.evaluate("S={name:'x',total:25,start:1,active:SKILLS.slice(),ans:[],ms:0,st:0};show('quiz')")
             bad=0;tot=0

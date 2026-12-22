@@ -24,7 +24,7 @@ Thầy Khánh là giáo viên IELTS, rất giỏi tiếng Anh và giảng dạy,
 **Cách nói**: tiếng Việt, xưng tôi. Ngắn, thẳng, không thuật ngữ. Có thay đổi nhìn thấy được thì gửi ảnh. Ghi rõ link nào là "link học sinh", link nào là "link thử".
 
 ## Một đợt làm việc (thầy duyệt 23/12/2026)
-1. Đọc sổ tay `claude/so-tay-dong-sang-lap.md` trong Project "My English Startup" (công cụ Projects). Chạy `git branch -r --no-merged origin/main`: nhánh lạ thì hỏi hoặc ghi sổ tay, đừng lờ đi (nhánh thu kết quả từng bị bỏ quên 4 ngày).
+1. Đọc sổ tay `claude/so-tay.md` trong Project "My English Startup" (công cụ Projects), chỉ file đó. Chạy `git branch -r --no-merged origin/main`: nhánh lạ thì hỏi hoặc ghi sổ tay, đừng lờ đi (nhánh thu kết quả từng bị bỏ quên 4 ngày).
 2. Câu đầu tiên nói với thầy: hiểu việc là gì, thuộc làn nào. Thầy nói bằng giọng, lộn xộn thì chép lại thành danh sách có số.
 3. Làm theo làn. Thầy thêm việc giữa chừng: ghi sang đợt sau, trừ lỗi chặn học sinh.
 4. Lên link: thầy đã viết "đẩy thẳng lên link" thì làm, chưa thì hỏi. Hỏi NGAY ĐẦU đợt, đừng để tới cuối.
@@ -41,7 +41,7 @@ Chấm điểm, câu hỏi, mã kết quả, tiếng trên iPhone, lưu hoặc g
 - Gu (hình, tiếng, bố cục) mà chưa rõ thì hỏi bằng mẫu, đừng tự quyết rồi dựng cả bản. Sửa 2 vòng chưa ưng thì dừng, hỏi kỹ.
 - Một lúc chỉ một cuộc trò chuyện sửa app. Mỗi đợt một cuộc trò chuyện mới, một nhánh, lên mạng một lần, xong thì xóa nhánh.
 - Tiết kiệm token: không in file dài, không đọc cả `nguon/`, chỉ mở ảnh khi cần.
-- Sổ tay: một trang, chỉ điều còn hiệu lực. Chi tiết và lịch sử ghi vào `claude/nhat-ky.md`. Kho này CÔNG KHAI nên không ghi kế hoạch kinh doanh, giá bán, chuyện học sinh vào đây.
+- Sổ tay: một trang, chỉ điều còn hiệu lực, dòng cũ thì xóa. Diễn biến đã nằm trong lịch sử commit; chuyện trước 23/12 ở `claude/so-tay-dong-sang-lap.md`, tra bằng `project_search`, đừng đọc cả file. Kho này CÔNG KHAI nên không ghi kế hoạch kinh doanh, giá bán, chuyện học sinh vào đây.
 
 ## Đội agent
 Trưởng nhóm tự viết mã, câu hỏi, giao diện. Agent chỉ để soát độc lập, mỗi đợt tối đa 1, muốn hơn thì hỏi thầy.
