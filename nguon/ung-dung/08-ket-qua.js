@@ -252,7 +252,7 @@ async function picture(r,g,thi){
  const dl=DL&&await Promise.race([DL,new Promise(f=>setTimeout(()=>f(null),1500))]);$("#idl").hidden=!!DL&&!dl;
  $("#idl").onclick=async()=>{if(dl){try{await dl.save({filename:fn,data:blob})}catch(e){toast("Chưa lưu được, hãy nhấn giữ vào ảnh")}return}const a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download=fn;document.body.append(a);a.click();a.remove()};await nghi(CALM?0:240);moHop($("#di"));if(CALM)return;
  /* ngày hiện dần từng nét; viết xong thì thay bằng ảnh đã có ngày, để nhấn giữ lưu ảnh cũng đủ */
- nv.style.fontSize=anh.clientWidth*150/1080+"px";nv.innerHTML=[...ngay].map((k,i)=>`<i style="animation-delay:${1500+i*150}ms">${k}</i>`).join("");const me=picture.lan=(picture.lan||0)+1;[...ngay].forEach((k,i)=>setTimeout(()=>{if($("#di").open&&me===picture.lan)keu("viet")},1500+i*150));
+ nv.style.fontSize=anh.clientWidth*150/1080+"px";nv.innerHTML=[...ngay].map((k,i)=>`<i style="animation-delay:${1500+i*150}ms">${k}</i>`).join("");const me=picture.lan=(picture.lan||0)+1;setTimeout(()=>{if($("#di").open&&me===picture.lan)keu("viet")},1500);$("#di").addEventListener("close",()=>{if(me===picture.lan)imHu()},{once:true});
  setTimeout(()=>{if(me!==picture.lan)return;anh.src=url;nv.innerHTML=""},1500+ngay.length*150+500)}
 
 /* ---------- chia sẻ ---------- */

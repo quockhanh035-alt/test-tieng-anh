@@ -23,8 +23,19 @@ async def main():
             await c.send('Tracing.start',{'categories':'devtools.timeline','transferMode':'ReportEvents'});await p.wait_for_timeout(2000);await c.send('Tracing.end');await xong.wait();c.remove_listener('Tracing.dataCollected',h);c.remove_listener('Tracing.tracingComplete',k)
             ve=sum(e['name']=='Paint' for e in ev)/2;ok=not o and ve<=12 and n>=it;LOI+=not ok;print(('  đạt  ' if ok else '  HỎNG ')+f'{ten}: {n} hiệu ứng chạy mãi, vẽ lại {ve:.0f} lần mỗi giây',*o,sep='\n         ' if o else ' ')
         await xem('màn hỏi tên',1)
-        for st in (4,9,19):
+        for st in (4,9,14):
             await V("""st=>{S={name:'x',total:25,start:3,active:SKILLS.slice(),ans:Array.from({length:12},(_,i)=>[i,0]),ms:0,st};show('quiz');const i=BANK.findIndex(q=>q[4]==='gap'&&q[1]===3),q=BANK[i];phase='ask';t0=Date.now();cur={i,plays:1,v:3,p:[2,1,3,0]};render();Q.tap(3);check()}""",st);await p.wait_for_timeout(2500);await xem(f'combo x{st+1}',8)   # sao trên thanh combo giờ là 3 đến 5 dải, trước đây 6 đến 12 ngôi sao rời
+        # thanh năng lượng: sao phải nguyên ngôi, vệt sáng bắt đầu và hết vòng đều ngoài thanh, từ x15 màu đỏ tím
+        SAO="""()=>{const W=$('.bar>i').getBoundingClientRect().width,o=[];document.querySelectorAll('.saot i').forEach((e,k)=>{const l=parseFloat(e.style.left),w=parseFloat(e.style.width),x=parseFloat(e.style.backgroundPositionX);if(l<-1.1||l+w>W+1.1)o.push('dải '+k+' lòi ra ngoài');let n=0;for(let m=-3;m<9;m++)for(const [a,,r] of SAO3){const c=a+x+m*96;if(c+r<=0||c-r>=w)continue;n++;if(c-r<0||c+r>w)o.push('dải '+k+' cắt sao')}if(!n)o.push('dải '+k+' không có sao')});return o}"""
+        VET="""()=>{const i=$('.bar>i'),a=document.getAnimations().find(a=>a.animationName==='shine'&&a.effect.target===i);if(!a)return 'không có vệt sáng chạy mãi';if(a.effect.getTiming().iterations!==Infinity)return 'vệt sáng chỉ chạy một lần';const c=getComputedStyle(i,'::after'),l=parseFloat(c.left),w=parseFloat(c.width),b=parseFloat(c.backgroundSize);return l+b<=.5&&l+w>=i.clientWidth-.5?'':'vệt sáng còn trong thanh khi hết vòng: '+[l,w,b,i.clientWidth]}"""
+        for w in (320,430,834):
+            await p.set_viewport_size({'width':w,'height':819});o=[]
+            for tong,da,st in ((40,4,4),(40,7,7),(25,5,4),(25,12,9),(40,20,14),(25,24,24)):
+                await V("""([t,d,st])=>{S={name:'x',total:t,start:3,active:SKILLS.slice(),ans:Array.from({length:d},(_,i)=>[i,0]),ms:0,st};const i=BANK.findIndex(q=>q[4]==='gap'&&q[1]===3);phase='ask';t0=Date.now();cur={i,plays:1,v:3,p:[2,1,3,0]};render();Q.tap(3);check()}""",[tong,da,st]);await p.wait_for_timeout(700)
+                o+=[f'{tong} câu, x{st+1}: {x}' for x in await V(SAO)+[y for y in [await V(VET)] if y]]
+                if st==14 and await V("$('.bar').dataset.t+$('.cb').dataset.t")!='33':o.append('x15 chưa đổi màu')
+            LOI+=len(o);print('  HỎNG ' if o else '  đạt  ',f'thanh năng lượng, máy rộng {w}:',o or 'sao nguyên ngôi, vệt sáng liền mạch')
+        await p.set_viewport_size({'width':430,'height':819})
         await V("""()=>{navigator.share=()=>Promise.resolve();const a=[];while(a.length<25){const i=nextItem(a,3,SKILLS,new Set());a.push([i,diff(BANK[i])<=3.5?0:1])}S={name:'Khánh',total:25,start:3,active:SKILLS.slice(),ans:a,ms:612000,st:0};finish()}""")
         await p.wait_for_selector('#r1 .chan:not(.cho)',timeout=20000);await p.wait_for_timeout(1500);await xem('trình độ, bảng nhảy',7);await V("$('#t2').click()")
         for k,it in (('CEFR',5),('IELTS',7),('TOEIC',3),('APTIS',2),('VSTEP',3)):

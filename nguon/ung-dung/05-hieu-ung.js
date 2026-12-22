@@ -1,8 +1,8 @@
 /* ---------- hiệu ứng nổ: dưới 0,6 giây, không chặn thao tác ---------- */
 const PT=[];let fxOn=false;
-const TIER=s=>s>=20?3:s>=10?2:s>=5?1:0;
-/* cùng bảng màu với thanh combo: kem, vàng nắng, mật ong, san hô */
-const PAL=[["#FFD978","#fff","#F59CA6","#FFB84D","#BFEFEA"],["#FFC83D","#FFEDB0","#fff","#FFB020"],["#FFA63D","#FFE08A","#FF7E5F","#fff"],["#FF7E5F","#FFC83D","#fff","#FFA9B5","#2FB6B0"]];
+const TIER=s=>s>=15?3:s>=10?2:s>=5?1:0;
+/* cùng bảng màu với thanh combo: kem, vàng nắng, mật ong, từ x15 là đỏ tím */
+const PAL=[["#FFD978","#fff","#F59CA6","#FFB84D","#BFEFEA"],["#FFC83D","#FFEDB0","#fff","#FFB020"],["#FFA63D","#FFE08A","#FF7E5F","#fff"],["#FF3F6C","#B65CFF","#fff","#FF9AD5","#FFC83D"]];
 /* tỏa hạt từ một điểm. a0..a1: góc, v: quãng bay, T: thời gian ms, star: toàn sao */
 function emit(x,y,n,o){if(CALM)return;const t=performance.now()+(o.wait||0);for(let i=0;i<n;i++){const py=y+(Math.random()-.5)*(o.h||0);let a=o.a0+(o.a1-o.a0)*Math.random(),v=o.v*(.35+Math.random()*.75);
   /* sắp bay qua mép trên thì đổi hướng xuống, phần còn lại bay ngắn lại, để sao không bị cắt */
@@ -28,11 +28,15 @@ function barStars(s){const b=$(".bar"),r=b.getBoundingClientRect(),w=b.firstElem
    Card đồ họa tự làm được bốn việc đó nên máy không phải vẽ lại màn hình. Không làm chuyển động cho phần nằm bên trong một hình SVG, bóng đổ, nền hay màu. kiem-tra/nhe-may.py canh luật này. */
 /* sao lấp lánh trên thanh combo: mỗi màu combo có MỘT dải sao vẽ sẵn thành ảnh (làm một lần rồi nhớ), 3 đến 5 lớp dải đó bay lên lặp mãi, lệch nhịp nhau.
    Mỗi lần chấm: gỡ hẳn dải cũ, mạch còn thì đặt dải mới đúng bề ngang. Không có chuyển động nào khi chưa tới combo x5. */
-const DAI={};
-const daiSao=t=>DAI[t]||(DAI[t]=(()=>{const c=document.createElement("canvas"),x=c.getContext("2d"),k=3,M=[["#FFC83D","#FFEDB0","#fff"],["#FFA63D","#FFE08A","#fff"],["#FF7E5F","#FFC83D","#fff"]][t-1];c.width=96*k;c.height=20*k;x.scale(k,k);
- [[12,11,7.5,.2],[45,9,5.5,.7],[76,11,6.8,-.25]].forEach(([a,b,r,g],i)=>{x.save();x.translate(a,b);x.rotate(g);x.fillStyle=M[i];saoVe(x,r);x.restore()});return`url(${c.toDataURL()})`})());
-function saoThanh(s){const b=$(".bar"),t=TIER(s);b.querySelectorAll(".saot").forEach(e=>e.remove());if(!t||CALM)return;const e=document.createElement("span");e.className="saot";e.setAttribute("aria-hidden","true");e.style.width=b.firstElementChild.style.width;
- e.innerHTML=[0,37,71,18,55].slice(0,t+2).map((x,k)=>`<i style="background-image:${daiSao(t)};background-position-x:${x}px;animation-duration:${900+k*130}ms;animation-delay:-${k*310}ms"></i>`).join("");b.append(e)}
+const DAI={},SAO3=[[12,11,7.5,.2],[45,9,5.5,.7],[76,11,6.8,-.25]];   // mỗi 96px có 3 ngôi sao: tâm ngang, tâm dọc, cỡ, góc xoay
+const daiSao=t=>DAI[t]||(DAI[t]=(()=>{const c=document.createElement("canvas"),x=c.getContext("2d"),k=3,M=[["#FFC83D","#FFEDB0","#fff"],["#FFA63D","#FFE08A","#fff"],["#FF6E96","#D9A6FF","#fff"]][t-1];c.width=96*k;c.height=20*k;x.scale(k,k);
+ SAO3.forEach(([a,b,r,g],i)=>{x.save();x.translate(a,b);x.rotate(g);x.fillStyle=M[i];saoVe(x,r);x.restore()});return`url(${c.toDataURL()})`})());
+/* chỉ hiện ngôi sao nằm trọn trong thanh: dải bắt đầu ở mép ngôi sao trọn đầu tiên, dừng ở mép ngôi sao trọn cuối cùng. Thanh quá ngắn thì mỗi dải còn đúng một ngôi. */
+function khungSao(x,W,k){const L=[];for(let m=-1;m*96<W;m++)SAO3.forEach(([a,,r])=>{const c=a+x+m*96;if(c-r>=0&&c+r<=W)L.push([c-r-1,c+r+1])});
+ if(L.length)return[L[0][0],L[L.length-1][1],x];const [a,,r]=SAO3[k%3],c=r+Math.max(0,W-2*r)*(k*.37+.2)%1;return[c-r-1,c+r+1,c-a]}
+function saoThanh(s){const b=$(".bar"),t=TIER(s);b.querySelectorAll(".saot").forEach(e=>e.remove());if(!t||CALM)return;const e=document.createElement("span"),w=b.firstElementChild.style.width,W=Math.max(20,(b.clientWidth-1)*parseFloat(w)/100);e.className="saot";e.setAttribute("aria-hidden","true");e.style.width=w;
+ e.innerHTML=[0,37,71,18,55].slice(0,t+2).map((x,k)=>{const [l,r,x0]=khungSao(x,W,k);return`<i style="left:${l}px;width:${r-l}px;background-image:${daiSao(t)};background-position-x:${x0-l}px;animation-duration:${900+k*130}ms;animation-delay:-${k*310}ms"></i>`}).join("");b.append(e)}
+addEventListener("resize",()=>{if($(".saot"))saoThanh(S.st||0)});
 /* tia nắng xoay (nền màn đầu, hộp quà, cúp, thẻ rủ bạn): vẽ sẵn thành ảnh nhỏ rồi chỉ xoay ảnh */
 const tiaAnh=(ten,n,ti,mau,trong,ngoai)=>{const c=document.createElement("canvas"),x=c.getContext("2d"),R=320;c.width=c.height=R*2;x.translate(R,R);x.fillStyle=mau;for(let k=0;k<n;k++){const a=k*C2/n;x.beginPath();x.moveTo(0,0);x.arc(0,0,R,a,a+C2/n*ti);x.fill()}
  x.globalCompositeOperation="destination-in";const g=x.createRadialGradient(0,0,R*trong,0,0,R*ngoai);g.addColorStop(0,"#000");g.addColorStop(1,"transparent");x.fillStyle=g;x.fillRect(-R,-R,R*2,R*2);document.documentElement.style.setProperty(ten,`url(${c.toDataURL()})`)};

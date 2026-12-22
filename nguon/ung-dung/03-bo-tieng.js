@@ -2,17 +2,22 @@
 /* GIOT(ctx, ra, luc, t, n): luc = thời điểm (khóa của TO), t = lúc kêu theo đồng hồ ctx, n = combo thứ mấy. Chỉnh độ to: chạy cong-cu/do-tieng.py ghi */
 const GIOT=(()=>{
  const not=s=>523.25*2**(s/12);   // s = số nửa cung tính từ nốt Đô
- /* Combo 1 đến 4: bản thầy thích, leo từng nốt. Từ 6 trở đi: hợp âm căng dần rồi giải quyết ở mốc 10, 15, 20; mỗi chặng 5 câu nâng giọng thêm. */
- const LEO=[0,2,4,7,9,12],TANG=[0,2,4,5,7,9,9],NAC=[[0,7],[0,5,9],[4,7,12],[7,11,14,19]],CHU=[12,16,19,24],MOC=[[CHU],[[11,14,19,23],CHU],[[9,12,17,21],[11,14,19,23],CHU]];
+ /* Combo 1 đến 4: bản thầy thích, leo từng nốt. Từ 6 trở đi: hợp âm căng dần rồi nghỉ ở mốc 10, 15, 20; mỗi chặng 5 câu nâng giọng thêm. */
+ const LEO=[0,2,4,7,9,12],TANG=[0,2,4,5,7,9,9],NAC=[[0,7],[0,5,9],[4,7,12],[7,11,14,19]],HOP=[[-3,0,5,9,12],[-1,2,7,11,14],[0,4,7,12,16]];   // HOP: các hợp âm của mốc combo
  const BAC=n=>n>=100?[-5,-3,-1,0,2,4,5,7,9,11,12,14,16,17,19,21,23,24][Math.min(17,n-100)]:[0,4,7,12,16,19][Math.min(5,n)];
- const TO=/*TO*/{bam:0.5,vao:0.52,muc:0.75,canh:0.98,cham:1.02,tha:0.48,cap:1.14,nham:0.64,dung:0.66,moc:0.44,sai:0.67,ketqua:0.44,bac:0.72,moi:0.54,nhay:0.52,giu:1.77,chup:0.87,viet:0.37}/*HET*/;
+ const TO=/*TO*/{bam:0.5,vao:0.52,muc:0.75,canh:0.98,cham:1.02,tha:0.48,cap:1.14,nham:0.64,dung:0.66,moc:0.63,sai:0.67,ketqua:0.44,bac:0.72,moi:0.54,nhay:0.52,giu:1.77,chup:0.87,viet:0.13}/*HET*/;
  const kho=new WeakMap(),phong=new WeakMap();   // phong: một bộ vang dùng chung cho mọi tiếng, tạo mỗi tiếng một bộ thì hết bộ nhớ
  /* tiếng gió và tiếng vang: tính một lần cho mỗi bộ phát */
  function vat(c){let v=kho.get(c);if(v)return v;const s=c.sampleRate,m=Math.round(s*.45),gio=c.createBuffer(1,s>>1,s),vang=c.createBuffer(2,m,s);let x=7;const r=()=>(x=x*16807%2147483647)/1073741823-1;
   const d=gio.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=r();for(let k=0;k<2;k++){const e=vang.getChannelData(k);let y=0;for(let i=0;i<m;i++){y+=(r()-y)*.45;e[i]=y*Math.exp(-i/s*11)}}
   v={gio,vang};kho.set(c,v);return v}
+ /* tiếng bút: ma sát = tiếng ồn × tốc độ ngòi bút × thớ giấy (kênh 0), mỗi nét có một tiếng chạm nhỏ xuống mặt sổ (kênh 1). NET: các nét của từng chữ [lúc bắt đầu, dài, độ cong] */
+ function nganBut(c){const s=c.sampleRate,L=Math.round(s*1.62),B=c.createBuffer(2,L,s),d=B.getChannelData(0),e=B.getChannelData(1),NET=[[[0,.118,2]],[[0,.112,2]],[[.012,.062,0]],[[0,.05,0],[.066,.054,0]],[[0,.12,2]],[[.012,.062,0]],[[0,.114,2]],[[0,.12,1]],[[0,.11,2]],[[0,.052,1],[.064,.066,1]]],a=1-Math.exp(-6.283*230/s);let x=11,y=0;const r=()=>(x=x*16807%2147483647)/1073741823-1,R=()=>(r()+1)/2;
+  NET.forEach((N,i)=>N.forEach(([t0,len,cong])=>{const i0=Math.round((i*.15+t0+R()*.008)*s),m=Math.round(len*s),f0=R()*6,to=.8+.4*R(),v0=.55+.3*R();
+   for(let j=0;j<m&&i0+j<L;j++){const u=j/m,toc=Math.min(1,u*9)*Math.min(1,(1-u)*5)*(cong?v0+(1-v0)*Math.cos(6.283*cong*u+f0)**2:.6+.4*Math.sin(3.1416*u));y+=(r()-y)*a;d[i0+j]+=r()*to*toc*(.22+.78*Math.min(1.6,Math.abs(y)*Math.sqrt(2/a)*1.25)**1.15)}
+   for(let j=0;j<s*.03&&i0+j<L;j++){const t=j/s;e[i0+j]+=to*(Math.sin(6.283*265*t)*Math.exp(-t*170)*.5+r()*Math.exp(-t*900)*.8)}}));return B}
  return Object.assign((c,ra,luc,t,n=1)=>{
-  const V=vat(c),g=c.createGain();g.gain.value=(TO[luc]||1)*(luc==="dung"?n<5?1:[1,.9,.92,.84][(n-1)%5]:1);g.connect(ra);let cv=phong.get(ra);if(!cv){const u=c.createGain();cv=c.createConvolver();cv.buffer=V.vang;u.gain.value=.35;cv.connect(u).connect(ra);phong.set(ra,cv)}g.connect(cv);
+  const V=vat(c),g=c.createGain();g.gain.value=(TO[luc]||1)*(luc==="dung"?n<5?1:[1,.9,.92,.84][(n-1)%5]:1);g.connect(ra);let cv=phong.get(ra);if(!cv){const u=c.createGain();cv=c.createConvolver();cv.buffer=V.vang;u.gain.value=.35;cv.connect(u).connect(ra);phong.set(ra,cv)}if(luc!=="viet")g.connect(cv);   // viết sát tai thì không vang
   const bao=(at,len,v,att)=>{const e=c.createGain(),b=t+at;e.gain.setValueAtTime(0,b);e.gain.linearRampToValueAtTime(v,b+att);e.gain.exponentialRampToValueAtTime(v*.004,b+Math.max(len,att+.01));e.gain.linearRampToValueAtTime(0,b+Math.max(len,att+.01)+.01);e.connect(g);return e};
   const keo=(kieu,tu,den,nhanh,at,len,v,att=.004)=>{const s=c.createOscillator(),b=t+at;s.type=kieu;s.frequency.setValueAtTime(tu,b);s.frequency.exponentialRampToValueAtTime(den,b+nhanh);s.connect(bao(at,len,v,att));s.start(b);s.stop(b+len+.04)};
   const gio=(tu,den,at,len,v,att=.002,q=1)=>{const s=c.createBufferSource(),l=c.createBiquadFilter(),b=t+at;s.buffer=V.gio;s.loop=true;l.type="bandpass";l.Q.value=q;l.frequency.setValueAtTime(tu,b);l.frequency.exponentialRampToValueAtTime(den,b+len);s.connect(l).connect(bao(at,len,v,att));s.start(b,at*3%.4);s.stop(b+len+.04)};
@@ -22,10 +27,8 @@ const GIOT=(()=>{
   const bup=(at,v)=>{keo("sine",330,88,.09,at,.2,v*.5,.002);keo("triangle",520,170,.06,at,.09,v*.22,.002);gio(1800,900,at,.012,v*.3,.001)};   // cú nảy trầm, loa điện thoại vẫn ra được
   /* chuông: hai sóng lệch nhau một chút cho óng, ngân dài */
   const chuong=(f,at,len,v)=>{keo("sine",f,f,.01,at,len,v*.3,.003);keo("sine",f*1.004,f*1.004,.01,at,len*.9,v*.22,.003);keo("sine",f*2,f*2,.01,at,len*.6,v*.12,.002);keo("sine",f*3,f*3,.01,at,len*.3,v*.05,.002)};
-  /* cú nổ của mốc combo: nảy trầm, hợp âm chuông ngân, bọt bay lên rồi vọng lại, hai giọt chốt */
-  const no=(at,H,k)=>{bup(at,1.7);gio(2600,8000,at,.5,.3,.003,.7);H.forEach((s,i)=>{giot(not(s+k),at+i*.012,.8,.5);chuong(not(s+k),at+i*.012,2.3,.62)});em(not(k),at,1.5,.2);
-   [24,28,31,36,31,36,40].forEach((s,i)=>{const f=not(Math.min(44,s+k));lanh(f,at+.16+i*.07,1-.06*i);lanh(f,at+.72+i*.07,.5-.04*i)});
-   giot(not(H[2]+k),at+.42,.75,.5);giot(not(H[3]+k),at+.56,.85,.9);chuong(not(H[3]+k),at+.56,1.7,.4)};
+  /* tiếng mềm cho mốc combo: vào chậm khoảng 40 phần nghìn giây nên không giật mình. Mốc KHÔNG có tiếng nảy trầm, tiếng gió hay nốt chói (thầy chê to và gắt 22/12) */
+  const mem=(f,at,len,v)=>{keo("sine",f,f,.01,at,len,v*.34,.04);keo("sine",f*1.003,f*1.003,.01,at,len*.9,v*.22,.048);keo("sine",f*2,f*2,.01,at,len*.45,v*.05,.04)};
   const chang=Math.max(0,Math.floor((n-1)/5)-1),k=TANG[Math.min(TANG.length-1,chang)],j=(n-1)%5;
   ({bam(){giot(not(0),0);giot(not(4),.075);giot(not(12),.15,1.1,.3)},
    vao(){giot(not(7),0);giot(not(12),.08,1,.2);giot(not(16),.16,1,.35);bup(.16,.5)},
@@ -45,10 +48,10 @@ const GIOT=(()=>{
     A.forEach((s,i)=>giot(not(s+k),i*d,.8+.1*i,i===A.length-1?.34:.16));em(not(A[A.length-1]+k),z,.4,.1);bup(z,.3+.17*j);
     for(let i=0;i<j*2;i++)lanh(not(A[i%A.length]+12+(i>=A.length?12:0)+k),z+.06+i*.038,.5+.1*j);
     if(j===3)gio(500,3600,0,.34,.2,.24,1.6)},
-   /* trước cú nổ có một nhịp lặng rất ngắn để cú nổ bật lên */
-   moc(){if(n<10){LEO.forEach((s,i)=>giot(not(s),i*.05,.45+.06*i,.11));no(.34,CHU,0);return}
-    const M=MOC[Math.min(2,chang)],B=.19;[0,4,7,12].forEach((s,i)=>giot(not(s+k),i*.042,.45+.08*i,.1));gio(500,5200,0,.18,.4,.14,1.2);
-    M.forEach((H,h)=>{const at=.22+h*B;if(h===M.length-1)no(at,H,k);else{bup(at,1);H.forEach((s,i)=>giot(not(s+k),at+i*.01,.6,.2))}})},
+   /* mốc combo: bốn nốt nhỏ leo lên, rồi hợp âm chuông êm ngân gần 2 giây. Mốc 10 có hai hợp âm, 15 trở lên có ba, hợp âm cuối luôn là chỗ về */
+   moc(){const h0=n<10?0:k,H=HOP.slice(-Math.min(3,Math.floor(n/5)));[0,4,7,12].forEach((s,i)=>giot(not(s+h0),i*.05,.16+.03*i,.14));
+    H.forEach((h,q)=>{const cuoi=q===H.length-1,at=.2+q*.22;h.forEach((s,i)=>mem(not(s+h0),at+i*.045,cuoi?2.1:.5,(cuoi?.62:.36)*(1-.07*i)));
+     if(cuoi){em(not(24+h0),at+.2,1.4,.05);[24,28,31,36].forEach((s,i)=>{const f=not(Math.min(36,s+h0));lanh(f,at+.3+i*.12,.26-.04*i);lanh(f,at+.86+i*.12,.12-.02*i)})}})},
    /* bậc đã đếm xong từng nốt, đây là hợp âm chốt */
    ketqua(){bup(0,1.5);[-12,0,4,7,12,16,19].forEach((s,i)=>{giot(not(s),i*.03,.6,.8);chuong(not(s),i*.03,2.6,.4)});[24,28,31,36].forEach((s,i)=>{lanh(not(s),.35+i*.11,.8);lanh(not(s),.95+i*.11,.35)})},
    /* nháy mắt: "tinh" */
@@ -57,8 +60,11 @@ const GIOT=(()=>{
    giu(){const f=not([0,2,4,5,7,9,11,12][Math.min(8,n)-1]);giot(f,0,.8,.13);lanh(f*2,.05,.3+.06*n)},
    /* chụp ảnh: chỉ có tiếng cơ khí, không có nốt nhạc. Gương lật lên, màn trập đóng, rồi mô tơ đẩy phim ra */
    chup(){gio(6500,3000,0,.024,2.4,.001,.6);gio(2300,900,.012,.034,1.7,.001,.9);gio(5200,2500,.085,.022,2.1,.001,.6);gio(1700,650,.1,.045,1.6,.001,.9);for(let i=0;i<20;i++)gio(1450+(i%2)*300,1250,.24+i*.031,.03,.2,.005,4)},
-   /* nét bút viết ngày lên ảnh */
-   viet(){gio(3000,5200,0,.07,.8,.015,1.3)},
+   /* bút bi viết cả ngày lên ảnh: một tiếng liền 1,5 giây cho 10 chữ, mỗi chữ 0,15 giây, khớp nhịp chữ hiện trong picture() */
+   viet(){const q=c.createBufferSource(),tach=c.createChannelSplitter(2),loc=(kieu,f,Q,g=0)=>{const l=c.createBiquadFilter();l.type=kieu;l.frequency.value=f;l.Q.value=Q;l.gain.value=g;return l};q.buffer=V.but||(V.but=nganBut(c));q.connect(tach);
+    const noi=(kenh,L,v)=>{const w=c.createGain();w.gain.value=v;tach.connect(L[0],kenh);L.reduce((a,b)=>a.connect(b)).connect(w).connect(g)};
+    noi(0,[loc("highpass",900,.6),loc("peaking",3000,.9,7),loc("lowpass",7600,.6)],.8);   // ngòi miết trên giấy
+    noi(0,[loc("bandpass",520,.8)],.5);noi(1,[loc("lowpass",3200,.6)],.42);q.start(t)},   // mặt sổ rung theo, và tiếng ngòi chạm xuống
    moi(){giot(not(9),0,.9);giot(not(14),.09,.9);giot(not(19),.18,.8,.28);lanh(not(26),.26,.6)}})[luc]()},{BAC,LUC:["bac","bam","vao","muc","canh","cham","tha","cap","nham","dung","moc","sai","ketqua","moi","nhay","giu","chup","viet"]})})();
 /* ---------- phát hiệu ứng trong app ---------- */
 /* Hiệu ứng đi cùng đường với câu nghe (biến duong), nên nghe được câu hỏi thì cũng nghe được hiệu ứng:

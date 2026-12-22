@@ -28,6 +28,7 @@ async def main():
                     if k=='gap' and usedrag:
                         c=await f.evaluate("(()=>{const r=document.querySelector('#qb .pap').getBoundingClientRect();return [r.left+r.width/2,r.top+r.height*.6]})()");await drag(f'.op[data-k="{j}"]',*c);drags+=1
                     else: await tap(f'.op[data-k="{j}"]')
+                    if k=='gap':await tap('#go')   # câu điền từ có nút Kiểm tra
                 elif k in('ord','dic'):
                     L=list(range(len(q[6][0])));L=L if go else L[::-1]
                     for t in L:

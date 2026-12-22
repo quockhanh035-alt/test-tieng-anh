@@ -1,5 +1,5 @@
 /* ---------- làm bài ---------- */
-const CHOICE={gap:1,pic:1,q:1};
+const CHOICE={gap:1,pic:1,q:1},MOTCHAM={pic:1,q:1};   // MOTCHAM: chạm là chấm. Câu điền từ có nút Kiểm tra (thầy dặn 22/12)
 const cap=s=>s.charAt(0).toUpperCase()+s.slice(1);
 const norm=a=>a.join(" ").toLowerCase();
 const vnOf=q=>q[5].split("|")[0], preOf=q=>q[4]==="ord"?q[5].split("|")[1]||"":"";
@@ -42,7 +42,7 @@ const inBoard=(x,y)=>{const r=$("#qb").getBoundingClientRect();return x>r.left-2
 
 function render(){phase="ask";const c1=(S.st||0)+1;napHu(c1%5?"dung":"moc",c1);napHu("sai");const q=BANK[cur.i],[s,,,,k,stem,op,body]=q,w=$("#qb"),work=$("#work");
  $("#qt").textContent=TITLE[k==="q"?s:k];work.className="";work.style.paddingBottom="";work.innerHTML="";$(".fb").style.fontSize="";
- const f=$(".foot");f.classList.remove("good","bad","one","cogt","mo");$(".nkeo").hidden=true;$(".fb").innerHTML="";$("#go").textContent=k==="mat"||CHOICE[k]?"Tiếp tục":"Kiểm tra";ready(false);hien=Date.now();
+ const f=$(".foot");f.classList.remove("good","bad","one","cogt","mo");$(".nkeo").hidden=true;$(".fb").innerHTML="";$("#go").textContent=k==="mat"||MOTCHAM[k]?"Tiếp tục":"Kiểm tra";ready(false);hien=Date.now();
  (CHOICE[k]?choiceQ:k==="err"?errQ:k==="mat"?matQ:k==="drag"?dragQ:ordQ)(q,w,work);
  work.classList.remove("in2");void work.offsetWidth;work.classList.add("in2");
  head();fitWork()}
@@ -78,8 +78,9 @@ function choiceQ(q,w,work){const [s,,,,k,stem,op,body]=q;let sel=null;
  const long=op.some(o=>o.length>15);
  work.innerHTML=(k==="q"?`<p class="ask" lang="en">${esc(stem)}</p>`:"")+`<div class="opts${k==="pic"||!long?" two":""}${k==="q"?" q":""}" role="radiogroup" aria-label="Các lựa chọn">${cur.p.map((o,j)=>`<button class="op${k==="pic"?" pic":""}${k==="gap"?" mv":""}" role="radio" aria-checked="false" lang="en" data-k="${j}"><b aria-hidden="true">${j+1}</b><span>${esc(op[o])}</span></button>`).join("")}</div>`;
  const ops=[...work.querySelectorAll(".op")],slot=w.querySelector(".slot");
- const choose=j=>{sel=j;ops.forEach((b,n)=>b.setAttribute("aria-checked",n===j));if(slot){slot.innerHTML=`<em>${esc(op[cur.p[j]])}</em>`;slot.classList.add("on");slot.classList.remove("pop");void slot.offsetWidth;slot.classList.add("pop")}ready(true)};
- Q={tap:j=>choose(+j),drop:k==="gap"?(j,x,y)=>{if(inBoard(x,y))choose(+j)}:null,keys:4,choose,mot:()=>sel!==null,right:()=>cur.p[sel]===0,code:()=>cur.p[sel],
+ let choose=j=>{sel=j;ops.forEach((b,n)=>b.setAttribute("aria-checked",n===j));if(slot){slot.innerHTML=`<em>${esc(op[cur.p[j]])}</em>`;slot.classList.add("on");slot.classList.remove("pop");void slot.offsetWidth;slot.classList.add("pop")}ready(true)};
+ if(k==="gap"){const c0=choose;choose=j=>{if(j===sel)return;c0(j);tick("tha")}}
+ Q={tap:j=>choose(+j),drop:k==="gap"?(j,x,y)=>{if(inBoard(x,y))choose(+j)}:null,keys:4,choose:j=>choose(j),mot:()=>MOTCHAM[k]&&sel!==null,right:()=>cur.p[sel]===0,code:()=>cur.p[sel],
   reveal(ok,skip){ops.forEach((b,n)=>{b.disabled=true;const good=cur.p[n]===0;b.setAttribute("aria-checked","false");if(good)b.classList.add("good","wv");else if(n===sel&&!skip)b.classList.add("bad");else b.classList.add("dim")});
    if(slot){slot.innerHTML=`<em>${esc(op[0])}</em>`;slot.classList.add("on","good")}}}}
 
@@ -155,7 +156,7 @@ addEventListener("pointermove",e=>{if(!D||e.pointerId!==D.id)return;const dx=e.c
 function lift(e,ok){if(!D||e.pointerId!==D.id)return;const d=D;D=null;if(!d.g)return;from={k:d.k,r:d.g.getBoundingClientRect()};d.g.remove();d.b.classList.remove("src");$("#qb").classList.remove("drop");quiet={t:Date.now(),x:e.clientX,y:e.clientY};document.querySelectorAll("#quiz .tile").forEach(t=>t.getAnimations&&t.getAnimations().forEach(n=>n.finish()));if(ok&&phase==="ask"){Q.drop(d.k,e.clientX,e.clientY);motCham()}from=null}
 addEventListener("pointerup",e=>lift(e,true));addEventListener("pointercancel",e=>lift(e,false));
 
-/* dạng chọn một đáp án: chạm là chấm luôn, không cần nút Kiểm tra */
+/* chọn hình, nghe, đọc: chạm là chấm luôn, không cần nút Kiểm tra */
 const motCham=()=>{if(phase==="ask"&&Q&&Q.mot&&Q.mot())check()};
 
 /* chấm ngay */
@@ -185,7 +186,7 @@ function check(skip){if(phase!=="ask")return;
  $(".foot").classList.toggle("cogt",!!p.length);$(".nkeo").hidden=!p.length;moGT(false);
 $(".foot").classList.add(ok?"good":"bad");$(".foot").classList.toggle("one",!p.length);$("#go").textContent=S.ans.length>=N()?"Xem kết quả":"Tiếp tục";ready(true);head();
  const fr=fitWork();if(fr&&!CALM)fr.R.forEach((y,e)=>{if(!e.offsetHeight)return;const d=y-e.getBoundingClientRect().top;if(Math.abs(d)>2)e.animate([{transform:`translateY(${d}px)`},{transform:"none"}],{duration:200,easing:"ease-out"})});
- const b=$(".bar"),c=$(".cb");b.classList.remove("hit","lose");void b.offsetWidth;if(ok){b.classList.add("hit");barStars(S.st);if(S.st>1){c.classList.remove("pop");void c.offsetWidth;c.classList.add("pop")}if(big)bigText("Combo x"+S.st,["","#F0A000","#F27A2A","#EE5A5A"][TIER(S.st)])}else if(had>1)b.classList.add("lose")}
+ const b=$(".bar"),c=$(".cb");b.classList.remove("hit","lose");void b.offsetWidth;if(ok){b.classList.add("hit");barStars(S.st);if(S.st>1){c.classList.remove("pop");void c.offsetWidth;c.classList.add("pop")}if(big)bigText("Combo x"+S.st,["","#F0A000","#F27A2A","#D22C9C"][TIER(S.st)])}else if(had>1)b.classList.add("lose")}
 function next(){if(Date.now()<khoaToi)return;stopAudio();if(S.ans.length>=N()&&!SAMPLE){finish();return}draw();if(document.activeElement)document.activeElement.blur();render()}
 $("#go").onclick=()=>phase==="ask"?check():next();
 $("#qb").addEventListener("click",e=>{if(e.target.closest("#nol")){stopAudio();moHop($("#dn"))}});

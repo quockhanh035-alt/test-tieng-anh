@@ -9,7 +9,7 @@ def loc(x):
 def to(x,w=.06):
     y=loc(x)**2;k=int(SR*w);c=np.convolve(y,np.ones(k)/k,'same');return 10*np.log10(c.max()+1e-12)
 JS="""async([l,n])=>{const c=new OfflineAudioContext(1,44100*4,44100);GIOT(c,c.destination,l,.02,n);const r=await c.startRendering();return Array.from(r.getChannelData(0))}"""
-MUC={'bam':-19,'vao':-18,'muc':-21,'canh':-27,'cham':-25,'tha':-24,'cap':-21,'nham':-23,'dung':-19,'moc':-12.5,'sai':-22,'ketqua':-14,'bac':-21,'moi':-20,'nhay':-19,'giu':-21,'chup':-16,'viet':-30}
+MUC={'bam':-19,'vao':-18,'muc':-21,'canh':-27,'cham':-25,'tha':-24,'cap':-21,'nham':-23,'dung':-19,'moc':-16,'sai':-22,'ketqua':-14,'bac':-21,'moi':-20,'nhay':-19,'giu':-21,'chup':-16,'viet':-25}
 F='nguon/ung-dung/03-bo-tieng.js'
 async def main():
     s=open(F,encoding='utf-8').read().split('/* ---------- phát hiệu ứng trong app')[0];ghi='ghi' in sys.argv

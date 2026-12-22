@@ -95,7 +95,7 @@ python3 kiem-tra/nguoi-dung.py anh      # 5 kiểu người dùng làm trọn b�
 2. Đáp án đúng luôn đứng đầu danh sách; trang tự xáo trộn.
 3. Khi làm bài không được phải cuộn, trên mọi cỡ máy.
 4. Bảng đen cùng một cỡ, một vị trí ở mọi câu. Chọn từ thì chữ trong câu không được nhảy.
-5. Đúng hoặc sai hiện ngay. Dạng chọn một đáp án: chạm là chấm, không có nút Kiểm tra. Ghép cặp: xong là chấm. Sắp xếp, kéo từ, chạm chỗ sai: có nút Kiểm tra (từ trong câu quá nhỏ, dễ chạm nhầm).
+5. Đúng hoặc sai hiện ngay. Chọn hình, nghe, đọc: chạm là chấm, không có nút Kiểm tra (`MOTCHAM`). Ghép cặp: xong là chấm. Điền từ (thầy trả lại nút 22/12), sắp xếp, kéo từ, chạm chỗ sai: chọn xong bấm Kiểm tra.
 6. Không dùng hình, âm thanh hay nhân vật của Duolingo hoặc thương hiệu khác.
 7. Mã kết quả có tên học sinh: chỉ để trong `ma-hoc-sinh/` (không lên GitHub), không chép tên ra báo cáo.
 8. Kho này công khai: không để mật khẩu, dữ liệu học sinh, kế hoạch kinh doanh. Không gửi học sinh link có `#giaovien`.
@@ -135,7 +135,12 @@ Thoáng, ít chữ, ít màu: xanh aqua #85CED1, xanh đậm #0B3338, vàng #FFD
 - Tấm giải thích dưới đáy là một tấm liền khối bo góc, tay nắm ở giữa và nằm trong tấm, là con trực tiếp của `.foot`. Đừng để trong `.fb`: lúc `.fb` trượt lên thì tay nắm lệch chỗ.
 - Mặt nhân vật thu nhỏ bằng `width` và `height`, không dùng `transform`: miệng là miếng riêng đang chạy `transform` nên sẽ đứng lại chỗ cũ.
 - Mốc combo (x5, x10, ...): chữ to hiện `MOC` = 1,45 giây, lớp phủ `#veil.chan` chặn mọi cú chạm tới khi xong.
-- Sao trên thanh combo là dải ảnh vẽ sẵn lặp mãi (`saoThanh`), mỗi lần chấm gỡ dải cũ rồi mới đặt dải mới. Hạt nổ dán từ ảnh nhỏ (`hat`), chỉ xóa vùng vừa vẽ.
+- Sao trên thanh combo là dải ảnh vẽ sẵn lặp mãi (`saoThanh`), mỗi lần chấm gỡ dải cũ rồi mới đặt dải mới. Dải chỉ được bắt đầu và dừng ở mép một ngôi sao trọn (`khungSao`), không thì sao ở hai đầu thanh bị cắt nửa. Hạt nổ dán từ ảnh nhỏ (`hat`), chỉ xóa vùng vừa vẽ.
+- Vệt sáng trên thanh năng lượng: khung dài hơn thanh đúng một vệt và dịch 100% bề ngang, nên hết vòng thì vệt đã ra hẳn ngoài. Lớp `hit` từng đè mất vòng lặp, làm vệt chạy một lần rồi tắt. `nhe-may.py` canh cả sao lẫn vệt sáng.
+- Màu combo (`TIER`): x5 vàng, x10 cam, từ x15 đỏ tím (thầy dặn 22/12).
+- Tiếng mốc combo: nhỏ và êm, to ngang câu ngay trước (khoảng -16 dB), vào chậm 40 phần nghìn giây, không tiếng nảy trầm, không tiếng gió rít. Bản cũ to hơn 4 dB làm giật mình; bản đầu tiên thì bị chê chìm và đứt đoạn, nên giữ độ ngân gần 2 giây.
+- Tiếng bút viết ngày (`viet`) là MỘT tiếng liền 1,5 giây cho cả 10 chữ, gọi một lần. Đổi nhịp chữ hiện trong `picture()` thì đổi cả `NET` trong `nganBut`.
+- Trên iPhone hiệu ứng được tính bằng bộ chặn đỉnh vừa tạo, bộ này nuốt mất phần đầu của tiếng rất ngắn: đo trên Chromium, `cham` nhỏ hơn trên Android khoảng 9 dB, `muc` khoảng 6 dB. Chưa sửa, chưa đo trên iPhone thật.
 - Thư, tin nhắn trong câu đọc: xuống dòng trước tên người viết, trang tự thêm gạch ngang và viết nghiêng (`thu`).
 - Trang kết quả: ba ô Đúng, Combo, Thời gian là ba khối màu nổi có chiều sâu, thầy đã bác bản một thẻ trắng phẳng (20/12). Kỹ năng là biểu tượng nhạt, thanh phẳng, chữ đậm.
 - Tên "Thầy Khánh IELTS" có ở tiêu đề trang, nút share, tin gửi thầy, lời thách đấu, ảnh kết quả, ảnh xem trước link và chữ ký màn chào. Thầy từng bảo bỏ (19/12) rồi bảo khôi phục hết (20/12): đừng tự bỏ lại. Riêng dòng tên ở đầu trang kết quả thầy bảo bỏ để lấy chỗ (21/12).

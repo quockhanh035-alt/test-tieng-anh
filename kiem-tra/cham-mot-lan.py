@@ -1,4 +1,4 @@
-"""Chạm một lần là chấm, lượt xem lại của câu sắp xếp, nút không có tiếng, cú chạm đúp. python3 kiem-tra/cham-mot-lan.py"""
+"""Chạm một lần là chấm (chọn hình, đọc, nghe), nút Kiểm tra của câu điền từ, lượt xem lại của câu sắp xếp, nút không có tiếng, cú chạm đúp. python3 kiem-tra/cham-mot-lan.py"""
 import asyncio
 from playwright.async_api import async_playwright
 from chung import *
@@ -10,13 +10,22 @@ async def main():
     async with async_playwright() as pw:
         b=await pw.chromium.launch();er=[];p=await mo(b,360,640,loi=er);V=p.evaluate
         await p.tap('#start .bw');await p.wait_for_timeout(200);await V("()=>{window.NK=[];const k0=keu;keu=(l,n)=>{NK.push(l+(n||''));k0(l,n)}}")
-        for k in ('gap','pic','r','l'):
+        for k in ('pic','r','l'):
             await V(DAT,[k,3]);dung(k+': không có nút Kiểm tra, nút Tiếp tục còn khóa',await V("$('#go').disabled&&$('#go').textContent==='Tiếp tục'&&!/không chắc/i.test($('#quiz').innerText)"));await p.wait_for_timeout(300)
             await p.tap('.op[data-k="3"]');x=await V("[phase,S.st,S.ans.length,NK.join(),$('#go').disabled]");dung(k+': chạm đúng là chấm đúng, chỉ một tiếng',x==['done',4,2,'dung4',False],x)
             await V(DAT,[k,3]);await p.wait_for_timeout(300);await p.tap('.op[data-k="0"]');x=await V("[phase,S.st,S.ans[1][1],NK.join()]");dung(k+': chạm sai là chấm sai',x==['done',0,2,'sai'],x)
-        await V(DAT,['gap',0]);await p.wait_for_timeout(300);await p.keyboard.press('4');dung('bàn phím: bấm số là chấm',await V('phase')=='done')
+        # câu điền từ: chọn, đổi ý, rồi bấm Kiểm tra (thầy dặn 22/12)
+        await V(DAT,['gap',3]);dung('gap: có nút Kiểm tra, còn khóa',await V("$('#go').disabled&&$('#go').textContent==='Kiểm tra'"));await p.wait_for_timeout(300)
+        await p.tap('.op[data-k="0"]');x=await V("[phase,NK.length,$('#go').disabled,$('#qb .slot').innerText===BANK[cur.i][6][2]]");dung('gap: chạm thì từ vào chỗ trống, một tiếng, chưa chấm',x==['ask',1,False,True],x)
+        await p.tap('.op[data-k="0"]');dung('gap: chạm lại từ đang chọn thì không kêu thêm',await V("phase==='ask'&&NK.length===1"))
+        await p.tap('.op[data-k="3"]');x=await V("[phase,NK.length,[...document.querySelectorAll('#work .op')].map(e=>e.getAttribute('aria-checked')).join()]");dung('gap: đổi ý được',x==['ask',2,'false,false,false,true'],x)
+        await V('NK.length=0');await p.tap('#go');x=await V("[phase,S.st,S.ans.length,NK.join(),$('#go').textContent]");dung('gap: bấm Kiểm tra mới chấm, chỉ một tiếng',x==['done',4,2,'dung4','Tiếp tục'],x)
+        await V(DAT,['gap',3]);await p.wait_for_timeout(300);await p.tap('.op[data-k="1"]');await p.tap('#go');x=await V("[phase,S.st,S.ans[1][1]]");dung('gap: chọn sai rồi Kiểm tra thì tính sai',x==['done',0,1],x)
+        await V(DAT,['gap',3]);await p.wait_for_timeout(300);r=await V("(()=>{const a=$('.op[data-k=\"3\"]').getBoundingClientRect(),b=$('#qb .pap').getBoundingClientRect();return [a.left+a.width/2,a.top+a.height/2,b.left+b.width/2,b.top+b.height/2]})()");await p.mouse.move(*r[:2]);await p.mouse.down();await p.mouse.move(*r[2:],steps=4);await p.mouse.up();x=await V("[phase,$('#go').disabled,Q.right()]");dung('gap: kéo từ lên bảng cũng phải bấm Kiểm tra',x==['ask',False,True],x)
+        await V(DAT,['gap',0]);await p.wait_for_timeout(300);await p.keyboard.press('4');x=await V('phase');await p.keyboard.press('Enter');dung('bàn phím: bấm số để chọn, Enter để kiểm tra câu điền từ',x=='ask' and await V('phase')=='done',x)
+        await V(DAT,['pic',0]);await p.wait_for_timeout(300);await p.keyboard.press('4');dung('bàn phím: bấm số là chấm câu chọn hình',await V('phase')=='done')
         await p.wait_for_timeout(260);await V('NK.length=0');await p.tap('#go');dung('nút Tiếp tục không có tiếng',await V('NK.length')==0,await V('NK'))
-        await V(DAT,['gap',3]);await p.evaluate("()=>{$('#work .op').click()}");dung('chạm đúp rơi vào câu mới: bỏ qua',await V('phase')=='ask')
+        await V(DAT,['pic',3]);await p.evaluate("()=>{$('#work .op').click()}");dung('chạm đúp rơi vào câu mới: bỏ qua',await V('phase')=='ask')
         # câu sắp xếp
         for k in ('ord','dic'):
             await V(DAT,[k,3]);await p.wait_for_timeout(300);await V("()=>{[1,0,2,3].concat([...Array(Math.max(0,BANK[cur.i][6][0].length-4)).keys()].map(x=>x+4)).forEach(t=>Q.tap(t));NK.length=0}")
