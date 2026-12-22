@@ -1,0 +1,26 @@
+== webkit | bo-cuc-1
+ĐẠT  bo-cuc-1 (67s)
+KẾT LUẬN: đạt hết | 1 bài, 70s
+== webkit | lam-bai
+ĐẠT  lam-bai (185s)
+KẾT LUẬN: đạt hết | 1 bài, 186s
+== webkit | luong-1
+HỎNG luong-1 (97s)
+  Chạy lại một mình luong-1: ĐẠT (87s). Lần đầu hỏng ở:
+     LỖI  chọn mức, iphone-max: bong bóng đúng mức, vừa chỗ, không cuộn (['1 ô bị xê dịch', '2 ô bị xê dịch', '3 ô bị xê dịch', '4 ô bị xê dịch'], [])
+     LỖI  Share ở màn 1: đang chụp ảnh thì chưa mở bảng chia sẻ, nút còn ẩn
+     LỖI  Share ở màn 1: chụp xong tự mở một lần, có ảnh và tin có mã, dưới 3,5 giây, còn trong hạn của cú chạm [[], 1269]
+     LỖI  Share ở màn 1: gửi xong thì khung ảnh đóng, quà mở khóa
+KẾT LUẬN: đạt hết | 1 bài, 184s
+== webkit | luong-2
+ĐẠT  luong-2 (174s)
+KẾT LUẬN: đạt hết | 1 bài, 175s
+== webkit | luong-3
+HỎNG luong-3 (74s)
+  Chạy lại một mình luong-3: ĐẠT (94s). Lần đầu hỏng ở:
+     BA LỖI THẦY BÁO 22/12, 22:23
+     playwright._impl._errors.Error: Page.evaluate: ReferenceError: Can't find variable: HG
+KẾT LUẬN: đạt hết | 1 bài, 169s
+== webkit | luong-4
+ĐẠT  luong-4 (72s)
+KẾT LUẬN: đạt hết | 1 bài, 73s
