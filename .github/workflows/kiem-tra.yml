@@ -3,7 +3,7 @@
 name: Kiểm tra
 on:
   push:
-    branches-ignore: [ket-qua-kiem-tra]
+    branches-ignore: [ket-qua-kiem-tra, thu-webkit, xem-webkit-kq]
     paths-ignore: ['**.md']
   workflow_dispatch:
 permissions:
@@ -23,7 +23,10 @@ jobs:
         may: [chromium]
         bai: [luong-1, luong-2, luong-3, luong-4, tieng, nhe-may, lam-bai, nguoi-dung, mat-chu, bo-cuc-1, bo-cuc-2, bo-cuc-3, keo-tha cham-mot-lan cau-hoi gui-an-danh]
         include:   # trình duyệt cùng loại Safari: để tham khảo, chưa phải iPhone thật
-          - {may: webkit, bai: luong-1 luong-2 luong-3 luong-4}
+          - {may: webkit, bai: luong-1}
+          - {may: webkit, bai: luong-2}
+          - {may: webkit, bai: luong-3}
+          - {may: webkit, bai: luong-4}
           - {may: webkit, bai: lam-bai}
           - {may: webkit, bai: bo-cuc-1}
     steps:

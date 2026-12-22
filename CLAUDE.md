@@ -24,7 +24,7 @@ Thầy Khánh là giáo viên IELTS, rất giỏi tiếng Anh và giảng dạy,
 **Cách nói**: tiếng Việt, xưng tôi. Ngắn, thẳng, không thuật ngữ. Có thay đổi nhìn thấy được thì gửi ảnh. Ghi rõ link nào là "link học sinh", link nào là "link thử".
 
 ## Một đợt làm việc (thầy duyệt 23/12/2026)
-1. Đọc sổ tay `claude/so-tay.md` trong Project "My English Startup" (công cụ Projects), chỉ file đó. Chạy `git branch -r --no-merged origin/main`: nhánh lạ thì hỏi hoặc ghi sổ tay, đừng lờ đi (nhánh thu kết quả từng bị bỏ quên 4 ngày).
+1. Đọc sổ tay `claude/so-tay.md` trong Project "My English Startup" (công cụ Projects), chỉ file đó. Chạy `git branch -r --no-merged origin/main`: nhánh lạ thì hỏi hoặc ghi sổ tay, đừng lờ đi (nhánh thu kết quả từng bị bỏ quên 4 ngày). Bỏ qua `ket-qua-kiem-tra`, và các nhánh sổ tay ghi là bỏ được: AI không có quyền xóa nhánh trên GitHub.
 2. Câu đầu tiên nói với thầy: hiểu việc là gì, thuộc làn nào. Thầy nói bằng giọng, lộn xộn thì chép lại thành danh sách có số.
 3. Làm theo làn. Thầy thêm việc giữa chừng: ghi sang đợt sau, trừ lỗi chặn học sinh.
 4. Lên link: thầy đã viết "đẩy thẳng lên link" thì làm, chưa thì hỏi. Hỏi NGAY ĐẦU đợt, đừng để tới cuối.
@@ -39,7 +39,7 @@ Thầy Khánh là giáo viên IELTS, rất giỏi tiếng Anh và giảng dạy,
 Chấm điểm, câu hỏi, mã kết quả, tiếng trên iPhone, lưu hoặc gửi dữ liệu: luôn từ làn vừa trở lên, dù sửa một dòng.
 
 - Gu (hình, tiếng, bố cục) mà chưa rõ thì hỏi bằng mẫu, đừng tự quyết rồi dựng cả bản. Sửa 2 vòng chưa ưng thì dừng, hỏi kỹ.
-- Một lúc chỉ một cuộc trò chuyện sửa app. Mỗi đợt một cuộc trò chuyện mới, một nhánh, lên mạng một lần, xong thì xóa nhánh.
+- Một lúc chỉ một cuộc trò chuyện sửa app. Mỗi đợt một cuộc trò chuyện mới, một nhánh, lên mạng một lần, xong thì gộp vào `main`.
 - Tiết kiệm token: không in file dài, không đọc cả `nguon/`, chỉ mở ảnh khi cần.
 - Sổ tay: một trang, chỉ điều còn hiệu lực, dòng cũ thì xóa. Diễn biến đã nằm trong lịch sử commit; chuyện trước 23/12 ở `claude/so-tay-dong-sang-lap.md`, tra bằng `project_search`, đừng đọc cả file. Kho này CÔNG KHAI nên không ghi kế hoạch kinh doanh, giá bán, chuyện học sinh vào đây.
 
@@ -82,11 +82,17 @@ Chỉ đọc file của phần sắp sửa. Mỗi dòng là một lỗi từng g
 pip install -r yeu-cau.txt && playwright install chromium   # lần đầu; máy có sẵn Chrome thì bỏ vế sau
 python3 xay.py                               # ghép thành trang
 python3 kiem-tra/chay-nhanh.py lien-quan     # chỉ các bài liên quan tới file vừa đổi
-python3 kiem-tra/chay-nhanh.py               # bộ đủ 11 cỡ máy
+python3 kiem-tra/chay-nhanh.py               # bộ đủ ngay trên máy này, khoảng 12 phút, chỉ khi GitHub không chạy được
 python3 kiem-tra/chay-nhanh.py luong tieng   # chọn bài theo tên
 python3 cong-cu/chup-man-hinh.py iphone-max  # ảnh 13 màn hình vào kiem-tra/anh/
 python3 kiem-tra/nguoi-dung.py anh           # 5 kiểu người dùng làm trọn bài, chụp ảnh vào kiem-tra/anh/nd-*
 ```
+**Bộ đủ chạy trên GitHub**: đẩy nhánh lên là tự chạy, khoảng 5 phút, trong lúc đó làm việc khác. Đọc kết quả:
+```
+git fetch -q origin && git show origin/ket-qua-kiem-tra:$(git rev-parse --short=7 HEAD).txt | grep -E '^==|LỖI|KẾT LUẬN'
+```
+Chưa có file nghĩa là chưa chạy xong. Các dòng `chromium` phải đạt hết mới được lên link. Dòng `webkit` là trình duyệt cùng loại Safari, để tham khảo: hỏng thì xem có phải lỗi thật không rồi báo thầy, nó không thay được iPhone thật. Chỉ sửa file `.md` thì GitHub không chạy.
+
 Máy AI có 2 nhân: đừng chạy bộ kiểm tra cùng lúc với agent hoặc việc nặng khác, các bài đo thời gian sẽ báo hỏng oan.
 
 ## Khi sửa mã (cả trưởng nhóm lẫn agent)
