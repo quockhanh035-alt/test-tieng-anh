@@ -1,148 +1,48 @@
 == chromium | bo-cuc-1
-HỎNG bo-cuc-1 (39s)
-  Chạy lại một mình bo-cuc-1: VẪN HỎNG (37s). Lần đầu hỏng ở:
-     TỔNG LỖI 180
-[('q tran bang', 33), ('gap tran bang', 24), ('drag tran bang', 4)]
-iphone-max (430, 775) bố cục a | số lần đo 1676 | lỗi 61 | khung bảng ['30,116,370,222'] | chữ nhỏ nhất 15 []
-     45 gap hoi tran bang 0 6
-     45 gap dung tran bang 0 6
-     45 gap sai tran bang 0 6
-     45 gap bo tran bang 0 6
-     49 gap hoi tran bang 0 4
-     49 gap dung tran bang 0 4
-[('q tran bang', 24), ('gap tran bang', 24)]
-android (412, 732) bố cục a | số lần đo 1676 | lỗi 48 | khung bảng ['30,114,352,222'] | chữ nhỏ nhất 15 []
-     67 q hoi tran bang 0 2
-     67 q dung tran bang 0 2
-     67 q sai tran bang 0 2
-     67 q bo tran bang 0 2
-     76 q hoi tran bang 0 5
-     76 q dung tran bang 0 5
-[('q tran bang', 20), ('gap tran bang', 17), ('drag tran bang', 2)]
-may-rat-nho (360, 560) bố cục a | số lần đo 1676 | lỗi 39 | khung bảng ['30,91,300,191'] | chữ nhỏ nhất 12 []
-     63 q hoi tran bang 0 4
-     63 q dung tran bang 0 4
-     63 q sai tran bang 0 4
-     63 q bo tran bang 0 4
-     74 q hoi tran bang 0 2
-     76 q hoi tran bang 0 2
-[('q tran bang', 16), ('drag tran bang', 12), ('gap tran bang', 4)]
-ipad-mini (744, 1026) bố cục a | số lần đo 1676 | lỗi 32 | khung bảng ['86,151,572,300'] | chữ nhỏ nhất 18 []
-     63 q hoi tran bang 0 5
-     63 q dung tran bang 0 5
-     63 q sai tran bang 0 5
-     63 q bo tran bang 0 5
-     289 drag hoi tran bang 0 5
-     289 drag dung tran bang 0 5
-TỔNG LỖI 180
-
-KẾT LUẬN: CHƯA ĐƯỢC đưa lên mạng, hỏng: bo-cuc-1 | 1 bài, 76s
+ĐẠT  bo-cuc-1 (63s)
+KẾT LUẬN: đạt hết | 1 bài, 64s
 == chromium | bo-cuc-2
-HỎNG bo-cuc-2 (56s)
-  Chạy lại một mình bo-cuc-2: VẪN HỎNG (54s). Lần đầu hỏng ở:
-     TỔNG LỖI 193
-[('gap tran bang', 24), ('q tran bang', 22), ('drag tran bang', 4)]
-iphone (393, 700) bố cục a | số lần đo 1676 | lỗi 50 | khung bảng ['30,112,333,207'] | chữ nhỏ nhất 14 []
-     11 gap hoi tran bang 0 6
-     11 gap dung tran bang 0 6
-     11 gap sai tran bang 0 6
-     11 gap bo tran bang 0 6
-     15 gap hoi tran bang 0 3
-     15 gap dung tran bang 0 3
-[('q tran bang', 31), ('gap tran bang', 24), ('drag tran bang', 8)]
-iphone-se (375, 547) bố cục a | số lần đo 1676 | lỗi 63 | khung bảng ['30,91,315,178'] | chữ nhỏ nhất 13 []
-     11 gap hoi tran bang 0 3
-     11 gap dung tran bang 0 3
-     11 gap sai tran bang 0 3
-     11 gap bo tran bang 0 3
-     28 gap hoi tran bang 0 3
-     28 gap dung tran bang 0 3
-[('q tran bang', 12), ('gap tran bang', 12)]
-ipad-doc (834, 1112) bố cục a | số lần đo 1676 | lỗi 24 | khung bảng ['111,153,612,300'] | chữ nhỏ nhất 18 []
-     66 q hoi tran bang 0 2
-     66 q dung tran bang 0 2
-     66 q sai tran bang 0 2
-     66 q bo tran bang 0 2
-     147 gap hoi tran bang 0 6
-     147 gap dung tran bang 0 6
-[('q tran bang', 32), ('gap tran bang', 24)]
-may-tinh (1440, 800) bố cục a | số lần đo 1676 | lỗi 56 | khung bảng ['414,133,612,217'] | chữ nhỏ nhất 16.5 []
-     66 q hoi tran bang 0 2
-     66 q dung tran bang 0 2
-     66 q sai tran bang 0 2
-     66 q bo tran bang 0 2
-     74 q hoi tran bang 0 17
-     74 q dung tran bang 0 17
-TỔNG LỖI 193
-
-KẾT LUẬN: CHƯA ĐƯỢC đưa lên mạng, hỏng: bo-cuc-2 | 1 bài, 111s
+ĐẠT  bo-cuc-2 (54s)
+KẾT LUẬN: đạt hết | 1 bài, 55s
 == chromium | bo-cuc-3
-HỎNG bo-cuc-3 (44s)
-  Chạy lại một mình bo-cuc-3: VẪN HỎNG (42s). Lần đầu hỏng ở:
-     TỔNG LỖI 147
-[('gap tran bang', 44), ('q tran bang', 33), ('err tran bang', 1)]
-iphone-cu (390, 664) bố cục a | số lần đo 1676 | lỗi 78 | khung bảng ['30,110,330,194'] | chữ nhỏ nhất 14 []
-     10 gap hoi tran bang 0 4
-     10 gap dung tran bang 0 4
-     10 gap sai tran bang 0 4
-     10 gap bo tran bang 0 4
-     19 gap hoi tran bang 0 2
-     19 gap dung tran bang 0 2
-[('gap tran bang', 20), ('q tran bang', 15), ('drag tran bang', 2)]
-may-nho (360, 640) bố cục a | số lần đo 1676 | lỗi 37 | khung bảng ['30,109,300,179'] | chữ nhỏ nhất 12.5 []
-     51 gap hoi tran bang 0 3
-     51 gap dung tran bang 0 3
-     51 gap sai tran bang 0 3
-     51 gap bo tran bang 0 3
-     74 q hoi tran bang 0 2
-     76 q hoi tran bang 0 2
-[('gap tran bang', 16), ('q tran bang', 16)]
-ipad-ngang (1106, 829) bố cục a | số lần đo 1676 | lỗi 32 | khung bảng ['247,136,612,229'] | chữ nhỏ nhất 18 []
-     54 gap hoi tran bang 0 2
-     54 gap dung tran bang 0 2
-     54 gap sai tran bang 0 2
-     54 gap bo tran bang 0 2
-     66 q hoi tran bang 0 2
-     66 q dung tran bang 0 2
-TỔNG LỖI 147
-
-KẾT LUẬN: CHƯA ĐƯỢC đưa lên mạng, hỏng: bo-cuc-3 | 1 bài, 86s
+ĐẠT  bo-cuc-3 (48s)
+KẾT LUẬN: đạt hết | 1 bài, 48s
 == chromium | keo-tha cham-mot-lan cau-hoi gui-an-danh
 ĐẠT  keo-tha (46s)
-ĐẠT  gui-an-danh (6s)
-ĐẠT  cham-mot-lan (9s)
+ĐẠT  gui-an-danh (5s)
+ĐẠT  cham-mot-lan (8s)
 ĐẠT  cau-hoi (0s)
-KẾT LUẬN: đạt hết | 4 bài, 62s
+KẾT LUẬN: đạt hết | 4 bài, 60s
 == chromium | lam-bai
-ĐẠT  lam-bai (160s)
-KẾT LUẬN: đạt hết | 1 bài, 161s
+ĐẠT  lam-bai (162s)
+KẾT LUẬN: đạt hết | 1 bài, 165s
 == chromium | luong-1
-ĐẠT  luong-1 (88s)
-KẾT LUẬN: đạt hết | 1 bài, 88s
+ĐẠT  luong-1 (90s)
+KẾT LUẬN: đạt hết | 1 bài, 90s
 == chromium | luong-2
-ĐẠT  luong-2 (170s)
-KẾT LUẬN: đạt hết | 1 bài, 171s
+ĐẠT  luong-2 (173s)
+KẾT LUẬN: đạt hết | 1 bài, 174s
 == chromium | luong-3
-ĐẠT  luong-3 (102s)
-KẾT LUẬN: đạt hết | 1 bài, 102s
+ĐẠT  luong-3 (103s)
+KẾT LUẬN: đạt hết | 1 bài, 103s
 == chromium | luong-4
-ĐẠT  luong-4 (56s)
-KẾT LUẬN: đạt hết | 1 bài, 57s
+ĐẠT  luong-4 (54s)
+KẾT LUẬN: đạt hết | 1 bài, 55s
 == chromium | mat-chu
-ĐẠT  mat-chu (69s)
-KẾT LUẬN: đạt hết | 1 bài, 69s
+ĐẠT  mat-chu (95s)
+KẾT LUẬN: đạt hết | 1 bài, 96s
 == chromium | nguoi-dung
-ĐẠT  nguoi-dung (108s)
-KẾT LUẬN: đạt hết | 1 bài, 108s
+ĐẠT  nguoi-dung (110s)
+KẾT LUẬN: đạt hết | 1 bài, 110s
 == chromium | nhe-may
-ĐẠT  nhe-may (129s)
+ĐẠT  nhe-may (128s)
 KẾT LUẬN: đạt hết | 1 bài, 132s
 == chromium | tieng
-ĐẠT  tieng (110s)
-KẾT LUẬN: đạt hết | 1 bài, 111s
+ĐẠT  tieng (111s)
+KẾT LUẬN: đạt hết | 1 bài, 112s
 == webkit | bo-cuc-1
-HỎNG bo-cuc-1 (73s)
-  Chạy lại một mình bo-cuc-1: VẪN HỎNG (65s). Lần đầu hỏng ở:
+HỎNG bo-cuc-1 (88s)
+  Chạy lại một mình bo-cuc-1: VẪN HỎNG (89s). Lần đầu hỏng ở:
      TỔNG LỖI 110
 [('drag tran bang', 34)]
 iphone-max (430, 775) bố cục a | số lần đo 1676 | lỗi 34 | khung bảng ['30,116,370,222'] | chữ nhỏ nhất 15 []
@@ -174,105 +74,18 @@ ipad-mini (744, 1026) bố cục a | số lần đo 1676 | lỗi 44 | khung bả
      282 drag sai tran bang 298 0
 TỔNG LỖI 110
 
-KẾT LUẬN: CHƯA ĐƯỢC đưa lên mạng, hỏng: bo-cuc-1 | 1 bài, 138s
+KẾT LUẬN: CHƯA ĐƯỢC đưa lên mạng, hỏng: bo-cuc-1 | 1 bài, 177s
 == webkit | lam-bai
-ĐẠT  lam-bai (170s)
-KẾT LUẬN: đạt hết | 1 bài, 170s
+ĐẠT  lam-bai (156s)
+KẾT LUẬN: đạt hết | 1 bài, 156s
 == webkit | luong-1 luong-2 luong-3 luong-4
-HỎNG luong-1 (107s)
-HỎNG luong-2 (4s)
-HỎNG luong-3 (9s)
-HỎNG luong-4 (29s)
-  Chạy lại một mình luong-1: ĐẠT (99s). Lần đầu hỏng ở:
-     LỖI  chọn mức, iphone-max: bong bóng đúng mức, vừa chỗ, không cuộn (['1 ô bị xê dịch', '2 ô bị xê dịch', '3 ô bị xê dịch', '4 ô bị xê dịch'], [])
+HỎNG luong-1 (85s)
+ĐẠT  luong-2 (156s)
+ĐẠT  luong-3 (93s)
+ĐẠT  luong-4 (68s)
+  Chạy lại một mình luong-1: ĐẠT (81s). Lần đầu hỏng ở:
      LỖI  Share ở màn 1: đang chụp ảnh thì chưa mở bảng chia sẻ, nút còn ẩn
-     LỖI  Share ở màn 1: chụp xong tự mở một lần, có ảnh và tin có mã, dưới 3,5 giây, còn trong hạn của cú chạm [[], 1280]
+     LỖI  Share ở màn 1: chụp xong tự mở một lần, có ảnh và tin có mã, dưới 3,5 giây, còn trong hạn của cú chạm [[], 1068]
      LỖI  Share ở màn 1: gửi xong thì khung ảnh đóng, quà mở khóa
-  Chạy lại một mình luong-2: VẪN HỎNG (4s). Lần đầu hỏng ở:
-     playwright._impl._errors.Error: BrowserContext.new_cdp_session: CDP session is only available in Chromium
-SOÁT ĐỘC LẬP 22/12
-  đạt  ghép cặp đã chấm, may-rat-nho: tấm dưới không đè lên hàng ô cuối 
-er/work/test-tieng-anh/test-tieng-anh/kiem-tra/_luong2.py", line 53, in main
-    s = await p.context.new_cdp_session(p)
-        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/playwright/async_api/_generated.py", line 2735, in new_cdp_session
-    await self._impl_obj.new_cdp_session(page=mapping.to_impl(page))
-  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/playwright/_impl/browser_context.py", line 795, in new_cdp_session
-    result = await self._channel.newCDPSession(
-             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/playwright/_impl/channel_owner.py", line 410, in _mapped
-    return mapper(await awaitable)
-                  ^^^^^^^^^^^^^^^
-  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/playwright/_impl/channel_owner.py", line 394, in finish
-    raise e from None
-  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/playwright/_impl/channel_owner.py", line 353, in finish
-    result = await zone.run_async(lambda: awaitable)
-             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/playwright/_impl/utils/zones.py", line 58, in run_async
-    return await func()
-           ^^^^^^^^^^^^
-playwright._impl._errors.Error: BrowserContext.new_cdp_session: CDP session is only available in Chromium
-
-  Chạy lại một mình luong-3: VẪN HỎNG (9s). Lần đầu hỏng ở:
-     playwright._impl._errors.Error: BrowserContext.new_page: Unknown permission: clipboard-write
-CÂU HỎI VÀ BẢN CŨ
-  đạt  mọi câu nghe giải mã được tiếng 
-  đạt  mọi cách xếp "cũng đúng" đều xếp được và được chấm đúng 
-  đạt  bài dở từ bản cũ: không hiện ô chữ "undefined" 
-  đạt  không đúng câu nào: trang kết quả không có ô trắng rỗng 
-  đạt  không có lỗi mã 
-                ^^^^^^^^^^^^^^^^^^^
-  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/playwright/async_api/_generated.py", line 2753, in new_page
-    return mapping.from_impl(await self._impl_obj.new_page(background=background))
-                             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/playwright/_impl/browser_context.py", line 474, in new_page
-    (await self._channel.newPage(background=background, timeout=NO_TIMEOUT))[
-     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/playwright/_impl/channel_owner.py", line 410, in _mapped
-    return mapper(await awaitable)
-                  ^^^^^^^^^^^^^^^
-  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/playwright/_impl/channel_owner.py", line 394, in finish
-    raise e from None
-  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/playwright/_impl/channel_owner.py", line 353, in finish
-    result = await zone.run_async(lambda: awaitable)
-             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/playwright/_impl/utils/zones.py", line 58, in run_async
-    return await func()
-           ^^^^^^^^^^^^
-playwright._impl._errors.Error: BrowserContext.new_page: Unknown permission: clipboard-write
-
-  Chạy lại một mình luong-4: VẪN HỎNG (28s). Lần đầu hỏng ở:
-     playwright._impl._errors.Error: BrowserContext.new_page: Unknown permission: clipboard-write
-có lỗi mã 
-TRANG GIÁO VIÊN
-  đạt  đọc được mã kết quả 
-  đạt  mã mới không có lời nhắc thang cũ 
-  đạt  mã làm từ bản cũ: đọc được và có lời nhắc 
-  đạt  mã bị sửa thì báo 
-  đạt  mã KB3: ngắn bằng nửa mã cũ, đọc được, lấy tên trong tin nhắn 
-  đạt  mã KB3: đọc ra đúng từng câu và cùng bậc 
-  đạt  dán nhiều tin: mã không kèm tên thì không mượn tên của tin trước 
-  đạt  mã KB3 dán một mình: vẫn đọc được, báo không có tên 
-  đạt  mã KB3 sai một chữ ở bất kỳ đâu đều bị báo 
-  đạt  không có lỗi mã 
-                ^^^^^^^^^^^^^^^^^^^
-  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/playwright/async_api/_generated.py", line 2753, in new_page
-    return mapping.from_impl(await self._impl_obj.new_page(background=background))
-                             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/playwright/_impl/browser_context.py", line 474, in new_page
-    (await self._channel.newPage(background=background, timeout=NO_TIMEOUT))[
-     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/playwright/_impl/channel_owner.py", line 410, in _mapped
-    return mapper(await awaitable)
-                  ^^^^^^^^^^^^^^^
-  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/playwright/_impl/channel_owner.py", line 394, in finish
-    raise e from None
-  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/playwright/_impl/channel_owner.py", line 353, in finish
-    result = await zone.run_async(lambda: awaitable)
-             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/playwright/_impl/utils/zones.py", line 58, in run_async
-    return await func()
-           ^^^^^^^^^^^^
-playwright._impl._errors.Error: BrowserContext.new_page: Unknown permission: clipboard-write
-
-KẾT LUẬN: CHƯA ĐƯỢC đưa lên mạng, hỏng: luong-2, luong-3, luong-4 | 4 bài, 290s
+     LỖI CỦA TRÌNH DUYỆT TRONG ZALO
+KẾT LUẬN: đạt hết | 4 bài, 484s

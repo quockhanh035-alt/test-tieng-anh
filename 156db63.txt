@@ -1,0 +1,91 @@
+== chromium | bo-cuc-1
+ĐẠT  bo-cuc-1 (63s)
+KẾT LUẬN: đạt hết | 1 bài, 64s
+== chromium | bo-cuc-2
+ĐẠT  bo-cuc-2 (54s)
+KẾT LUẬN: đạt hết | 1 bài, 55s
+== chromium | bo-cuc-3
+ĐẠT  bo-cuc-3 (48s)
+KẾT LUẬN: đạt hết | 1 bài, 48s
+== chromium | keo-tha cham-mot-lan cau-hoi gui-an-danh
+ĐẠT  keo-tha (46s)
+ĐẠT  gui-an-danh (5s)
+ĐẠT  cham-mot-lan (8s)
+ĐẠT  cau-hoi (0s)
+KẾT LUẬN: đạt hết | 4 bài, 60s
+== chromium | lam-bai
+ĐẠT  lam-bai (162s)
+KẾT LUẬN: đạt hết | 1 bài, 165s
+== chromium | luong-1
+ĐẠT  luong-1 (90s)
+KẾT LUẬN: đạt hết | 1 bài, 90s
+== chromium | luong-2
+ĐẠT  luong-2 (173s)
+KẾT LUẬN: đạt hết | 1 bài, 174s
+== chromium | luong-3
+ĐẠT  luong-3 (103s)
+KẾT LUẬN: đạt hết | 1 bài, 103s
+== chromium | luong-4
+ĐẠT  luong-4 (54s)
+KẾT LUẬN: đạt hết | 1 bài, 55s
+== chromium | mat-chu
+ĐẠT  mat-chu (95s)
+KẾT LUẬN: đạt hết | 1 bài, 96s
+== chromium | nguoi-dung
+ĐẠT  nguoi-dung (110s)
+KẾT LUẬN: đạt hết | 1 bài, 110s
+== chromium | nhe-may
+ĐẠT  nhe-may (128s)
+KẾT LUẬN: đạt hết | 1 bài, 132s
+== chromium | tieng
+ĐẠT  tieng (111s)
+KẾT LUẬN: đạt hết | 1 bài, 112s
+== webkit | bo-cuc-1
+HỎNG bo-cuc-1 (88s)
+  Chạy lại một mình bo-cuc-1: VẪN HỎNG (89s). Lần đầu hỏng ở:
+     TỔNG LỖI 110
+[('drag tran bang', 34)]
+iphone-max (430, 775) bố cục a | số lần đo 1676 | lỗi 34 | khung bảng ['30,116,370,222'] | chữ nhỏ nhất 15 []
+     280 drag dung tran bang 214 0
+     280 drag sai tran bang 224 0
+     281 drag dung tran bang 187 0
+     281 drag sai tran bang 197 0
+     282 drag dung tran bang 214 0
+     282 drag sai tran bang 224 0
+[('drag tran bang', 30)]
+android (412, 732) bố cục a | số lần đo 1676 | lỗi 30 | khung bảng ['30,114,352,222'] | chữ nhỏ nhất 15 []
+     280 drag dung tran bang 195 0
+     280 drag sai tran bang 205 0
+     281 drag dung tran bang 166 0
+     281 drag sai tran bang 176 0
+     282 drag dung tran bang 195 0
+     282 drag sai tran bang 205 0
+[('drag tran bang', 2)]
+may-rat-nho (360, 560) bố cục a | số lần đo 1676 | lỗi 2 | khung bảng ['30,91,300,191'] | chữ nhỏ nhất 12.5 []
+     280 drag dung tran bang 140 0
+     280 drag sai tran bang 150 0
+[('drag tran bang', 44)]
+ipad-mini (744, 1026) bố cục a | số lần đo 1676 | lỗi 44 | khung bảng ['86,151,572,300'] | chữ nhỏ nhất 18 []
+     280 drag dung tran bang 288 0
+     280 drag sai tran bang 298 0
+     281 drag dung tran bang 288 0
+     281 drag sai tran bang 298 0
+     282 drag dung tran bang 288 0
+     282 drag sai tran bang 298 0
+TỔNG LỖI 110
+
+KẾT LUẬN: CHƯA ĐƯỢC đưa lên mạng, hỏng: bo-cuc-1 | 1 bài, 177s
+== webkit | lam-bai
+ĐẠT  lam-bai (156s)
+KẾT LUẬN: đạt hết | 1 bài, 156s
+== webkit | luong-1 luong-2 luong-3 luong-4
+HỎNG luong-1 (85s)
+ĐẠT  luong-2 (156s)
+ĐẠT  luong-3 (93s)
+ĐẠT  luong-4 (68s)
+  Chạy lại một mình luong-1: ĐẠT (81s). Lần đầu hỏng ở:
+     LỖI  Share ở màn 1: đang chụp ảnh thì chưa mở bảng chia sẻ, nút còn ẩn
+     LỖI  Share ở màn 1: chụp xong tự mở một lần, có ảnh và tin có mã, dưới 3,5 giây, còn trong hạn của cú chạm [[], 1068]
+     LỖI  Share ở màn 1: gửi xong thì khung ảnh đóng, quà mở khóa
+     LỖI CỦA TRÌNH DUYỆT TRONG ZALO
+KẾT LUẬN: đạt hết | 4 bài, 484s
