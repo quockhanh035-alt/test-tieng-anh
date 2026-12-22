@@ -82,7 +82,7 @@ Chỉ đọc file của phần sắp sửa. Mỗi dòng là một lỗi từng g
 pip install -r yeu-cau.txt && playwright install chromium   # lần đầu; máy có sẵn Chrome thì bỏ vế sau
 python3 xay.py                               # ghép thành trang
 python3 kiem-tra/chay-nhanh.py lien-quan     # chỉ các bài liên quan tới file vừa đổi
-python3 kiem-tra/chay-nhanh.py               # bộ đủ ngay trên máy này, khoảng 12 phút, chỉ khi GitHub không chạy được
+python3 kiem-tra/chay-nhanh.py               # bộ đủ ngay trên máy này, ước chừng 12 phút, chỉ khi GitHub không chạy được
 python3 kiem-tra/chay-nhanh.py luong tieng   # chọn bài theo tên
 python3 cong-cu/chup-man-hinh.py iphone-max  # ảnh 13 màn hình vào kiem-tra/anh/
 python3 kiem-tra/nguoi-dung.py anh           # 5 kiểu người dùng làm trọn bài, chụp ảnh vào kiem-tra/anh/nd-*
@@ -91,7 +91,7 @@ python3 kiem-tra/nguoi-dung.py anh           # 5 kiểu người dùng làm tr�
 ```
 git fetch -q origin && git show origin/ket-qua-kiem-tra:$(git rev-parse --short=7 HEAD).txt | grep -E '^==|LỖI|KẾT LUẬN'
 ```
-Chưa có file nghĩa là chưa chạy xong. Các dòng `chromium` phải đạt hết mới được lên link. Dòng `webkit` là trình duyệt cùng loại Safari, để tham khảo: hỏng thì xem có phải lỗi thật không rồi báo thầy, nó không thay được iPhone thật. Chỉ sửa file `.md` thì GitHub không chạy.
+Chưa có file nghĩa là chưa chạy xong. Phải đạt hết mới được lên link. File `<mã bản>-safari.txt` cùng nhánh là các bài chính trên trình duyệt cùng loại Safari, có thể tới muộn hoặc không tới vì hay treo: không cần chờ, hỏng thì xem có phải lỗi thật không rồi báo thầy. Nó không thay được iPhone thật. Chỉ sửa file `.md` thì GitHub không chạy.
 
 Máy AI có 2 nhân: đừng chạy bộ kiểm tra cùng lúc với agent hoặc việc nặng khác, các bài đo thời gian sẽ báo hỏng oan.
 

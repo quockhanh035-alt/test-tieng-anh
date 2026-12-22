@@ -1,0 +1,50 @@
+# Các bài chính trên trình duyệt cùng loại Safari, để tham khảo, chưa phải iPhone thật. Hay treo nên tách riêng, không bắt bộ đủ phải chờ.
+# Kết quả: file <mã bản>-safari.txt ở nhánh ket-qua-kiem-tra.
+name: Loại Safari
+on:
+  push:
+    branches-ignore: [ket-qua-kiem-tra, thu-webkit, xem-webkit-kq]
+    paths-ignore: ['**.md']
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: safari-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  bai:
+    name: ${{ matrix.may }} ${{ matrix.bai }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    continue-on-error: true
+    strategy:
+      fail-fast: false
+      matrix:
+        may: [webkit]
+        bai: [luong-1, luong-2, luong-3, luong-4, lam-bai, bo-cuc-1]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.12'}
+      - run: pip install -q playwright segno pillow numpy soundfile && playwright install --with-deps ${{ matrix.may }}
+      - run: TRINHDUYET=${{ matrix.may }} SO=1 python3 kiem-tra/chay-nhanh.py ${{ matrix.bai }} 2>&1 | tee kq.txt
+      - if: always()
+        run: mkdir -p ra && { echo "== ${{ matrix.may }} | ${{ matrix.bai }}"; cat kq.txt; } > "ra/$(echo '${{ matrix.may }}-${{ matrix.bai }}' | tr ' ' '_').txt"
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with: {name: "kq-${{ strategy.job-index }}", path: ra}
+  ghi:
+    needs: bai
+    if: always()
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with: {path: /tmp/kq, merge-multiple: true}
+      - name: Ghi kết quả vào nhánh ket-qua-kiem-tra
+        run: |
+          cat /tmp/kq/* > /tmp/tong.txt || true
+          git config user.name "Kiem tra"; git config user.email "actions@users.noreply.github.com"
+          git fetch origin ket-qua-kiem-tra && git checkout -B ket-qua-kiem-tra origin/ket-qua-kiem-tra || { git checkout --orphan ket-qua-kiem-tra; git rm -rfq .; }
+          cp /tmp/tong.txt "${GITHUB_SHA::7}-safari.txt"
+          git add ./*.txt && git commit -qm "Loại Safari ${GITHUB_SHA::7}" && git push origin ket-qua-kiem-tra

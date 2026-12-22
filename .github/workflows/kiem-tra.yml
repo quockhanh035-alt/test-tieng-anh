@@ -22,13 +22,6 @@ jobs:
       matrix:
         may: [chromium]
         bai: [luong-1, luong-2, luong-3, luong-4, tieng, nhe-may, lam-bai, nguoi-dung, mat-chu, bo-cuc-1, bo-cuc-2, bo-cuc-3, keo-tha cham-mot-lan cau-hoi gui-an-danh]
-        include:   # trình duyệt cùng loại Safari: để tham khảo, chưa phải iPhone thật
-          - {may: webkit, bai: luong-1}
-          - {may: webkit, bai: luong-2}
-          - {may: webkit, bai: luong-3}
-          - {may: webkit, bai: luong-4}
-          - {may: webkit, bai: lam-bai}
-          - {may: webkit, bai: bo-cuc-1}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -50,7 +43,7 @@ jobs:
         with: {path: /tmp/kq, merge-multiple: true}
       - name: Ghi kết quả vào nhánh ket-qua-kiem-tra
         run: |
-          cat /tmp/kq/chromium-* /tmp/kq/webkit-* > /tmp/tong.txt || true
+          cat /tmp/kq/* > /tmp/tong.txt || true
           git config user.name "Kiem tra"; git config user.email "actions@users.noreply.github.com"
           git fetch origin ket-qua-kiem-tra && git checkout -B ket-qua-kiem-tra origin/ket-qua-kiem-tra || { git checkout --orphan ket-qua-kiem-tra; git rm -rfq .; }
           cp /tmp/tong.txt "${GITHUB_SHA::7}.txt"; cp /tmp/tong.txt moi-nhat.txt
