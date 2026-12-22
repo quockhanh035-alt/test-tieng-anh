@@ -6,7 +6,7 @@ const dstr=ms=>{const d=new Date(ms),p=x=>String(x).padStart(2,"0");return p(d.g
 function toast(t){const e=$("#toast");(document.querySelector("dialog[open]")||document.body).append(e);/* cửa sổ đang mở nằm trên mọi thứ, lời báo phải nằm trong nó mới thấy */e.textContent=t;e.classList.add("on");clearTimeout(toast.t);toast.t=setTimeout(()=>e.classList.remove("on"),2600)}
 /* mở cửa sổ: không để viền chọn sẵn trên nút đầu tiên; đóng bằng dấu X hoặc chạm ra ngoài */
 function moHop(d){d.showModal();const h=d.querySelector("h2");if(h){h.tabIndex=-1;h.focus({preventScroll:true})}}
-document.addEventListener("click",e=>{const d=e.target.closest("dialog");if(d&&(e.target.closest(".dx")||e.target===d&&d.querySelector(".dx")&&e.detail))d.close()});
+document.addEventListener("click",e=>{const d=e.target.closest("dialog");if(d&&(e.target.closest(".dx")||e.target===d&&!d.classList.contains("chay")/* đang chụp ảnh gửi thầy: chạm ra ngoài không đóng */&&d.querySelector(".dx")&&e.detail))d.close()});
 /* giữ ngón tay lâu không được bôi đen chữ hay hiện kính lúp, trừ ô gõ, ảnh kết quả và trang giáo viên. Đi kèm user-select:none trong CSS. */
 const GO=e=>e.target&&e.target.closest&&e.target.closest("input,textarea,#tea,#shot");
 ["selectstart","contextmenu","dragstart"].forEach(t=>document.addEventListener(t,e=>{if(!GO(e))e.preventDefault()}));
