@@ -1,0 +1,56 @@
+# Bộ kiểm tra đủ, chạy trên máy của GitHub mỗi khi đẩy mã lên. Kho công khai nên miễn phí.
+# Kết quả ghi vào nhánh ket-qua-kiem-tra, mỗi bản mã một file, để AI đọc bằng git.
+name: Kiểm tra
+on:
+  push:
+    branches-ignore: [ket-qua-kiem-tra]
+    paths-ignore: ['**.md']
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: kiem-tra-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  bai:
+    name: ${{ matrix.may }} ${{ matrix.bai }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    continue-on-error: true
+    strategy:
+      fail-fast: false
+      matrix:
+        may: [chromium]
+        bai: [luong-1, luong-2, luong-3, luong-4, tieng, nhe-may, lam-bai, nguoi-dung, mat-chu, bo-cuc-1, bo-cuc-2, bo-cuc-3, keo-tha cham-mot-lan cau-hoi gui-an-danh]
+        include:   # trình duyệt cùng loại Safari: để tham khảo, chưa phải iPhone thật
+          - {may: webkit, bai: luong-1 luong-2 luong-3 luong-4}
+          - {may: webkit, bai: lam-bai}
+          - {may: webkit, bai: bo-cuc-1}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.12'}
+      - run: pip install -q playwright segno pillow numpy soundfile && playwright install --with-deps ${{ matrix.may }}
+      - if: matrix.may == 'webkit'
+        run: sed -i 's/pw\.chromium\./pw.webkit./' kiem-tra/*.py
+      - run: SO=1 python3 kiem-tra/chay-nhanh.py ${{ matrix.bai }} 2>&1 | tee kq.txt
+      - if: always()
+        run: mkdir -p ra && { echo "== ${{ matrix.may }} | ${{ matrix.bai }}"; cat kq.txt; } > "ra/$(echo '${{ matrix.may }}-${{ matrix.bai }}' | tr ' ' '_').txt"
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with: {name: "kq-${{ strategy.job-index }}", path: ra}
+  ghi:
+    needs: bai
+    if: always()
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with: {path: /tmp/kq, merge-multiple: true}
+      - name: Ghi kết quả vào nhánh ket-qua-kiem-tra
+        run: |
+          cat /tmp/kq/chromium-* /tmp/kq/webkit-* > /tmp/tong.txt || true
+          git config user.name "Kiem tra"; git config user.email "actions@users.noreply.github.com"
+          git fetch origin ket-qua-kiem-tra && git checkout -B ket-qua-kiem-tra origin/ket-qua-kiem-tra || { git checkout --orphan ket-qua-kiem-tra; git rm -rfq .; }
+          cp /tmp/tong.txt "${GITHUB_SHA::7}.txt"; cp /tmp/tong.txt moi-nhat.txt
+          git add ./*.txt && git commit -qm "Kết quả ${GITHUB_SHA::7}" && git push origin ket-qua-kiem-tra
