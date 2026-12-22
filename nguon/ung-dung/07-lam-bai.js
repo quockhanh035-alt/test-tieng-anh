@@ -59,7 +59,7 @@ function fitWork(){if($("#quiz").hidden||phase==="intro")return;const w=$("#work
  for(const s of st){s();if(ok())break}set();
  return{ok:ok(),R}}
 /* chặn kéo trang trong lúc làm bài */
-$("#quiz").addEventListener("touchmove",e=>{if(innerHeight>460&&e.cancelable)e.preventDefault()},{passive:false});
+$("#quiz").addEventListener("touchmove",e=>{const g=e.target.closest(".gt");if(g&&g.scrollHeight>g.clientHeight)return;/* câu chữa dài thì vuốt được */if(innerHeight>460&&e.cancelable)e.preventDefault()},{passive:false});
 
 /* phần nghe: nút loa dùng chung */
 const HEAR=`<div class="hear"><button class="spk" aria-label="Nghe">${SPK}</button><div><div class="lf"></div><button id="nol" type="button"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8v4h3l4 3.4V4.6L6 8z" fill="currentColor"/><path d="M13.5 8l4 4M17.5 8l-4 4"/></svg>Không nghe được</button></div></div>`;

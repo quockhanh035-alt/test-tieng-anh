@@ -123,7 +123,7 @@ Thoáng, ít chữ, ít màu: xanh aqua #85CED1, xanh đậm #0B3338, vàng #FFD
 - Sao và hạt: `emit()` tự đổi hướng để không bay qua mép trên, vì trên iPhone mép trên trang nằm ngay dưới thanh tiêu đề.
 - Nút tròn có chiều sâu: lồng hai hình tròn (xem `.spk`), đừng dùng bóng đổ lệch xuống, nhìn sẽ thành bầu dục.
 - Cấm bôi đen chữ khi giữ ngón tay: đặt `user-select:none` cho mọi phần tử, chỉ mở ở ô gõ, ảnh kết quả (giữ để lưu) và trang giáo viên. Thêm ô gõ mới thì không cần làm gì.
-- Nút giữ (`giuNut`): màu dâng do mã tính từng khung hình bằng `clip-path`, không dùng animation của CSS (từng làm nút xanh ngay lập tức). Lớp màu `i` gồm cả mặt (`:after`) lẫn chân nút (`:before`), nên chân đổi màu cùng mặt. Chân thấp hơn 6px thì đặt `--cs`. Tuỳ chọn `xuong` (vừa đặt tay), `som` (thả sớm).
+- Nút giữ (`giuNut`): màu dâng do mã tính từng khung hình bằng `clip-path`, không dùng animation của CSS (từng làm nút xanh ngay lập tức). Lớp màu `i` gồm cả mặt (`:after`) lẫn chân nút (`:before`), nên chân đổi màu cùng mặt. Chân thấp hơn 6px thì đặt `--cs`. Tuỳ chọn `xuong` (vừa đặt tay), `som` (thả sớm). Mỗi lúc chỉ một nút được giữ (`giuNut.dang`).
 - Làm vội (`khoan()`, màn `#r0`): từ 40% số câu vừa sai vừa bấm dưới 2,5 giây (4,5 giây với dạng kéo thả), hoặc trung bình dưới 3,5 giây một câu mà đúng dưới nửa. Luôn cho nút "Vẫn xem kết quả".
 - "Bạn làm tốt" (`tags`) chỉ khen chủ đề làm đúng hết và không quá nửa bậc trên sức. `luong.py` kiểm tra bằng 200 bài giả.
 - Đừng đặt lớp `c0` đến `c4` cho hình vẽ: trùng với lớp có sẵn, từng làm mất chân của bảng.
@@ -132,7 +132,7 @@ Thoáng, ít chữ, ít màu: xanh aqua #85CED1, xanh đậm #0B3338, vàng #FFD
 - Glow cột CEFR: thầy thích quầng mềm của bản đầu (`.quang`), không dùng viền trắng dày.
 - Đừng đưa số câu cho giám khảo: ngân hàng xếp theo bậc nên nhìn số là đoán được bậc.
 - Tên lớp dùng chung là bẫy: miệng nhân vật và mỏm kéo từng cùng tên `mom`, làm miệng đè lên mắt và mỏm lệch khỏi giữa. Miệng là `.lam`, tay nắm là `.nkeo`. Đặt tên lớp mới thì tìm trong cả `nguon/` trước.
-- Câu chữa (thầy dặn 22/12, thay cho tay kéo): lời khen bên trái, nút tròn có chân ghi dấu ? (`.hoi`) bên phải; bấm thì mở `.gt` ngay trên nút Tiếp tục, bấm lần nữa thì thu. Câu nào cũng phải có, đúng hay sai: ít nhất là câu đúng viết đầy đủ. Không quay lại kiểu kéo lên.
+- Câu chữa (thầy dặn 22/12, thay cho tay kéo): lời khen bên trái, nút tròn có chân ghi dấu ? (`.hoi`) bên phải; bấm thì mở `.gt` ngay trên nút Tiếp tục, bấm lần nữa thì thu. Câu nào cũng phải có, đúng hay sai: ít nhất là câu đúng viết đầy đủ. Không quay lại kiểu kéo lên. Máy thấp (`html.sq`): lời khen, ? và Tiếp tục nằm một hàng, xếp dọc là tấm cao lên đè vào ô ghép cặp. `.gt` phải vuốt được, vì `#quiz` chặn kéo trang.
 - Mặt nhân vật thu nhỏ bằng `width` và `height`, không dùng `transform`: miệng là miếng riêng đang chạy `transform` nên sẽ đứng lại chỗ cũ.
 - Mốc combo (x5, x10, ...): chữ to hiện `MOC` = 1,45 giây, lớp phủ `#veil.chan` chặn mọi cú chạm tới khi xong.
 - Sao trên thanh combo là dải ảnh vẽ sẵn lặp mãi (`saoThanh`), mỗi lần chấm gỡ dải cũ rồi mới đặt dải mới. Dải chỉ được bắt đầu và dừng ở mép một ngôi sao trọn (`khungSao`), không thì sao ở hai đầu thanh bị cắt nửa. Hạt nổ dán từ ảnh nhỏ (`hat`), chỉ xóa vùng vừa vẽ.

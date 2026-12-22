@@ -143,6 +143,22 @@ async def main():
             await p.tap(f'#r2 [data-k={k}]');await p.wait_for_timeout(350);x=await V(TT);g=await V("(()=>{const r=$('#t3').getBoundingClientRect();return [r.left+r.width/2,r.top+r.height/2]})()");await p.mouse.move(*g);await p.mouse.down();await p.wait_for_timeout(900);d=await V("[$('#t3').classList.contains('dang'),$('#toast').classList.contains('on')]");await p.mouse.up()
             await p.wait_for_function("$('.hopt:not(.di) .thang').classList.contains('cuoi')",timeout=6000);y=await V(TT);dung('thang '+k+' đang chạy: nút dưới xám, giữ không ăn; chạy xong thì sáng lên',x==[True,False] and d==[False,False] and y==[False,True] and await p.is_visible('#r2'),(x,d,y))
         await p.tap('#r2 [data-k=IELTS]');await p.wait_for_timeout(60);x=await V(TT);dung('quay lại thang đã xem: hiện luôn, không chạy lại, nút sáng ngay',x==[False,True],x);await p.mouse.move(*g);await p.mouse.down();await p.wait_for_timeout(1400);await p.mouse.up();dung('giữ nút lúc đã sáng thì sang lộ trình',await p.is_visible('#r3'));await V("$('#r3 .ve').click()");await p.wait_for_timeout(100);x=await V(TT);dung('từ lộ trình quay lại: thang hiện luôn, nút sáng',x==[False,True],x);dung('không có lỗi mã',not er,er);await p.context.close()
+        print('SOÁT ĐỘC LẬP 22/12')
+        CHUA="""i=>{S={name:'An',total:25,start:2,active:SKILLS.slice(),ans:[[0,0]],ms:0,st:0};show('quiz');t0=Date.now();const q=BANK[i],k=q[4];cur={i,plays:3,v:3,lai:1,p:CHOICE[k]?[0,1,2,3]:k==='mat'?[[0,1,2,3,4],[1,2,3,4,0]]:k==='err'?0:[...Array(q[6][0].length+(q[6][1]||[]).length).keys()]};render();if(CHOICE[k])Q.tap(1);else{if(k==='err')Q.tap(0);Q.right=()=>false}check()}"""
+        for ten in ('may-rat-nho','iphone-se'):
+            er=[];p=await mo(b,*MAY[ten],loi=er);V=p.evaluate
+            await V(CHUA,await V("BANK.findIndex(q=>q[4]==='mat')"));await p.wait_for_timeout(900)
+            x=await V("$('.foot').getBoundingClientRect().top-[...$('#work').children].filter(e=>e.offsetHeight).pop().getBoundingClientRect().bottom");dung('ghép cặp đã chấm, '+ten+': tấm dưới không đè lên hàng ô cuối',x>=-1,x)
+            await V(CHUA,24);await p.wait_for_timeout(900);await p.tap('.hoi');await p.wait_for_timeout(400)
+            d,x0,y0=await V("(()=>{const g=$('.gt'),r=g.getBoundingClientRect();return [g.scrollHeight-g.clientHeight,r.left+r.width/2,r.bottom-30]})()");s=await p.context.new_cdp_session(p)
+            await s.send('Input.dispatchTouchEvent',{'type':'touchStart','touchPoints':[{'x':x0,'y':y0}]})
+            for k in range(1,9):await s.send('Input.dispatchTouchEvent',{'type':'touchMove','touchPoints':[{'x':x0,'y':y0-k*15}]});await p.wait_for_timeout(30)
+            await s.send('Input.dispatchTouchEvent',{'type':'touchEnd','touchPoints':[]});await p.wait_for_timeout(400)
+            t=await V("$('.gt').scrollTop");dung('câu chữa dài, '+ten+': vuốt ngón tay đọc được tới hết',d<=4 or t>=d-4,(d,t));dung('không có lỗi mã',not er,er);await p.context.close()
+        p=await mo(b,390,664);V=p.evaluate;await p.fill('#nm','An');await V("$('#st').click()");await p.wait_for_timeout(400)
+        NGON="m=>$('#pk .op:nth-child('+m+')').dispatchEvent(new PointerEvent('pointerdown',{bubbles:true,button:0}))"
+        await V(NGON,1);await p.wait_for_timeout(900);await V(NGON,4);await p.wait_for_timeout(1600)
+        x=await V('S.start');dung('hai ngón giữ hai ô mức: ô đủ giờ trước quyết định, ô sau không ghi đè khi đã sang màn',x==1,x);await p.context.close()
         print('LỖI CỦA TRÌNH DUYỆT TRONG ZALO');er=[];p=await mo(b,390,664,loi=er);LX="([m,l,f])=>{const o=document.getElementById('oops');if(o)o.remove();dispatchEvent(new ErrorEvent('error',{message:m,lineno:l,filename:f==='trang'?location.href:f}));return !!document.getElementById('oops')}"
         for m,l,f,hien in (("ReferenceError: Can't find variable: zaloJSV2",1,'trang',False),("ReferenceError: Can't find variable: zaloJSV2",300,'trang',False),("TypeError: x is null",1,'',False),("TypeError: x is null",90,'https://sdk.example.com/a.js',False),("ReferenceError: Can't find variable: abc",900,'trang',True)):dung(('hiện' if hien else 'không hiện')+f' hộp báo lỗi: {m}, dòng {l}',await p.evaluate(LX,[m,l,f])==hien)
         await p.context.close()
