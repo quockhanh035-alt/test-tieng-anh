@@ -1,0 +1,24 @@
+iphone-max 280 True ngay: 356 132 | sau 1,8 giây: 356 132 322 322
+   ngay []
+   sau []
+    <div lang="en" class="tx dg"><span class="ln">I drink <span class="slot on" data-live="" data-s="0" style="width:3.56em"><button class="tile good wv" data-k="0" disabled="" style="animation-delay: 0ms;">tea</button></span> in the morning</span><span class="ln">and I eat <span class="slot on" data-live="" data-s="1" style="width:3.56em"><button class="tile good wv" data-k="1" disabled="" style="animation-delay: 38ms;">rice</button></span> for lunch.</span></div>
+iphone-max 280 False ngay: 356 132 | sau 1,8 giây: 356 132 322 322
+   ngay []
+   sau []
+    <div lang="en" class="tx dg"><span class="ln">I drink <span class="slot on" data-live="" data-s="0" style="width:3.56em"><button class="tile bad" data-k="1" disabled="" style="">rice</button></span> in the morning</span><span class="ln">and I eat <span class="slot on" data-live="" data-s="1" style="width:3.56em"><button class="tile bad" data-k="0" disabled="" style="">tea</button></span> for lunch.</span></div>
+iphone-max 281 True ngay: 329 132 | sau 1,8 giây: 329 132 322 322
+   ngay []
+   sau []
+    <div lang="en" class="tx dg"><span class="ln">My <span class="slot on" data-live="" data-s="0" style="width:6.04em"><button class="tile good wv" data-k="0" disabled="" style="animation-delay: 0ms;">house</button></span> is big. There are</span><span class="ln">three <span class="slot on" data-live="" data-s="1" style="width:6.04em"><button class="tile good wv" data-k="1" disabled="" style="animation-delay: 38ms;">bedrooms</button></span> and a garden.</span></div>
+may-rat-nho 280 True ngay: 251 101 | sau 1,8 giây: 251 101 252 252
+   ngay []
+   sau []
+    <div lang="en" class="tx dg"><span class="ln">I drink <span class="slot on" data-live="" data-s="0" style="width:3.56em"><button class="tile good wv" data-k="0" disabled="" style="animation-delay: 0ms;">tea</button></span> in the morning</span><span class="ln">and I eat <span class="slot on" data-live="" data-s="1" style="width:3.56em"><button class="tile good wv" data-k="1" disabled="" style="animation-delay: 38ms;">rice</button></span> for lunch.</span></div>
+may-rat-nho 280 False ngay: 251 101 | sau 1,8 giây: 251 101 252 252
+   ngay []
+   sau []
+    <div lang="en" class="tx dg"><span class="ln">I drink <span class="slot on" data-live="" data-s="0" style="width:3.56em"><button class="tile bad" data-k="1" disabled="" style="">rice</button></span> in the morning</span><span class="ln">and I eat <span class="slot on" data-live="" data-s="1" style="width:3.56em"><button class="tile bad" data-k="0" disabled="" style="">tea</button></span> for lunch.</span></div>
+may-rat-nho 281 True ngay: 101 101 | sau 1,8 giây: 101 101 252 252
+   ngay []
+   sau []
+    <div class="nice" lang="en">Very good!</div>
