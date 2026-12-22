@@ -142,6 +142,7 @@ Thoáng, ít chữ, ít màu: xanh aqua #85CED1, xanh đậm #0B3338, vàng #FFD
 - Chọn từ, chọn đáp án lúc làm bài: tiếng `chon` (gió thoảng, -33 dB), không có nốt nhạc để không xen vào chuỗi combo. `cham` và `tha` có nốt, chỉ còn dùng ở màn chào và trang kết quả.
 - Tiếng bút viết ngày (`viet`) là MỘT tiếng liền 1,5 giây cho cả 10 chữ, gọi một lần, khoảng -28 dB (bản đầu -25 thầy thấy to, -34 thì quá nhỏ). Đổi nhịp chữ hiện trong `picture()` thì đổi cả `NET` trong `nganBut`.
 - Trên iPhone hiệu ứng được tính bằng bộ chặn đỉnh vừa tạo, bộ này nuốt mất phần đầu của tiếng rất ngắn: đo trên Chromium, `cham` nhỏ hơn trên Android khoảng 9 dB, `muc` khoảng 6 dB. Chưa sửa, chưa đo trên iPhone thật.
+- Bàn tay TAP (`.ban`, `.gon`, `.tiat`): vòng tròn trắng nằm cân quanh đỉnh ngón trỏ. Hộp giả `:before` không ăn theo `box-sizing` chung, nên thêm viền là lệch tâm, phóng to thì trôi xa. Bàn tay chạm mẫu ở lộ trình (`tayChi`) dùng lại hình này, mờ dần 0,6 giây rồi mới gỡ.
 - Thư, tin nhắn trong câu đọc: xuống dòng trước tên người viết, trang tự thêm gạch ngang và viết nghiêng (`thu`).
 - Trang kết quả: ba ô Đúng, Combo, Thời gian là ba khối màu nổi có chiều sâu, thầy đã bác bản một thẻ trắng phẳng (20/12). Kỹ năng là biểu tượng nhạt, thanh phẳng, chữ đậm.
 - Tên "Thầy Khánh IELTS" có ở tiêu đề trang, nút share, tin gửi thầy, lời thách đấu, ảnh kết quả, ảnh xem trước link và chữ ký màn chào. Thầy từng bảo bỏ (19/12) rồi bảo khôi phục hết (20/12): đừng tự bỏ lại. Riêng dòng tên ở đầu trang kết quả thầy bảo bỏ để lấy chỗ (21/12).

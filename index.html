@@ -121,8 +121,8 @@ button{cursor:pointer;touch-action:manipulation}
 #start.mo .ck{opacity:0;transition:opacity .7s}
 .tp{position:absolute;inset:0;margin:auto;width:150px;height:210px;text-align:center;opacity:0;visibility:hidden;pointer-events:none;transition:opacity .3s}#start.tap .tp{opacity:1;visibility:visible}
 .cho0{position:relative;width:150px;height:156px}.ban{position:absolute;left:0;top:6px;width:150px;height:150px;will-change:transform}.tp b{display:block;font-size:40px;font-weight:800;line-height:1;letter-spacing:.06em;color:var(--ink)}
-.tap .ban{animation:go 1.3s ease-in-out infinite;transform-origin:70% 100%}.tap .tp b{animation:chuT 1.3s ease-in-out infinite}.gon{position:absolute;left:60px;top:26px;width:0;height:0;border-radius:50%;box-shadow:0 0 0 2px #fff;opacity:0;will-change:transform,opacity}.gon:before{content:"";position:absolute;left:-22px;top:-22px;width:44px;height:44px;border-radius:50%;border:6px solid #fff}.gon{box-shadow:none}.tap .gon{animation:gon 1.3s ease-out infinite}.tap .g2{animation-delay:.14s}
-@keyframes go{0%,100%{transform:translate(8px,14px) rotate(7deg)}38%,52%{transform:none}}@keyframes gon{0%,36%{opacity:0;transform:scale(.4)}42%{opacity:1}90%,100%{opacity:0;transform:scale(2.6)}}@keyframes chuT{0%,34%,100%{transform:none;opacity:.55}44%,62%{transform:scale(1.22);opacity:1}}
+.tap .ban{animation:go 1.3s ease-in-out infinite;transform-origin:70% 100%}.tap .tp b{animation:chuT 1.3s ease-in-out infinite}.gon{position:absolute;left:60px;top:26px;width:0;height:0;border-radius:50%;box-shadow:0 0 0 2px #fff;opacity:0;will-change:transform,opacity}.gon:before{content:"";position:absolute;box-sizing:border-box;left:-28px;top:-28px;width:56px;height:56px;border-radius:50%;border:6px solid #fff}.gon{box-shadow:none}.tap .gon{animation:gon 1.3s ease-out infinite}.tap .g2{animation-delay:.14s}
+@keyframes go{0%,100%{transform:translate(8px,14px) rotate(7deg)}38%,66%{transform:none}}@keyframes gon{0%,36%{opacity:0;transform:scale(.4)}42%{opacity:1}90%,100%{opacity:0;transform:scale(2.6)}}@keyframes chuT{0%,34%,100%{transform:none;opacity:.55}44%,62%{transform:scale(1.22);opacity:1}}
 #start .top,#start .bw,#start #fs{transition:opacity .35s,transform .5s cubic-bezier(.3,1.25,.4,1)}#start .sky{transition:opacity 1s .15s}#start .in{transition:opacity .3s}#start .face{transition:transform .5s cubic-bezier(.3,1.25,.4,1)}
 #start:is(.ky,.tap) .bw,#start:is(.ky,.tap) .top,#start:is(.ky,.tap) #fs,#start.ngu .top,#start.ngu #fs,#start.day .top,#start.day #fs{opacity:0;visibility:hidden}
 #start:is(.ky,.tap) .sky,#start.ngu .sky,#start.day .sky,#start:is(.ky,.tap) .in,#start.ngu .in,#start.day .in{opacity:0}
@@ -486,7 +486,8 @@ html.sm #start{padding-bottom:10px}html.sm #fs{gap:12px}html.sm #nm{min-height:4
 /* màn đầu: bàn tay chạm vẽ theo icon của thầy, các tia quanh đầu ngón lóe lên đúng lúc ngón tay chạm (miếng riêng, chỉ đổi độ trong và cỡ) */
 .tiat{position:absolute;left:0;top:6px;width:150px;height:150px;opacity:0;transform-origin:22.3% 18.5%;pointer-events:none}.tap .tiat{animation:tiat 1.3s ease-out infinite}
 @keyframes tiat{0%,34%{opacity:0;transform:scale(.6)}44%{opacity:1;transform:scale(1)}70%,100%{opacity:0;transform:scale(1.15)}}
-.gon{left:33.5px;top:33.7px}
+/* tâm vòng tròn = đỉnh ngón trỏ. Vòng phải nằm cân quanh điểm này (lệch vài điểm ảnh thì phóng to là trôi khỏi ngón tay, thầy gặp 22/12) */
+.gon{left:33.8px;top:33.2px}
 /* chữ trình độ ở màn kết quả đầu: nổi khối như số điểm ở màn thang đo, mỗi bậc một màu, viền trắng, chân đổ bóng */
 #r1 .lvl{--lc:#FFD23F;color:var(--lc);-webkit-text-stroke:.07em #fff;paint-order:stroke fill;letter-spacing:-.02em;text-shadow:0 2px 0 color-mix(in srgb,var(--lc) 60%,#000),0 4px 0 color-mix(in srgb,var(--lc) 52%,#000),0 6px 0 color-mix(in srgb,var(--lc) 45%,#000),0 8px 0 color-mix(in srgb,var(--lc) 40%,#000),0 16px 18px rgba(0,0,0,.45)}
 @media(max-height:700px){#r1 .lvl{font-size:3.9em}}@media(max-height:520px){#r1 .lvl{font-size:3.1em}}
@@ -517,7 +518,7 @@ html.sm #start{padding-bottom:10px}html.sm #fs{gap:12px}html.sm #nm{min-height:4
 .xp{margin-left:auto;flex:none;padding:6px 13px 5px;border-radius:999px;background:#FFD978;color:#0B3338;font-size:14px;font-weight:800;line-height:1.2;box-shadow:0 3px 0 #C9962B;opacity:0;transition:opacity .4s}.mo .xp{opacity:1}.lo .da .xp{background:rgba(255,255,255,.22);color:#fff;box-shadow:none}.lo .da .xp:before{content:"✓ "}
 /* nút cuối lộ trình: xám tới khi xem hết, rồi xanh ngọc */
 #t4{background:linear-gradient(#1FB5BF,#0E8E98);box-shadow:0 6px 0 #0A6A72,0 16px 22px -6px rgba(4,40,44,.4)}#t4.khoa{background:#D3DCDD;color:#566B6E;box-shadow:0 6px 0 #A9B9BB}#t4.khoa.moi0{animation:none}
-.tay1{position:absolute;z-index:60;width:150px;height:156px;transform:scale(.55);transform-origin:0 0;pointer-events:none}
+.tay1{transition:opacity .6s;position:absolute;z-index:60;width:150px;height:156px;transform:scale(.55);transform-origin:0 0;pointer-events:none}
 @media(max-height:700px){#r1 .g1{margin-bottom:10px}#r1 .g1 .zl,#r1 #im1,#r1 #t2{min-height:48px}}
 #r1 .lvl{font-size:clamp(4.2em,11.5dvh,5.6em)}@media(max-height:700px){#r1 .lvl{font-size:3.1em}}@media(max-height:520px){#r1 .lvl{font-size:2.6em}}
 </style>
@@ -1909,7 +1910,8 @@ function reveal(r,g,ok,n,best,sec,tu,TEN,tg){const TE=esc(TEN);const lv=$("#r1 .
  const DAXEM=new Set(),muc=()=>[...document.querySelectorAll("#r3 .lo [data-ct]")],conLai=()=>muc().filter(e=>!e.classList.contains("da")).length;
  const capNhat=()=>{const t4=$("#t4"),c=conLai(),L=muc().length,t=c?`Xem chi tiết ${L-c}/${L}`:`${TEN} đã hiểu trình độ của mình!`,cu=t4.classList.contains("khoa");t4.classList.toggle("khoa",!!c);t4.setAttribute("style",motDong(t));t4.querySelector("span").textContent=t;if(cu&&!c&&t4.classList.contains("hien")){t4.classList.remove("hien");void t4.offsetWidth;t4.classList.add("hien")}};
  /* bàn tay ở màn chào chạm mẫu hai lần vào nút Xem đang thấy trên màn (không thấy thì chạm vào nút xám) */
- const tayChi=()=>{const m=document.querySelector(".tp .cho0");if(CALM||!m||!conLai())return;const ok=e=>{const b=e.getBoundingClientRect();return b.top>60&&b.bottom<innerHeight-20},x=muc().filter(e=>!e.classList.contains("da")).map(e=>e.querySelector(".xp")).filter(e=>e&&ok(e)).pop()||$("#t4"),b=x.getBoundingClientRect(),d=document.createElement("div");d.className="tay1 tap";d.append(m.cloneNode(true));d.style.left=(b.left+scrollX+b.width/2-18)+"px";d.style.top=(b.top+scrollY+b.height/2-18)+"px";document.body.append(d);const bo=()=>d.remove();setTimeout(bo,2650);addEventListener("pointerdown",bo,{once:true})};
+ const tayChi=()=>{const m=document.querySelector(".tp .cho0");if(CALM||!m||!conLai())return;const ok=e=>{const b=e.getBoundingClientRect();return b.top>60&&b.bottom<innerHeight-20},x=muc().filter(e=>!e.classList.contains("da")).map(e=>e.querySelector(".xp")).filter(e=>e&&ok(e)).pop()||$("#t4"),b=x.getBoundingClientRect(),d=document.createElement("div");d.className="tay1 tap";d.append(m.cloneNode(true));d.style.left=(b.left+scrollX+b.width/2-18)+"px";d.style.top=(b.top+scrollY+b.height/2-18)+"px";document.body.append(d);const bo=()=>{d.style.opacity=0;setTimeout(()=>d.remove(),650)};setTimeout(bo,2250);   /* chạm xong hai lần thì mờ dần rồi mới gỡ */
+  addEventListener("pointerdown",bo,{once:true})};
  const loTrinh=()=>{const L=LOTRINH[r.thi],k=g.lv,d0=k<2?L.dich[3]:k<4?L.dich[4]:L.dich[5],CC=r.thi==="CEFR"?"":r.thi+" ";
   const vs=r.thi==="VSTEP"?["","","","4.0 – 5.5 điểm","6.0 – 8.0 điểm","8.5 – 10 điểm"][k]:"";$("#r3 .tS").innerHTML=`<small>${r.thi} ước tính của ${TE}</small>${soAnh?`<span class="soa" role="img" aria-label="${quyDoi(r.thi,g)}">${soSvg(soAnh)}</span>`:`<strong style="${r.thi==="CEFR"?`--so:${LC[k]}`:""}">${quyDoi(r.thi,g)}</strong>`}${vs?`<em>${vs}</em>`:""}`;T[2].classList.toggle("sang",r.thi==="VSTEP");
   $("#tlo").textContent=`Lộ trình ${CC}của ${TEN}`;
