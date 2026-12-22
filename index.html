@@ -714,6 +714,8 @@ let ZALO="https://zaloapp.com/qr/p/i3e5k0rysjs7";
 const SITE_URL="https://quockhanh035-alt.github.io/test-tieng-anh/";
 /* Lời thách đấu gửi bạn bè: {ten}, {dung} (số câu đúng), {combo} tự điền. */
 const LOIMOI="{ten} đúng {dung} câu, combo x{combo} ở bài test tiếng Anh của thầy Khánh. Bạn làm hơn được không? 🔥";
+/* Nơi nhận kết quả ẩn danh (Google Apps Script của thầy, xem cong-cu/thu-ket-qua.gs). Để trống "" thì không gửi gì. */
+const THU_KET_QUA="https://script.google.com/macros/s/AKfycby8WQx_nSapUJLWfy9r9bCe7KAakPxLEWe34GBb6DChzY4jf8fzMdzbTx_34G0rNsHY2A/exec";
 /* ================= HẾT PHẦN SỬA ================= */
 
 /* IELTS ước tính ra một điểm chính xác tới nửa band, không ghi khoảng: lấy vị trí của học sinh trong bậc CEFR (trình độ t chạy liên tục) rồi đặt lên dải điểm IELTS của bậc đó. A0 1.0–1.5, A1 2.0–2.5, A2 3.0–3.5, B1 4.0–5.0, B2 5.5–6.5. Từ C1 trở lên chỉ ghi "7.0+", kim chỉ 7 (thầy dặn 22/12). */
@@ -1820,7 +1822,7 @@ function unpackCu(code){try{const s=atob(code.slice(4).replace(/-/g,"+").replace
 const posText=(t,lv)=>{if(lv===0)return"";const f=t-CUT-lv;return lv===5?"":f<.33?"mức đầu":f<.67?"mức giữa":"mức cuối"};
 const fullLv=g=>{const p=posText(g.t,g.lv);return p?`${LV[g.lv]}, ${p}`:g.lv===5?"C1 trở lên":"A0"};
 function finish(){
- const r={name:S.name,date:Date.now(),ms:S.ms,ans:S.ans},g=grade(S.ans),k=key(S.name);
+ const r={name:S.name,date:Date.now(),ms:S.ms,ans:S.ans},g=grade(S.ans),k=key(S.name);thuKetQua(g);
  const sn=store.get("kb_seen",{});sn[k]=[...new Set([...(sn[k]||[]),...S.ans.map(a=>a[0])])];if(sn[k].length>230)sn[k]=sn[k].slice(-150);store.set("kb_seen",sn);store.del("kb_cur");
 
  /* làm cho có: từ 40% câu trở lên vừa sai vừa bấm quá nhanh, hoặc trung bình dưới 3,5 giây một câu mà đúng chưa tới nửa. Làm nhanh mà đúng thì không sao, làm sai mà chậm cũng không sao. */
@@ -2201,6 +2203,16 @@ function moChiTiet(ct,r,g,TEN,tg){const d=$("#dct"),TE=esc(TEN),D=THANGDO[r.thi]
   <h3>Mỗi ngày 1 giờ</h3><ul class="ctg">${MN.map(t=>`<li><b>20 phút</b> ${esc(t)}</li>`).join("")}${yeu?`<li><b>Thêm 10 phút</b> ${T[yeu]}</li>`:""}</ul>${de?`<h3>${r.thi==="CEFR"?"Luyện gì":"Đề "+r.thi}</h3><div class="ctp">${gach(de)}</div>`:""}
   <div class="meo"><b>✅ Sẵn sàng lên nấc khi</b>${gach(C.x)}</div>`}
  ["--n1","--n2"].forEach((v,i)=>d.style.setProperty(v,D.nen[i]));d.classList.toggle("sang",r.thi==="VSTEP");d.querySelector(".ctd").innerHTML=dau;d.querySelector(".cth").innerHTML=than;moHop(d);d.querySelector(".cth").scrollTop=0}
+/* ---------- kết quả ẩn danh gửi về Google Sheet của thầy ----------
+   Chỉ có: câu nào, chọn gì, bao lâu, bậc. KHÔNG có tên, số điện thoại, loại máy. Mã bài là số ngẫu nhiên, mỗi lần làm một mã.
+   Gửi khi làm xong, và khi học sinh rời trang giữa chừng (để biết hay bỏ dở ở câu nào). Một bài có thể có nhiều dòng cùng mã: lấy dòng dài nhất.
+   Bản thử, link ?chon và câu mẫu không gửi. Lỗi mạng thì bỏ qua, học sinh không thấy gì. */
+function thuKetQua(g){try{if(!THU_KET_QUA||ONEFILE||SAMPLE||DEMO||location.protocol!=="https:")return;
+ S.ma=S.ma||Math.random().toString(36).slice(2,10)||"0";S.dagui=S.ans.length;
+ const d={v:THANG,id:S.ma,n:S.total,bd:S.start,ms:Math.min(Math.round(S.ms),36e5),t:Math.round(g.t*100)/100,lv:g.lv,lan:0,a:S.ans.map(x=>x[0]+"."+x[1]).join(",")};
+ fetch(THU_KET_QUA,{method:"POST",mode:"no-cors",keepalive:true,headers:{"Content-Type":"text/plain"},body:JSON.stringify(d)}).catch(()=>{})}catch(e){}}
+document.addEventListener("visibilitychange",()=>{if(document.visibilityState!=="hidden"||!S||SAMPLE||!S.ans.length||S.ans.length>=N()||S.ans.length<=(S.dagui||0))return;
+ try{thuKetQua(grade(S.ans));if(store.get("kb_cur",null))store.set("kb_cur",S)}catch(e){}});
 /* ---------- trang giáo viên: thêm #giaovien vào cuối địa chỉ ---------- */
 function teacher(){show("tea");$("#tc").oninput=()=>{const m=$("#tc").value.match(/KB[123]-[A-Za-z0-9_-]+/g)||[],o=$("#to");
  if(!m.length){o.innerHTML=$("#tc").value.trim()?'<p class="note">Không thấy mã nào. Mã bắt đầu bằng KB3- hoặc KB2-.</p>':"";return}

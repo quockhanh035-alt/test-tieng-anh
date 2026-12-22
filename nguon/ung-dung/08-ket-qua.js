@@ -34,7 +34,7 @@ function unpackCu(code){try{const s=atob(code.slice(4).replace(/-/g,"+").replace
 const posText=(t,lv)=>{if(lv===0)return"";const f=t-CUT-lv;return lv===5?"":f<.33?"mức đầu":f<.67?"mức giữa":"mức cuối"};
 const fullLv=g=>{const p=posText(g.t,g.lv);return p?`${LV[g.lv]}, ${p}`:g.lv===5?"C1 trở lên":"A0"};
 function finish(){
- const r={name:S.name,date:Date.now(),ms:S.ms,ans:S.ans},g=grade(S.ans),k=key(S.name);
+ const r={name:S.name,date:Date.now(),ms:S.ms,ans:S.ans},g=grade(S.ans),k=key(S.name);thuKetQua(g);
  const sn=store.get("kb_seen",{});sn[k]=[...new Set([...(sn[k]||[]),...S.ans.map(a=>a[0])])];if(sn[k].length>230)sn[k]=sn[k].slice(-150);store.set("kb_seen",sn);store.del("kb_cur");
 
  /* làm cho có: từ 40% câu trở lên vừa sai vừa bấm quá nhanh, hoặc trung bình dưới 3,5 giây một câu mà đúng chưa tới nửa. Làm nhanh mà đúng thì không sao, làm sai mà chậm cũng không sao. */

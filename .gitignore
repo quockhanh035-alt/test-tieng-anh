@@ -5,3 +5,4 @@ __pycache__/
 ma-hoc-sinh/
 .claude/settings.local.json
 kiem-tra/soat/
+kiem-tra/_luong*.py

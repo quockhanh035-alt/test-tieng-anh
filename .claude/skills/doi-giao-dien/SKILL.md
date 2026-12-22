@@ -4,8 +4,9 @@ description: Đổi giao diện, bố cục, hiệu ứng hoặc chữ trên bà
 ---
 Góp ý: $ARGUMENTS
 
-1. Tách góp ý thành từng việc. Việc đã rõ thì làm luôn; việc có nhiều hướng thì cần phương án.
-2. Giao `thiet-ke`: đánh giá màn hình hiện tại, viết mô tả cho việc đã rõ, đưa 2 đến 3 phương án cho việc còn mở.
-3. Giao `lap-trinh` làm. Phương án cần thầy chọn thì dựng chạy được sau `?chon`, không đổi bản học sinh đang dùng.
-4. Giao `thiet-ke` xem lại ảnh bản mới so với mô tả, giao `kiem-thu` soát lỗi.
-5. Gửi thầy ảnh trước và sau, và một câu hỏi chọn phương án nếu có.
+1. Tách góp ý thành danh sách có số, nói lại cho thầy trong câu đầu. Đánh dấu việc nào đã rõ, việc nào còn mở về gu.
+2. Đọc `bai-hoc/` của phần sắp sửa, nhất là các dòng "thầy dặn", "thầy bác". Góp ý mới trái với dòng cũ thì làm theo lời mới và sửa dòng cũ.
+3. Việc còn mở: gửi 2 mẫu ảnh hoặc tiếng khác nhau thật sự, khuyên một cái, chờ thầy chọn rồi mới viết mã. Trong lúc chờ, làm các việc đã rõ.
+4. Sửa xong: chụp `iphone-max` và `may-rat-nho` (`cong-cu/chup-man-hinh.py`), tự xem ảnh. Mỗi màn hình hỏi ba câu: học sinh phải làm gì, mắt nhìn vào đâu trước, có gì bỏ được không.
+5. `python3 kiem-tra/chay-nhanh.py lien-quan`. Làn vừa thì chạy thêm bộ đủ, rồi giao `kiem-thu` soát phần vừa đổi, lần lượt chứ không cùng lúc.
+6. Gửi thầy ảnh trước và sau. Lời dặn mới của thầy ghi một dòng vào `bai-hoc/`.

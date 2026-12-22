@@ -76,4 +76,6 @@ let ZALO="https://zaloapp.com/qr/p/i3e5k0rysjs7";
 const SITE_URL="/*URL*/";
 /* Lời thách đấu gửi bạn bè: {ten}, {dung} (số câu đúng), {combo} tự điền. */
 const LOIMOI="{ten} đúng {dung} câu, combo x{combo} ở bài test tiếng Anh của thầy Khánh. Bạn làm hơn được không? 🔥";
+/* Nơi nhận kết quả ẩn danh (Google Apps Script của thầy, xem cong-cu/thu-ket-qua.gs). Để trống "" thì không gửi gì. */
+const THU_KET_QUA="https://script.google.com/macros/s/AKfycby8WQx_nSapUJLWfy9r9bCe7KAakPxLEWe34GBb6DChzY4jf8fzMdzbTx_34G0rNsHY2A/exec";
 /* ================= HẾT PHẦN SỬA ================= */

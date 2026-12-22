@@ -1,0 +1,12 @@
+# Tiếng
+
+Đọc trước khi sửa: `03-am-thanh.js`, `03-bo-tieng.js`. Bài học mới thêm vào cuối, một dòng, ghi ngày nếu là lời thầy dặn. Dòng nào bị thay thì sửa tại chỗ, đừng để hai dòng trái nhau.
+
+- Tiếng có hai đường độc lập trong `03-am-thanh.js`: thẻ audio (iPhone dùng trước) và Web Audio (Android, máy tính dùng trước). Câu nghe và hiệu ứng luôn đi CÙNG một đường (`duong`): trước 20/12 hiệu ứng chỉ đi Web Audio, nên trên iPhone thầy nghe được câu hỏi mà mất hết hiệu ứng. Trên iPhone, hiệu ứng được tính sẵn thành đoạn WAV (`taoHu`) rồi phát bằng 5 thẻ audio (`KENH`), hỏng thì quay về Web Audio. Đừng tin `state==="running"`: Safari có lúc báo vậy mà câm. Thẻ audio phải được phát trong cú chạm đầu (`moKenh`) thì sau này mới tự phát được. Sửa tiếng thì chạy `kiem-tra/tieng.py`. Học sinh mất tiếng: gửi link kèm `#tieng` để khám. Không nhét âm thanh vào mã chính, vì nút Bắt đầu sẽ chết nhiều giây trên mạng chậm.
+- Hiệu ứng: gọi `keu("tên", combo)` trong `03-bo-tieng.js`, không tự tạo tiếng ở chỗ khác. Sửa tiếng xong chạy `cong-cu/do-tieng.py ghi` để cân độ to, rồi `kiem-tra/tieng.py`. Bộ vang chỉ tạo một lần, tạo mỗi tiếng một bộ thì hết bộ nhớ.
+- Nút Kiểm tra, Tiếp tục không có tiếng riêng, để chuỗi combo liền tai.
+- Tiếng combo (thầy chê hai lần 22/12: giật mình, còn tiếng nảy, leo quá nhanh): câu 1 đến 4 giữ nguyên bản thầy thích; từ câu 6 cũng chỉ hai nốt như vậy, mỗi chặng nâng giọng (`TANG`), có hợp âm mềm đỡ dưới. Mốc x5, x10... là hợp âm dâng từ từ 0,11 giây rồi ngân, khoảng -18,5 dB. Trong combo KHÔNG dùng `bup`, `gio` hay chùm nốt leo nhanh. Mốc vẫn phải ngân dài, vì bản đầu tiên từng bị chê chìm và đứt đoạn.
+- Chọn từ, chọn đáp án lúc làm bài: tiếng `chon` (gió thoảng, -33 dB), không có nốt nhạc để không xen vào chuỗi combo. `cham` và `tha` có nốt, chỉ còn dùng ở màn chào và trang kết quả.
+- Tiếng bút viết ngày (`viet`) là MỘT tiếng liền 1,5 giây cho cả 10 chữ, gọi một lần, khoảng -28 dB (bản đầu -25 thầy thấy to, -34 thì quá nhỏ). Đổi nhịp chữ hiện trong `picture()` thì đổi cả `NET` trong `nganBut`.
+- Trên iPhone hiệu ứng được tính bằng bộ chặn đỉnh vừa tạo, bộ này nuốt mất phần đầu của tiếng rất ngắn: đo trên Chromium, `cham` nhỏ hơn trên Android khoảng 9 dB, `muc` khoảng 6 dB. Chưa sửa, chưa đo trên iPhone thật.
+- Tiếng leo thang: nấc 0 và nấc 1 từng trùng tên nên kêu y hệt nhau trên iPhone (`tenHu`). Nấc sau phải cao hơn nấc trước, tiếng chốt cao hơn nốt cuối.
