@@ -146,5 +146,20 @@ async def main():
         for k in ('q','dic'):
             x=await V("k=>{const i=BANK.findIndex(q=>q[0]==='l'&&q[4]===k),q=BANK[i],o=[];S={name:'x',total:25,start:1,active:SKILLS.slice(),ans:[[0,0]],ms:0,st:0};show('quiz');phase='ask';t0=Date.now();for(const n of [1,3]){cur={i,plays:n,v:3,p:k==='q'?[0,1,2,3]:[...Array(q[6][0].length+q[6][1].length).keys()]};render();const e=$('#qb .spk'),c=getComputedStyle(e),m=getComputedStyle(e,':before');o.push([e.offsetWidth===e.offsetHeight,Math.abs(parseFloat(m.width)-parseFloat(m.height))<.1,c.boxShadow,c.backgroundColor,m.backgroundColor])}return o}",k)
             dung(k+': đế và mặt nút đều tròn, hết lượt thì đổi màu cả hai lớp',all(y[0] and y[1] and y[2]=='none' for y in x) and x[0][3]!=x[1][3] and x[0][4]!=x[1][4],x)
+        # 22/12: ở lộ trình, nút Xem từng tràn khỏi thẻ (360: IELTS, TOEIC, APTIS, VSTEP; 390, 430: nấc chữ dài). Đo theo mép thẻ, không theo innerWidth vì máy giả lập tự nới trang ra.
+        x=[]
+        for w,h in ((360,640),(390,664),(430,775)):
+            p=await mo(b,w,h)
+            for thi in ('CEFR','IELTS','TOEIC','APTIS','VSTEP'):
+                for bac in (1,2,3):
+                    r=await p.evaluate("""([thi,bac])=>{sessionStorage.clear();const D=BANK.map((q,i)=>i).filter(i=>BANK[i][1]===bac),a=[];for(let i=0;i<25;i++)a.push([D[(i*7)%D.length],i%3?0:1]);const r={name:'An',date:Date.now(),ms:6e5,thi,ans:[...new Map(a)]};result(r,grade(r.ans));$('#r1').click();$('#t2').click();$('#r2 [data-k='+thi+']').click();$('#t3').click();
+                        document.querySelectorAll('#r3 .cho').forEach(e=>e.classList.remove('cho'));const c=$('#r3 .tD').getBoundingClientRect();return[...document.querySelectorAll('#r3 .xp')].filter(e=>e.getBoundingClientRect().right>c.right-4).map(e=>e.closest('li').innerText.replace(/\\s+/g,' '))}""",[thi,bac])
+                    if r:x.append((w,thi,bac,len(r),r[0]))
+            await p.context.close()
+        dung('lộ trình: nút Xem nằm trong thẻ ở máy 360, 390, 430 với mọi chứng chỉ',not x,x[:8])
+        p=await mo(b,1440,800);V=p.evaluate   # 22/12: nút cuối lộ trình còn xám mà bấm Enter thì sang luôn màn cuối
+        await V("""()=>{const a=[];while(a.length<25)a.push([nextItem(a,2,SKILLS,new Set()),a.length%3?0:1]);result({name:'An',date:Date.now(),ms:6e5,ans:a},grade(a));$('#r1').click();$('#t2').click();$('#t3').click()}""")
+        await p.wait_for_function("$('#r3').classList.contains('mo')",timeout=90000);await p.wait_for_timeout(600);await p.focus('#t4');await p.keyboard.press('Enter');await p.wait_for_timeout(300)
+        dung('lộ trình: nút cuối còn xám thì bàn phím cũng không qua được',await V("$('#r4').hidden"))
         await b.close()
 asyncio.run(main());print('TỔNG LỖI',LOI);raise SystemExit(1 if LOI else 0)
