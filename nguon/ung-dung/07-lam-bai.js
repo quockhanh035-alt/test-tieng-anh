@@ -79,7 +79,7 @@ function choiceQ(q,w,work){const [s,,,,k,stem,op,body]=q;let sel=null;
  work.innerHTML=(k==="q"?`<p class="ask" lang="en">${esc(stem)}</p>`:"")+`<div class="opts${k==="pic"||!long?" two":""}${k==="q"?" q":""}" role="radiogroup" aria-label="Các lựa chọn">${cur.p.map((o,j)=>`<button class="op${k==="pic"?" pic":""}${k==="gap"?" mv":""}" role="radio" aria-checked="false" lang="en" data-k="${j}"><b aria-hidden="true">${j+1}</b><span>${esc(op[o])}</span></button>`).join("")}</div>`;
  const ops=[...work.querySelectorAll(".op")],slot=w.querySelector(".slot");
  let choose=j=>{sel=j;ops.forEach((b,n)=>b.setAttribute("aria-checked",n===j));if(slot){slot.innerHTML=`<em>${esc(op[cur.p[j]])}</em>`;slot.classList.add("on");slot.classList.remove("pop");void slot.offsetWidth;slot.classList.add("pop")}ready(true)};
- if(k==="gap"){const c0=choose;choose=j=>{if(j===sel)return;c0(j);tick("tha")}}
+ if(k==="gap"){const c0=choose;choose=j=>{if(j===sel)return;c0(j);tick()}}
  Q={tap:j=>choose(+j),drop:k==="gap"?(j,x,y)=>{if(inBoard(x,y))choose(+j)}:null,keys:4,choose:j=>choose(j),mot:()=>MOTCHAM[k]&&sel!==null,right:()=>cur.p[sel]===0,code:()=>cur.p[sel],
   reveal(ok,skip){ops.forEach((b,n)=>{b.disabled=true;const good=cur.p[n]===0;b.setAttribute("aria-checked","false");if(good)b.classList.add("good","wv");else if(n===sel&&!skip)b.classList.add("bad");else b.classList.add("dim")});
    if(slot){slot.innerHTML=`<em>${esc(op[0])}</em>`;slot.classList.add("on","good")}}}}
@@ -98,7 +98,7 @@ function ordQ(q,w,work){const [,,,,k,,op]=q,all=[...op[0],...op[1]],pre=preOf(q)
  const paint=cls=>flip(()=>{tray.innerHTML=(pre?`<span class="tile fix">${esc(pre)}</span>`:"")+put.map(t=>`<button class="tile ${cls||""}" data-k="${t}" ${cls?"disabled":""}>${esc(all[t])}</button>`).join("");
   bank.innerHTML=cur.p.map(t=>put.includes(t)?`<span class="tile hole" aria-hidden="true">${esc(all[t])}</span>`:`<button class="tile" data-k="${t}" ${cls?"disabled":""}>${esc(all[t])}</button>`).join("");if(cls==="good")wave(tray)});
  /* xếp đúng hết là chấm luôn, không cần bấm Kiểm tra (vẫn bấm được nếu muốn) */
- let dem=0;const upd=()=>{paint();ready(put.length>0);tick(put.length>dem?"tha":"cham");dem=put.length;fitWork();const c=cur;if(put.length>=op[0].length&&hop(put))setTimeout(()=>{if(cur===c&&phase==="ask"&&hop(put))check()},380)};paint();
+ const upd=()=>{paint();ready(put.length>0);tick();fitWork();const c=cur;if(put.length>=op[0].length&&hop(put))setTimeout(()=>{if(cur===c&&phase==="ask"&&hop(put))check()},380)};paint();
  const at=(x,y,self)=>{const L=[...tray.querySelectorAll("[data-k]")].filter(e=>+e.dataset.k!==self);for(let n=0;n<L.length;n++){const r=L[n].getBoundingClientRect();if(y<r.top-4||(y<=r.bottom+6&&x<r.left+r.width/2))return n}return L.length};
  const hop=L=>{const a=norm([...(pre?[pre]:[]),...L.map(t=>all[t])]);return a===norm([...(pre?[pre]:[]),...op[0]])||op[2].some(x=>x.toLowerCase()===a)};
  Q={tap(t){t=+t;const n=put.indexOf(t);n<0?put.push(t):put.splice(n,1);upd()},
@@ -113,7 +113,7 @@ function dragQ(q,w,work){const [,,,,,stem,op]=q,all=[...op[0],...op[1]],n=op[0].
  board(w,"gap","one",'<div lang="en" class="tx dg"></div>',"25,20","drg");const dg=w.querySelector(".dg");lay(w,gapWords(stem,all,.9),2.05,600);work.innerHTML='<div class="bank" lang="en"></div>';const bank=work.firstChild;
  const paint=done=>flip(()=>{dg.querySelectorAll(".slot").forEach(e=>{const t=put[+e.dataset.s];e.classList.toggle("on",t!==null);e.innerHTML=t===null?"":`<button class="tile ${done?(t===+e.dataset.s?"good":"bad"):""}" data-k="${t}" ${done?"disabled":""}>${esc(all[t])}</button>`});if(done)wave(dg);
   bank.innerHTML=cur.p.map(t=>put.includes(t)?`<span class="tile hole" aria-hidden="true">${esc(all[t])}</span>`:`<button class="tile" data-k="${t}" ${done?"disabled":""}>${esc(all[t])}</button>`).join("")});
- let dem=0;const upd=()=>{const n=put.filter(x=>x!==null).length;paint();ready(!put.includes(null));tick(n>dem?"tha":"cham");dem=n;fitWork()};paint();
+ const upd=()=>{paint();ready(!put.includes(null));tick();fitWork()};paint();
  Q={tap(t){t=+t;const o=put.indexOf(t);if(o>=0)put[o]=null;else{const f=put.indexOf(null);if(f<0)put[n-1]=t;else put[f]=t}upd()},
   drop(t,x,y){t=+t;const o=put.indexOf(t);let best=-1,bd=1e9;if(inBoard(x,y))dg.querySelectorAll(".slot").forEach(e=>{const i=+e.dataset.s,r=e.getBoundingClientRect(),on=x>r.left-6&&x<r.right+6&&y>r.top-8&&y<r.bottom+8,d=on?-1:Math.hypot(x-r.left-r.width/2,(y-r.top-r.height/2)*1.6)+(put[i]!==null&&put[i]!==t?400:0);if(d<bd){bd=d;best=i}});
    if(best<0){if(o>=0)put[o]=null}else{const old=put[best];put[best]=t;if(o>=0&&o!==best)put[o]=old}upd()},
@@ -143,7 +143,7 @@ function matQ(q,w,work){const op=q[6],done=new Set();let a=null,miss=0;
   right:()=>done.size===5&&miss<=1,code(){return this.right()?0:1},miss:()=>miss,reveal(ok,skip){work.querySelectorAll(".pr").forEach(e=>e.disabled=true);if(skip)work.querySelector(".prs").innerHTML=op.map(p=>p.map(t=>`<button class="pr good" disabled>${esc(t)}</button>`).join("")).join("")}}}
 
 /* chạm và kéo: dùng chung cho mọi dạng */
-const tick=l=>{keu(l||"cham");rung(8)};
+const tick=()=>{keu("chon");rung(8)};
 let from=null;
 function flip(fn){const R={};document.querySelectorAll("#quiz .tile[data-k]").forEach(e=>R[e.dataset.k]=e.getBoundingClientRect());if(from)R[from.k]=from.r;from=null;fn();if(CALM)return;
  document.querySelectorAll("#quiz .tile[data-k]").forEach(e=>{const o=R[e.dataset.k];if(!o||!e.animate)return;const r=e.getBoundingClientRect(),x=o.left-r.left,y=o.top-r.top;if(Math.abs(x)+Math.abs(y)>2){e.style.pointerEvents="none";const n=e.animate([{transform:`translate(${x}px,${y}px)`},{transform:"none"}],{duration:130,easing:"ease-out"});n.onfinish=n.oncancel=()=>e.style.pointerEvents=""}})}
