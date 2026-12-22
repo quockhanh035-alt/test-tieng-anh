@@ -42,7 +42,7 @@ const inBoard=(x,y)=>{const r=$("#qb").getBoundingClientRect();return x>r.left-2
 
 function render(){phase="ask";const c1=(S.st||0)+1;napHu(c1%5?"dung":"moc",c1);napHu("sai");const q=BANK[cur.i],[s,,,,k,stem,op,body]=q,w=$("#qb"),work=$("#work");
  $("#qt").textContent=TITLE[k==="q"?s:k];work.className="";work.style.paddingBottom="";work.innerHTML="";$(".fb").style.fontSize="";
- const f=$(".foot");f.classList.remove("good","bad","one","cogt","mo");$(".nkeo").hidden=true;$(".fb").innerHTML="";$("#go").textContent=k==="mat"||MOTCHAM[k]?"Tiếp tục":"Kiểm tra";ready(false);hien=Date.now();
+ const f=$(".foot");f.classList.remove("good","bad","mo");$(".fb").innerHTML="";$("#go").textContent=k==="mat"||MOTCHAM[k]?"Tiếp tục":"Kiểm tra";ready(false);hien=Date.now();
  (CHOICE[k]?choiceQ:k==="err"?errQ:k==="mat"?matQ:k==="drag"?dragQ:ordQ)(q,w,work);
  work.classList.remove("in2");void work.offsetWidth;work.classList.add("in2");
  head();fitWork()}
@@ -97,8 +97,7 @@ function ordQ(q,w,work){const [,,,,k,,op]=q,all=[...op[0],...op[1]],pre=preOf(q)
  const tray=w.querySelector(".tray");lockTray(w,tray,[...(pre?[pre]:[]),...op[0],...op[1].slice(0,1)]);work.innerHTML='<div class="bank" lang="en"></div>';const bank=work.firstChild;
  const paint=cls=>flip(()=>{tray.innerHTML=(pre?`<span class="tile fix">${esc(pre)}</span>`:"")+put.map(t=>`<button class="tile ${cls||""}" data-k="${t}" ${cls?"disabled":""}>${esc(all[t])}</button>`).join("");
   bank.innerHTML=cur.p.map(t=>put.includes(t)?`<span class="tile hole" aria-hidden="true">${esc(all[t])}</span>`:`<button class="tile" data-k="${t}" ${cls?"disabled":""}>${esc(all[t])}</button>`).join("");if(cls==="good")wave(tray)});
- /* xếp đúng hết là chấm luôn, không cần bấm Kiểm tra (vẫn bấm được nếu muốn) */
- const upd=()=>{paint();ready(put.length>0);tick();fitWork();const c=cur;if(put.length>=op[0].length&&hop(put))setTimeout(()=>{if(cur===c&&phase==="ask"&&hop(put))check()},380)};paint();
+ const upd=()=>{paint();ready(put.length>0);tick();fitWork()};paint();   /* không tự chấm: học sinh phải bấm Kiểm tra (thầy dặn 22/12) */
  const at=(x,y,self)=>{const L=[...tray.querySelectorAll("[data-k]")].filter(e=>+e.dataset.k!==self);for(let n=0;n<L.length;n++){const r=L[n].getBoundingClientRect();if(y<r.top-4||(y<=r.bottom+6&&x<r.left+r.width/2))return n}return L.length};
  const hop=L=>{const a=norm([...(pre?[pre]:[]),...L.map(t=>all[t])]);return a===norm([...(pre?[pre]:[]),...op[0]])||op[2].some(x=>x.toLowerCase()===a)};
  Q={tap(t){t=+t;const n=put.indexOf(t);n<0?put.push(t):put.splice(n,1);upd()},
@@ -175,16 +174,15 @@ function check(skip){if(phase!=="ask")return;
  const big=ok&&S.st%5===0;khoaToi=Date.now()+(big&&!CALM?MOC:220);PT.length=0;if(k!=="dic"&&w.querySelector(".bd.nf"))thayChu(w,ok);mood(w,ok?"yay":"sad",ok?"up":"dn");w.classList.remove("ok","no");void w.offsetWidth;w.classList.add(ok?"ok":"no");
  if(ok){burst(big,TIER(S.st));keu(big?"moc":"dung",S.st)}else if(!skip)keu("sai");
  rung(ok?big?[25,40,25,40,70]:18:skip?0:[45,50,45]);if(!skip&&(!ok||big))lac();
- /* giải thích: mỗi ý một dòng ngắn có biểu tượng, nằm trong tấm kéo lên từ thanh dưới. Mặc định chỉ hiện lời khen trên nút, có tay nắm ở giữa mép trên báo là kéo lên được */
- const p=[],B=(ic,lab,txt)=>p.push(`<div class="gr"><span class="gi" aria-hidden="true">${ic}</span><div><small>${lab}</small><p>${txt}</p></div></div>`);
- if(!ok&&k!=="mat"&&k!=="err"&&!CHOICE[k])B("✅","Đáp án đúng",`<span lang="en">${esc(k==="gap"?q[6][0]:answerText(q))}</span>`);
+ /* câu chữa: nút tròn có dấu ? ở bên phải lời khen, bấm thì mở ra ngay trên nút Tiếp tục, bấm lần nữa thì thu lại (thầy dặn 22/12, thay cho tay kéo). Câu nào cũng có, ít nhất là câu đúng viết đầy đủ. */
+ const p=[],B=(ic,lab,txt)=>p.push(`<div class="gr"><span class="gi" aria-hidden="true">${ic}</span><div><small>${lab}</small><p>${txt}</p></div></div>`),en=t=>`<span lang="en">${t}</span>`;
+ B("✅",k==="q"||k==="pic"||k==="mat"?"Đáp án đúng":"Câu đúng",k==="pic"?`${en("<b>"+esc(q[5])+"</b>")} ${q[6][0]}`:k==="mat"?q[6].map(x=>`<b>${esc(x[0])}</b> = ${esc(x[1])}`).join("<br>"):k==="gap"?en(q[5].split("___").map(esc).join(`<b>${esc(q[6][0])}</b>`)):en(esc(answerText(q))));
  if(k==="err")B("🔍","Lỗi sai ở đâu",esc(q[7]));
- if(VI[cur.i])B("🇻🇳","Nghĩa tiếng Việt",esc(VI[cur.i]));else if(k==="ord"&&ok)B("✅","Câu đúng",`<span lang="en">${esc(answerText(q))}</span>`);
- if(!ok&&q[0]==="l"&&k==="q")B("🎧","Lời thoại",`<span lang="en">${esc(q[7].replace(/^[MW]: /gm,"").replace(/\n/g," / "))}</span>`);
- if(!ok&&q[0]==="g"&&k!=="err"&&TIP[q[3]])B("💡","Mẹo nhớ",esc(TIP[q[3]]));
- $(".fb").innerHTML=`<h2>${ok?YES[Math.floor(Math.random()*YES.length)]:skip?"Xem đáp án":k==="mat"?`Nhầm ${Q.miss()} lần`:"Chưa đúng"}</h2>`+(p.length?`<div class="gt">${p.join("")}</div>`:"");
- $(".foot").classList.toggle("cogt",!!p.length);$(".nkeo").hidden=!p.length;moGT(false);
-$(".foot").classList.add(ok?"good":"bad");$(".foot").classList.toggle("one",!p.length);$("#go").textContent=S.ans.length>=N()?"Xem kết quả":"Tiếp tục";ready(true);head();
+ if(VI[cur.i])B("🇻🇳","Nghĩa tiếng Việt",esc(VI[cur.i]));else if(k==="ord")B("🇻🇳","Nghĩa tiếng Việt",esc(vnOf(q)));
+ if(q[0]==="l"&&k==="q")B("🎧","Lời thoại",en(esc(q[7].replace(/^[MW]: /gm,"")).replace(/\n/g,"<br>")));
+ if(q[0]==="g"&&k!=="err"&&TIP[q[3]])B("💡","Mẹo nhớ",esc(TIP[q[3]]));
+ $(".fb").innerHTML=`<div class="fd"><h2>${ok?YES[Math.floor(Math.random()*YES.length)]:skip?"Xem đáp án":k==="mat"?`Nhầm ${Q.miss()} lần`:"Chưa đúng"}</h2><button class="hoi" type="button"><b></b></button></div><div class="gt">${p.join("")}</div>`;moGT(false);
+$(".foot").classList.add(ok?"good":"bad");$("#go").textContent=S.ans.length>=N()?"Xem kết quả":"Tiếp tục";ready(true);head();
  const fr=fitWork();if(fr&&!CALM)fr.R.forEach((y,e)=>{if(!e.offsetHeight)return;const d=y-e.getBoundingClientRect().top;if(Math.abs(d)>2)e.animate([{transform:`translateY(${d}px)`},{transform:"none"}],{duration:200,easing:"ease-out"})});
  const b=$(".bar"),c=$(".cb");b.classList.remove("hit","lose");void b.offsetWidth;if(ok){b.classList.add("hit");barStars(S.st);if(S.st>1){c.classList.remove("pop");void c.offsetWidth;c.classList.add("pop")}if(big)bigText("Combo x"+S.st,["","#F0A000","#F27A2A","#D22C9C"][TIER(S.st)])}else if(had>1)b.classList.add("lose")}
 function next(){if(Date.now()<khoaToi)return;stopAudio();if(S.ans.length>=N()&&!SAMPLE){finish();return}draw();if(document.activeElement)document.activeElement.blur();render()}
@@ -199,12 +197,9 @@ $("#qn").onclick=()=>$("#dq").close();
 $("#qy").onclick=()=>{keep();location.reload()};
 addEventListener("keydown",e=>{if($("#quiz").hidden||$("#dq").open||$("#dn").open||phase==="intro"||e.ctrlKey||e.metaKey||e.altKey||e.repeat)return;
  if(/^[1-4]$/.test(e.key)&&phase==="ask"&&Q.keys){Q.choose(+e.key-1);motCham()}
- else if(e.key==="Enter"){const t=e.target.closest&&e.target.closest("button");if(phase==="done"){if(t&&t.id==="quit")return;e.preventDefault();next()}else if(!$("#go").disabled&&!(t&&!t.matches(".op")&&t.id!=="go")){e.preventDefault();check()}}});
+ else if(e.key==="Enter"){const t=e.target.closest&&e.target.closest("button");if(phase==="done"){if(t&&(t.id==="quit"||t.matches(".hoi")))return;e.preventDefault();next()}else if(!$("#go").disabled&&!(t&&!t.matches(".op")&&t.id!=="go")){e.preventDefault();check()}}});
 addEventListener("visibilitychange",()=>{if(S&&!$("#quiz").hidden){if(document.hidden)keep();else t0=Date.now()}});
 
-/* tấm giải thích: kéo tay nắm lên thì mở, kéo xuống thì đóng, chạm thì đổi. Tay nắm nằm thẳng trong .foot, không nằm trong .fb: .fb có hiệu ứng trượt nên lúc đang trượt mọi thứ bên trong bị tính vị trí theo .fb và lệch khỏi giữa màn hình */
-const moGT=mo=>{const m=$(".nkeo");$(".foot").classList.toggle("mo",mo);m.setAttribute("aria-expanded",mo);m.querySelector("span").textContent=mo?"Kéo xuống để thu lại":"Kéo lên xem giải thích"};
-{const f=$(".foot"),m=$(".nkeo");let y0=null,da=false;const dat=mo=>{moGT(mo);keu("muc")},mo=()=>f.classList.contains("mo");
- m.addEventListener("pointerdown",e=>{y0=e.clientY;da=false;try{m.setPointerCapture(e.pointerId)}catch(_){}});
- m.addEventListener("pointermove",e=>{if(y0===null||da)return;const d=e.clientY-y0;if(Math.abs(d)>22){da=true;if(mo()===d>0)dat(d<0)}});
- m.addEventListener("pointerup",()=>{if(y0!==null&&!da)dat(!mo());y0=null});m.addEventListener("pointercancel",()=>{y0=null});m.addEventListener("touchstart",e=>{if(e.cancelable)e.preventDefault()},{passive:false})}
+/* nút ? mở câu chữa, đang mở thì thành dấu ✕ */
+const moGT=mo=>{const m=$(".hoi");$(".foot").classList.toggle("mo",mo);m.setAttribute("aria-expanded",mo);m.setAttribute("aria-label",mo?"Thu câu chữa lại":"Xem câu chữa");m.firstChild.textContent=mo?"✕":"?"};
+$(".foot").addEventListener("click",e=>{if(e.target.closest(".hoi")){keu("muc");moGT(!$(".foot").classList.contains("mo"))}});

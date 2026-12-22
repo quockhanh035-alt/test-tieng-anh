@@ -106,6 +106,8 @@ function napHu(luc,n){if(duong!=="the"||!huBat)return;const k=tenHu(luc,n);taoHu
 function moKenh(){KENH.forEach(e=>{if(e.mo||!ranh(e))return;e.mo=true;e.k="";try{e.a.src=SILENT;const p=e.a.play();if(p&&p.catch)p.catch(x=>{if(x.name==="NotAllowedError")e.mo=false})}catch(x){e.mo=false}})}
 /* lúc rảnh tính sẵn các tiếng hay dùng, tiếng cần trước thì tính trước */
 if(duong==="the")(async()=>{const L=["cham","nhay","chon","bam","muc","canh","vao","sai","nham","tha","ketqua","moi","chup","viet"].map(l=>[l]);for(let i=0;i<8;i++){if(i<5)L.push(["cap",i+1]);if(i<6)L.push(["bac",i]);L.push(["giu",i+1])}
+ /* tiếng leo thang dài (IELTS, lộ trình) và tiếng chốt: trước 22/12 chưa tính sẵn, iPhone phải tính ngay lúc thang đang chạy nên giật */
+ for(let i=0;i<14;i++)L.push(["bac",100+i]);new Set([0,1,2,3,4,5,100,101,102,103,104,105,106,107,108,109].map(i=>200+GIOT.BAC(i))).forEach(n=>L.push(["bac",n]));
  for(const [l,n] of L){try{await taoHu(l,n)}catch(e){}await new Promise(r=>setTimeout(r,60))}})();
 /* im dần trước khi đọc câu nghe */
 function imHu(){KENH.forEach(e=>{if(e.k&&!ranh(e))e.a.pause()});const g=huRa;huRa=null;if(g)try{g.gain.setTargetAtTime(0,g.context.currentTime,.08);setTimeout(()=>g.disconnect(),700)}catch(e){}}

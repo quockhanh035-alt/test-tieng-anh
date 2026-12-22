@@ -42,13 +42,13 @@ const THANGDO=(()=>{
   tren:()=>{const y=IC();return`<circle cx="160" cy="${y+3}" r="17" fill="#4A0210" opacity=".4"/><circle cx="160" cy="${y}" r="16" fill="url(#vang)"/><circle cx="160" cy="${y}" r="7" fill="#B00C2A"/>`},
   goc:g=>IF(diemIELTS(g))*240-120,
   buoc:g=>{const d=diemIELTS(g),r=IR()+(IR()>100?19:16),B=IS.filter(x=>x[1]<d-.01).map(x=>(x[0]+x[1])/2).concat(d);return(B.length<2?[d/2,d]:B).map(v=>go(v,r))}},
- TOEIC:{tenMax:160,nen:["#4C9BFF","#1746B8"],nut:"#1450B8",chu:"#fff",day:"#0A1F5C",
+ TOEIC:{tenMax:160,nen:["#4C9BFF","#1746B8"],nut:"#1450B8",chu:"#fff",day:"#0B3582",
   ve:g=>{const [a,b]=KT[g.lv],m=giua(g.lv),yt=Math.max(52,Math.min(CK-32,ty(m)));let o=`<rect x="46" y="24" width="70" height="${CK-32}" rx="20" fill="#0B2E86" opacity=".35"/>`;
    for(let k=0;k<5;k++){const y=ty(TT[k+1][0])+1.5,h=ty(TT[k][0])-y-1.5,r=(n,f,e="")=>`<rect x="52" y="${y}" width="58" height="${h}" rx="9" fill="${f}" ${e}/>`;o+=r(0,"#fff",'opacity=".2"')+`<g data-b="${TT[k][0]<=m?k:99}"><g class="dang0">${r(0,TT[k][1])}<rect x="57" y="${y+4}" width="12" height="${Math.max(2,h-8)}" rx="6" fill="#fff" opacity=".5"/></g></g>`}
    [10,220,470,730,860,990].forEach(s=>o+=chu(40,ty(s)+5,s,13.5,'text-anchor="end" fill="#fff"'));
    return o+`<rect class="khoang cu" x="47" y="${ty(b)-2}" width="68" height="${Math.max(12,ty(a)-ty(b)+4)}" rx="9"/><g class="gia">${chu(166,yt-(g.lv===5||!g.lv?28:18),"TOEIC ước tính",14,'fill="#fff" font-weight="600"')}${so3(166,yt+16,QUYDOI.TOEIC[g.lv],g.lv===5||!g.lv?38:27,"#FFE04D","start","#FFFBE8","#0B2F86")}</g>`},
   buoc:g=>{const m=giua(g.lv),o=[];for(let k=0;k<5;k++)if(TT[k][0]<=m)o.push([138,TT[k+1][0]<=m?ty(TT[k+1][0])+12:Math.max(46,ty(m)+16)]);return o}},
- APTIS:{nen:["#6C35D0","#23085A"],nut:"#5B2BB5",chu:"#fff",day:"#23085A",
+ APTIS:{nen:["#6C35D0","#23085A"],nut:"#5B2BB5",chu:"#fff",day:"#3B1782",
   ve:g=>{let o="";QUYDOI.APTIS.forEach((l,k)=>o+=`<path d="M40 ${ay(k)}H310" stroke="#fff" stroke-opacity="${k===g.lv?.75:.2}" stroke-width="${k===g.lv?2.5:1.5}" ${k===g.lv?'stroke-dasharray="2 7" stroke-linecap="round"':""}/>`+chu(32,ay(k)+5,l,14,`text-anchor="end" fill="${k===g.lv?"#FFE27A":"#fff"}"`));
    SKILLS.forEach((s,i)=>{const x=50+i*66,q=g.skills[s],h=Math.max(8,(q?q.lv:0)*ab()+6);o+=`<g data-b="${i}"><g class="dang0"><rect x="${x}" y="${CK-38-h}" width="48" height="${h}" rx="10" fill="${AM[i]}"/><rect x="${x}" y="${CK-38-h}" width="48" height="${h}" rx="10" fill="url(#bong)"/></g></g>`+chu(x+24,CK-16,SN[s],12.5,'text-anchor="middle" fill="#fff"')});
    return o+`<g class="gia">${chu(16,30,"APTIS ước tính",14,'fill="#fff" font-weight="600"')}${so3(134,39,QUYDOI.APTIS[g.lv],38,"#FFD23F","start","#FFF7D6","#A8480C")}</g>`},

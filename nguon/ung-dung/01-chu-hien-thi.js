@@ -13,14 +13,14 @@ const BH=[[["👀","Biết vài từ quen thuộc"],["👋","Chào hỏi đượ
 [["✈️","Tự xoay xở khi du lịch"],["🗣️","Kể chuyện, nêu ý kiến"],["🎧","Nghe hiểu chuyện quen"]],
 [["📰","Đọc hiểu bài khó"],["😎","Nói chuyện khá tự nhiên"],["✍️","Viết rõ ý, có lý lẽ"]],
 [["📚","Hiểu bài dài và khó"],["🤫","Hiểu cả ý nói ngầm"],["🎤","Nói trôi chảy, ít vấp"]]];
-/* Từng bậc làm được gì ở bốn kỹ năng: l nghe, r đọc, n nói, w viết. Viết gọn theo bảng tự đánh giá của CEFR. */
+/* Từng bậc làm được gì ở bốn kỹ năng: l nghe, r đọc, n nói, w viết. Viết gọn theo bảng tự đánh giá của CEFR, dấu | tách từng gạch đầu dòng. */
 const LAMDUOC=[
-{l:"Nghe ra vài từ quen khi nói thật chậm",r:"Nhận ra vài từ, tên và con số",n:"Chào hỏi, nói được tên mình",w:"Viết được tên, số và vài từ"},
-{l:"Hiểu câu rất ngắn về bản thân, gia đình",r:"Đọc biển báo, thực đơn, tin nhắn ngắn",n:"Hỏi và trả lời câu đơn giản về mình",w:"Điền phiếu thông tin, viết vài câu"},
-{l:"Nắm ý chính của thông báo ngắn, rõ",r:"Tìm thông tin trong quảng cáo, lịch, email",n:"Kể việc hằng ngày, mua đồ, hỏi đường",w:"Viết tin nhắn và email ngắn"},
-{l:"Nghe hiểu chuyện quen ở lớp, ở chỗ làm",r:"Đọc hiểu bài viết dùng từ thông dụng",n:"Kể chuyện, nêu ý kiến kèm lý do",w:"Viết đoạn văn liền mạch về chủ đề quen"},
-{l:"Theo được bài nói dài, tin tức, nhiều phim",r:"Đọc bài báo có quan điểm riêng",n:"Nói chuyện khá tự nhiên với người bản xứ",w:"Viết luận rõ ý, có lý lẽ hai phía"},
-{l:"Hiểu bài nói dài, cả khi ý không nói thẳng",r:"Hiểu văn bản dài, khó, nhiều văn phong",n:"Diễn đạt trôi chảy, ít phải tìm từ",w:"Viết chặt chẽ về chủ đề khó"}];
+{l:"Nghe ra vài từ quen|Khi nói thật chậm",r:"Nhận ra vài từ|Tên và con số",n:"Chào hỏi|Nói được tên mình",w:"Viết tên, số|Vài từ dễ"},
+{l:"Hiểu câu rất ngắn|Về bản thân, gia đình",r:"Biển báo, thực đơn|Tin nhắn ngắn",n:"Hỏi đáp câu đơn giản|Nói về mình",w:"Điền phiếu thông tin|Viết vài câu"},
+{l:"Thông báo ngắn, rõ|Nắm được ý chính",r:"Quảng cáo, lịch, email|Tìm được thông tin",n:"Kể việc hằng ngày|Mua đồ, hỏi đường",w:"Tin nhắn|Email ngắn"},
+{l:"Chuyện quen ở lớp|Chuyện ở chỗ làm",r:"Bài dùng từ thông dụng",n:"Kể chuyện|Nêu ý kiến kèm lý do",w:"Đoạn văn liền mạch|Chủ đề quen"},
+{l:"Bài nói dài, tin tức|Nhiều phim",r:"Bài báo có quan điểm",n:"Nói khá tự nhiên|Với cả người bản xứ",w:"Bài luận rõ ý|Có lý lẽ hai phía"},
+{l:"Bài nói dài|Hiểu ý không nói thẳng",r:"Văn bản dài, khó|Nhiều văn phong",n:"Nói trôi chảy|Ít phải tìm từ",w:"Viết chặt chẽ|Chủ đề khó"}];
 /* Màn chọn mức: chạm một mức thì nhân vật bảng nói ngắn mức đó gồm những gì. Bốn mức ứng với A1, A2, B1, B2. Mỗi dòng dưới 22 chữ cái. THẦY DUYỆT VÀ SỬA CHỮ Ở ĐÂY. */
 const MOTA=[[["👋","Biết vài câu chào"],["🔤","Biết ít từ vựng"],["🐢","Nghe thật chậm"]],
 [["🙋","Giới thiệu bản thân"],["🛒","Mua đồ, hỏi đường"],["💬","Nói câu ngắn"]],

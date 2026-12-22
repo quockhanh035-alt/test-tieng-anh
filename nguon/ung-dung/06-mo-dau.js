@@ -11,13 +11,11 @@ document.querySelectorAll(".hu").forEach((b,_,L)=>{const v=()=>L.forEach(x=>x.se
 press($("#st"),enterName);const named=()=>$("#st").disabled=!$("#nm").value.trim();["input","change","keyup","blur"].forEach(e=>$("#nm").addEventListener(e,named));addEventListener("pageshow",named);named();
 /* chọn mức, rồi chọn số câu: ô vừa chạm sáng lên một nhịp rồi mới sang màn sau */
 const chon=(b,fn)=>{if(chon.ban)return;chon.ban=true;keu("muc");b.classList.add("on");b.setAttribute("aria-checked","true");setTimeout(()=>{chon.ban=false;b.classList.remove("on");b.setAttribute("aria-checked","false");fn()},CALM?0:260)};
-/* chạm một mức: ô sáng lên, bảng hiện bong bóng tả mức đó, rồi nút giữ mới hiện ra. Bấm mức khác thì bong bóng đổi theo. */
-let MUC=1;
-function chonMuc(b,v){const w=$("#pick .bw"),go=$("#mucgo");MUC=v;keu("muc");document.querySelectorAll("#pk .op").forEach(x=>x.setAttribute("aria-checked",x===b));
- mood(w,["hi","listen","yay","win"][v-1],"one");w.classList.add("noib");w.querySelector(".pap").innerHTML=`<div class="bong2" role="status">${MOTA[v-1].map(([e,t])=>`<p><span>${e}</span>${t}</p>`).join("")}</div>`;
- go.hidden=false}
-[["Mới bắt đầu",1],["Biết cơ bản",2],["Giao tiếp được",3],["Khá tốt",4]].forEach(([t,v])=>{const b=document.createElement("button");b.className="op";b.innerHTML=`<span class="lvb" aria-hidden="true">${[1,2,3,4].map(x=>`<i class="${x<=v?"o":""}" style="height:${x*6}px"></i>`).join("")}</span><span>${t}</span>`;b.onclick=()=>chonMuc(b,v);$("#pk").append(b)});
-giuNut($("#mucgo"),()=>{S.start=MUC;keu("canh");show("dai")});
+/* bốn ô mức là bốn nút giữ (thầy dặn 22/12: giữ thẳng vào ô, không thêm nút riêng). Vừa chạm thì ô sáng lên và bảng nói mức đó gồm những gì; giữ đủ thì sang màn sau; thả sớm thì ô vẫn sáng, nhãn "Giữ để chọn" lắc một cái. */
+function chonMuc(b,v){const w=$("#pick .bw");if(b.getAttribute("aria-checked")==="true")return;keu("muc");document.querySelectorAll("#pk .op").forEach(x=>x.setAttribute("aria-checked",x===b));
+ mood(w,["hi","listen","yay","win"][v-1],"one");w.classList.add("noib");$(".goid").hidden=false;w.querySelector(".pap").innerHTML=`<div class="bong2" role="status">${MOTA[v-1].map(([e,t])=>`<p><span>${e}</span>${t}</p>`).join("")}</div>`}
+[["Mới bắt đầu",1],["Biết cơ bản",2],["Giao tiếp được",3],["Khá tốt",4]].forEach(([t,v])=>{const b=document.createElement("button");b.className="op mucb";b.type="button";b.setAttribute("role","radio");b.setAttribute("aria-checked","false");b.innerHTML=`<i></i><span class="lvb" aria-hidden="true">${[1,2,3,4].map(x=>`<i class="${x<=v?"o":""}" style="height:${x*6}px"></i>`).join("")}</span><span>${t}</span><em class="goig">👆 Giữ để chọn</em>`;
+ giuNut(b,()=>{S.start=v;keu("canh");show("dai")},()=>true,{xuong:()=>chonMuc(b,v),som:()=>{[b.querySelector(".goig"),$(".goid")].forEach(g=>{g.classList.remove("lacg");void g.offsetWidth;g.classList.add("lacg")})}});$("#pk").append(b)});
 document.querySelectorAll(".len button").forEach(b=>b.onclick=()=>chon(b,()=>{S.total=+b.dataset.n;leave("dai",begin)}));
 
 /* ---------- màn chào: chữ ký, bàn tay mời chạm, bảng ngủ rồi tỉnh dậy nháy mắt, hỏi tên ----------

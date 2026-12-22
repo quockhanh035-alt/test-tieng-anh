@@ -95,7 +95,7 @@ python3 kiem-tra/nguoi-dung.py anh      # 5 kiểu người dùng làm trọn b�
 2. Đáp án đúng luôn đứng đầu danh sách; trang tự xáo trộn.
 3. Khi làm bài không được phải cuộn, trên mọi cỡ máy.
 4. Bảng đen cùng một cỡ, một vị trí ở mọi câu. Chọn từ thì chữ trong câu không được nhảy.
-5. Đúng hoặc sai hiện ngay. Chọn hình, nghe, đọc: chạm là chấm, không có nút Kiểm tra (`MOTCHAM`). Ghép cặp: xong là chấm. Điền từ (thầy trả lại nút 22/12), sắp xếp, kéo từ, chạm chỗ sai: chọn xong bấm Kiểm tra.
+5. Đúng hoặc sai hiện ngay. Chọn hình, nghe, đọc: chạm là chấm, không có nút Kiểm tra (`MOTCHAM`). Ghép cặp: xong là chấm. Điền từ (thầy trả lại nút 22/12), sắp xếp, nghe sắp xếp, kéo từ, chạm chỗ sai: chọn xong bấm Kiểm tra, kể cả khi đã xếp đúng hết (trước 22/12 tự chấm, thầy bảo bỏ).
 6. Không dùng hình, âm thanh hay nhân vật của Duolingo hoặc thương hiệu khác.
 7. Mã kết quả có tên học sinh: chỉ để trong `ma-hoc-sinh/` (không lên GitHub), không chép tên ra báo cáo.
 8. Kho này công khai: không để mật khẩu, dữ liệu học sinh, kế hoạch kinh doanh. Không gửi học sinh link có `#giaovien`.
@@ -123,7 +123,7 @@ Thoáng, ít chữ, ít màu: xanh aqua #85CED1, xanh đậm #0B3338, vàng #FFD
 - Sao và hạt: `emit()` tự đổi hướng để không bay qua mép trên, vì trên iPhone mép trên trang nằm ngay dưới thanh tiêu đề.
 - Nút tròn có chiều sâu: lồng hai hình tròn (xem `.spk`), đừng dùng bóng đổ lệch xuống, nhìn sẽ thành bầu dục.
 - Cấm bôi đen chữ khi giữ ngón tay: đặt `user-select:none` cho mọi phần tử, chỉ mở ở ô gõ, ảnh kết quả (giữ để lưu) và trang giáo viên. Thêm ô gõ mới thì không cần làm gì.
-- Nút giữ (`giuNut`): màu dâng do mã tính từng khung hình, không dùng transition hay animation của CSS, vì hai thứ đó từng làm nút xanh ngay lập tức.
+- Nút giữ (`giuNut`): màu dâng do mã tính từng khung hình bằng `clip-path`, không dùng animation của CSS (từng làm nút xanh ngay lập tức). Lớp màu `i` gồm cả mặt (`:after`) lẫn chân nút (`:before`), nên chân đổi màu cùng mặt. Chân thấp hơn 6px thì đặt `--cs`. Tuỳ chọn `xuong` (vừa đặt tay), `som` (thả sớm).
 - Làm vội (`khoan()`, màn `#r0`): từ 40% số câu vừa sai vừa bấm dưới 2,5 giây (4,5 giây với dạng kéo thả), hoặc trung bình dưới 3,5 giây một câu mà đúng dưới nửa. Luôn cho nút "Vẫn xem kết quả".
 - "Bạn làm tốt" (`tags`) chỉ khen chủ đề làm đúng hết và không quá nửa bậc trên sức. `luong.py` kiểm tra bằng 200 bài giả.
 - Đừng đặt lớp `c0` đến `c4` cho hình vẽ: trùng với lớp có sẵn, từng làm mất chân của bảng.
@@ -132,7 +132,7 @@ Thoáng, ít chữ, ít màu: xanh aqua #85CED1, xanh đậm #0B3338, vàng #FFD
 - Glow cột CEFR: thầy thích quầng mềm của bản đầu (`.quang`), không dùng viền trắng dày.
 - Đừng đưa số câu cho giám khảo: ngân hàng xếp theo bậc nên nhìn số là đoán được bậc.
 - Tên lớp dùng chung là bẫy: miệng nhân vật và mỏm kéo từng cùng tên `mom`, làm miệng đè lên mắt và mỏm lệch khỏi giữa. Miệng là `.lam`, tay nắm là `.nkeo`. Đặt tên lớp mới thì tìm trong cả `nguon/` trước.
-- Tấm giải thích dưới đáy là một tấm liền khối bo góc, tay nắm ở giữa và nằm trong tấm, là con trực tiếp của `.foot`. Đừng để trong `.fb`: lúc `.fb` trượt lên thì tay nắm lệch chỗ.
+- Câu chữa (thầy dặn 22/12, thay cho tay kéo): lời khen bên trái, nút tròn có chân ghi dấu ? (`.hoi`) bên phải; bấm thì mở `.gt` ngay trên nút Tiếp tục, bấm lần nữa thì thu. Câu nào cũng phải có, đúng hay sai: ít nhất là câu đúng viết đầy đủ. Không quay lại kiểu kéo lên.
 - Mặt nhân vật thu nhỏ bằng `width` và `height`, không dùng `transform`: miệng là miếng riêng đang chạy `transform` nên sẽ đứng lại chỗ cũ.
 - Mốc combo (x5, x10, ...): chữ to hiện `MOC` = 1,45 giây, lớp phủ `#veil.chan` chặn mọi cú chạm tới khi xong.
 - Sao trên thanh combo là dải ảnh vẽ sẵn lặp mãi (`saoThanh`), mỗi lần chấm gỡ dải cũ rồi mới đặt dải mới. Dải chỉ được bắt đầu và dừng ở mép một ngôi sao trọn (`khungSao`), không thì sao ở hai đầu thanh bị cắt nửa. Hạt nổ dán từ ảnh nhỏ (`hat`), chỉ xóa vùng vừa vẽ.
@@ -161,11 +161,14 @@ Thoáng, ít chữ, ít màu: xanh aqua #85CED1, xanh đậm #0B3338, vàng #FFD
 - Nút cuối lộ trình (`#t4`): xám, ghi "Xem chi tiết 2/5" tới khi mở hết các mục `.lo [data-ct]`, rồi mới xanh và giữ được (`capNhat`, `conLai`). Chạm lúc còn xám thì mở mục chưa xem kế tiếp. Bộ kiểm tra muốn giữ nút này phải gắn lớp `da` cho các mục trước.
 - Rời màn lộ trình là lộ trình được vẽ lại (`het(3)` gọi `loTrinh()`): dấu đã xem phải giữ trong `DAXEM`, không thì nút cuối xám lại và cú thả tay sau khi giữ mở nhầm tấm chi tiết ở màn sau (lỗi thầy gặp 21/12).
 - "Nên ôn lại" (`tags().w`) chỉ lấy chủ điểm NGỮ PHÁP học sinh làm sai trong bài, dễ trước, tối đa 4 (thầy dặn 21/12).
-- Màn chọn mức (22/12): chạm một mức thì nhân vật bảng nói bằng bong bóng (`MOTA` trong `01-chu-hien-thi.js`, ba dòng, thầy duyệt chữ), rồi nút giữ `#mucgo` mới hiện. Các ô không được xê dịch, không cuộn. Mức ghi vào `S.start` lúc giữ xong, không phải lúc chạm.
-- Bấm Share (22/12, `chupGui`): nháy đèn, ảnh lấy liền rơi ra, ghi ngày, rồi bảng chia sẻ TỰ mở với ảnh kèm tin có mã. Trình duyệt chỉ cho mở trong khoảng 5 giây sau cú chạm (WebKit nâng lên 5 giây năm 2022, iPhone cũ hơn thì ngắn hơn), nên hiệu ứng gói trong 2,75 giây; đừng kéo dài quá 3,5 giây. Ảnh phải vẽ sẵn (`sanAnh`), vẽ lúc bấm thì mất thêm thời gian. Đang chụp (`#di.chay`) thì chạm ra ngoài khung không đóng, chỉ dấu X mới đóng. Bị chặn, quá giờ hoặc học sinh đóng bảng chia sẻ: khung ảnh còn đó với nút Gửi cho thầy Khánh, Kết bạn với thầy. Máy không gửi được tệp ảnh thì gửi tin chữ như cũ. Chưa biết Zalo trên iPhone có nhận cả ảnh lẫn chữ không, phải thử trên link thật.
+- Màn chọn mức (22/12): bốn ô mức LÀ bốn nút giữ, không có nút Tiếp tục riêng (thầy bác bản có nút riêng). Vừa chạm: ô sáng, nhân vật bảng nói bằng bong bóng nhỏ gọn có đuôi cong chỉ lên miệng (`MOTA`, ba dòng, thầy duyệt chữ); giữ đủ thì sang màn sau; thả sớm thì nhãn "Giữ để chọn" lắc. Bong bóng phải nhỏ hơn hẳn mặt bảng. Máy thấp xếp hai cột thì nhãn nằm dưới các ô (`.goid`). Các ô không xê dịch, không cuộn.
+- Bấm Share (22/12, `chupGui`): nháy đèn, ảnh lấy liền rơi ra, ghi ngày, rồi bảng chia sẻ TỰ mở với ảnh kèm tin có mã. Trình duyệt chỉ cho mở trong khoảng 5 giây sau cú chạm (WebKit nâng lên 5 giây năm 2022, iPhone cũ hơn thì ngắn hơn), nên hiệu ứng gói trong 2,75 giây; đừng kéo dài quá 3,5 giây. Ảnh phải vẽ sẵn (`sanAnh`), vẽ lúc bấm thì mất thêm thời gian. Đang chụp (`#di.chay`) thì chạm ra ngoài khung không đóng, chỉ dấu X mới đóng. Bị chặn, quá giờ hoặc học sinh đóng bảng chia sẻ: khung ảnh còn đó với nút Gửi cho thầy Khánh, Kết bạn với thầy. Máy không gửi được tệp ảnh thì gửi tin chữ như cũ. Lúc bảng chia sẻ mở, `chiDuong()` hiện 3 bước (Chọn Zalo, Chọn tên thầy Khánh, Bấm Gửi) ở mép trên, trong 42% trên của màn hình vì phần dưới bị che; tắt khi gửi xong, đóng bảng, từ Zalo quay lại (`visibilitychange`) hoặc chạm vào trang. Hai nút phụ dưới ảnh dùng đúng mẫu `.doi` của màn cuối. Thầy đã thử trên iPhone (Safari) 22/12: bảng chia sẻ tự mở, có Zalo. Chưa biết tin tới nơi có đủ chữ mang mã không.
 - Lời báo (`toast`) khi có cửa sổ đang mở phải nằm trong cửa sổ đó, không thì bị che.
 - Không có dòng chữ nhỏ giải thích ở kết quả và lộ trình (thầy dặn 22/12). Chỗ nào bài test không đo (Nói, Viết) thì tiêu đề tả cái bậc ("Bậc B2 làm được gì?"), không viết như thể đã đo được ở học sinh.
 - Thanh kỹ năng: sáu nấc A0 đến C1 (`.nac6`), tô hết nấc của em đó, chỉ ghi bậc đó; bỏ phần nghe thì hàng Nghe để trống, ghi "–". Ảnh kết quả vẽ cùng kiểu nấc, nhưng bỏ hẳn hàng chưa làm.
 - IELTS từ C1 trở lên chỉ ghi "7.0+": dùng `ielts(g)` để in chữ, `diemIELTS(g)` chỉ để đặt kim.
 - Ô Đúng xanh lá, Combo cam, Thời gian vàng. Chữ trên nút vàng phải giữ là chữ trắng viền nâu (thầy chê chữ xanh đen bị tối).
 - Hình đè lên cột màu ở thang đo phải là miếng riêng thêm SAU các miếng `nac` (`tachLop`): vẽ trong SVG gốc thì bị cột che, như khung sáng TOEIC trước 22/12.
+- Màn thang đo (22/12): thang đang chạy thì nút dưới xám và khóa (`khoaT3`), chạy xong mới sáng; thang nào đã chạy trọn một lần (`DACHIEU`) thì lần sau hiện luôn. Lý do: thầy giữ nút lúc thang đang chạy, iPhone đứng hình. Không tái hiện được trên Chromium; nghi do tiếng leo thang `bac` từ 100 trở lên chưa tính sẵn, nên đã thêm vào danh sách tính sẵn cuối `03-bo-tieng.js`. Thêm tiếng mới cho lúc đang chạy hình thì nhớ tính sẵn.
+- Chữ ở lộ trình và tấm chi tiết: CHỈ gạch đầu dòng, mỗi gạch một ý, tối đa khoảng 28 chữ cái, vừa một hàng trên máy 360px. Thầy nghiêm cấm đoạn văn câu dài (22/12). Trong `cau-hinh.js` và `LAMDUOC`, dấu `|` tách từng gạch, hàm `gach()` vẽ. `luong.py` canh độ dài.
+- Chân nút (chiều sâu) phải cùng tông với mặt nút, tối hơn: nút trắng viền #A5D3D5 chân #6FB3B7, thẻ trắng chân #CFE3E4, khung quà chân #08262A. Từng có nút mặt xanh lá chân cam, khung xanh đậm chân xanh nhạt.

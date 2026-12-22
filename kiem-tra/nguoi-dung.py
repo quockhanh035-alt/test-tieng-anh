@@ -12,7 +12,7 @@ def dung(ten,ok,them=''):
 GIUA="s=>{const r=document.querySelector(s).getBoundingClientRect();return[r.left+r.width/2,r.top+r.height/2]}"
 async def lam(b,vai,ten,suc,khai,so,may):
     w,h=MAY[may];er=[];p=await mo(b,w,h,loi=er);V=p.evaluate;rd=random.Random(ten+str(so));cham=lambda s:p.tap(s,timeout=4000)
-    await cham('#nm');await p.keyboard.type(ten);await cham('#st');await cham(f'#pk .op:nth-child({khai})');await p.evaluate("$('#mucgo').click()");await cham(f'.len button:nth-child({2 if so==40 else 1})');await p.wait_for_timeout(3900)
+    await cham('#nm');await p.keyboard.type(ten);await cham('#st');await p.evaluate(f"$('#pk .op:nth-child({khai})').click()");await cham(f'.len button:nth-child({2 if so==40 else 1})');await p.wait_for_timeout(3900)
     L=[await V("mucKho(S.ans,S.start,N())")];D=[];chuoi=sai=moc=mo_gt=0;kq='';LEN=.3 if so==40 else .5
     for n in range(so):
         await p.wait_for_timeout(300);q=await V("BANK[cur.i]");k=q[4];ok=rd.random()<await V("t=>pOK(t,diff(BANK[cur.i]),GUESS[BANK[cur.i][4]])",suc);D.append(q[1]+q[2])
@@ -29,8 +29,8 @@ async def lam(b,vai,ten,suc,khai,so,may):
             await p.wait_for_timeout(260)
         await p.wait_for_timeout(30)
         if await V("phase")!='done':await cham('#go')
-        t0=time.time();x=await V("""()=>{const f=$('#qb .face').getBoundingClientRect(),m=$('#qb .face .lam'),r=m&&m.getBoundingClientRect(),k=$('.nkeo'),i=k&&!k.hidden&&k.querySelector('i').getBoundingClientRect(),F=$('.foot').getBoundingClientRect(),W=[...document.querySelectorAll('#work>*')].filter(e=>e.offsetHeight).pop();
-          return{xong:phase,dung:LADUNG(S.ans.at(-1)[1]),st:S.st,L:mucKho(S.ans,S.start,N()),mieng:r&&f.width?[(r.left+r.right)/2-(f.left+f.right)/2,(r.top-f.top)/f.height]:null,keo:i?[(i.left+i.right)/2-innerWidth/2,i.top-F.top,$('.fb h2').getBoundingClientRect().top-k.querySelector('span').getBoundingClientRect().bottom]:null,cuon:scrollY+$('#stage').scrollTop,chan:$('#veil').classList.contains('chan'),ho:F.top-W.getBoundingClientRect().bottom}}""")
+        t0=time.time();x=await V("""()=>{const f=$('#qb .face').getBoundingClientRect(),m=$('#qb .face .lam'),r=m&&m.getBoundingClientRect(),k=$('.hoi'),i=k&&k.getBoundingClientRect(),F=$('.foot').getBoundingClientRect(),W=[...document.querySelectorAll('#work>*')].filter(e=>e.offsetHeight).pop();
+          return{xong:phase,dung:LADUNG(S.ans.at(-1)[1]),st:S.st,L:mucKho(S.ans,S.start,N()),mieng:r&&f.width?[(r.left+r.right)/2-(f.left+f.right)/2,(r.top-f.top)/f.height]:null,keo:i?[i.left-Math.max(...[...$('.fb h2').getClientRects()].map(r=>r.left)),i.top-F.top,innerWidth-i.right,i.width]:null,cuon:scrollY+$('#stage').scrollTop,chan:$('#veil').classList.contains('chan'),ho:F.top-W.getBoundingClientRect().bottom}}""")
         cau=f'câu {n+1} ({k})';dung(cau+': chấm khớp',x['xong']=='done' and x['dung']==ok,x)
         chuoi=chuoi+1 if ok else 0;sai=0 if ok else sai+1;dung(cau+': combo đúng số',x['st']==chuoi,x)
         if not ok and sai>=2:dung(cau+': sai 2 câu liên tiếp thì xuống nửa bậc',abs(x['L']-max(-.2,L[-1]-.5))<.01,(L[-1],x['L']))
@@ -39,7 +39,7 @@ async def lam(b,vai,ten,suc,khai,so,may):
         else:dung(cau+': chưa combo x10 thì lên không quá nửa bậc',-.01<x['L']-L[-1]<.51,(L[-1],x['L']))
         L.append(x['L'])
         if x['mieng']:dung(cau+': miệng ở giữa, dưới mắt',abs(x['mieng'][0])<2 and .45<x['mieng'][1]<.75,x['mieng'])
-        if x['keo']:dung(cau+': tay nắm giữa màn hình, nằm trong tấm, không đè lời khen',abs(x['keo'][0])<1 and x['keo'][1]>0 and x['keo'][2]>-2,x['keo'])
+        dung(cau+': có nút ? bên phải lời khen, nằm trong tấm',x['keo'] and x['keo'][0]>60 and x['keo'][1]>0 and x['keo'][2]>=0 and x['keo'][3]>=34,x['keo'])
         dung(cau+': không cuộn, không bị thanh dưới che',x['cuon']==0 and x['ho']>=-1,(x['cuon'],x['ho']))
         g=await V(GIUA,'#go')
         if ok and chuoi%5==0:
@@ -48,8 +48,8 @@ async def lam(b,vai,ten,suc,khai,so,may):
             while time.time()-t0<1.1:await p.touchscreen.tap(*g);await p.wait_for_timeout(90)
             dung(cau+': chạm liên tục vẫn chưa sang câu',await V("S.ans.length")==n+1 and await V("phase")=='done');await p.wait_for_timeout(max(0,int(1600-(time.time()-t0)*1000)))
         elif not ok and x['keo'] and not mo_gt:
-            mo_gt=1;await p.wait_for_timeout(250);a=await V(GIUA,'.nkeo i');await p.mouse.move(*a);await p.mouse.down();await p.mouse.move(a[0],a[1]-50,steps=4);await p.mouse.up();await p.wait_for_timeout(350)
-            y=await V("()=>{const g=$('.gt').getBoundingClientRect(),o=$('#go').getBoundingClientRect(),t=$('.foot').getBoundingClientRect();return[g.height,o.bottom<=innerHeight+1,t.top>=0,matchMedia('(min-width:700px)').matches||g.bottom<=o.top+1]}");dung(cau+': kéo lên thấy giải thích, nút vẫn đủ chỗ',y[0]>30 and all(y[1:]),y)
+            mo_gt=1;await p.wait_for_timeout(250);await cham('.hoi');await p.wait_for_timeout(350)
+            y=await V("()=>{const g=$('.gt').getBoundingClientRect(),o=$('#go').getBoundingClientRect(),t=$('.foot').getBoundingClientRect();return[g.height,o.bottom<=innerHeight+1,t.top>=0,matchMedia('(min-width:700px)').matches||g.bottom<=o.top+1]}");dung(cau+': bấm ? thấy câu chữa, nút vẫn đủ chỗ',y[0]>30 and all(y[1:]),y)
             if CHUP:await p.screenshot(path=f'{ANH}/nd-{vai}-sai.png')
         else:await p.wait_for_timeout(230)
         if n==so-1:await V("S.voi=0;S.ms=N()*14000")   # máy bấm nhanh hơn người, không để bị nhắc làm lại
