@@ -109,7 +109,7 @@ function result(r,g,tu){
  let daChep=false,dangChup=false,boAnh=!SHR||!guiDuocAnh();
  const moShare=(d,xong)=>navigator.share(d).then(()=>{xong&&xong();daGui()}),hongShare=()=>{toast(daChep?"Máy chưa mở được chia sẻ. Đã chép sẵn tin, dán vào Zalo nhé":"Không mở được, hãy dùng nút Lưu ảnh kết quả");if(daChep)daGui()},thoi=e=>e.name==="AbortError"||e.name==="InvalidStateError";
  /* bấm Share (thầy dặn 22/12): máy ảnh nháy, ảnh lấy liền rơi ra, bút ghi ngày xong thì bảng chia sẻ tự mở với ảnh đó, kèm tin có mã để thầy đọc.
-    Trình duyệt chỉ cho mở bảng chia sẻ trong khoảng 5 giây sau cú chạm (Safari trước 2022: 1 giây), nên hiệu ứng gói trong 2,7 giây. Quá giờ, bị chặn, hoặc học sinh đóng bảng chia sẻ: ảnh vẫn nằm đó, dưới ảnh có nút Gửi cho thầy Khánh và Kết bạn với thầy. */
+    Trình duyệt chỉ cho mở bảng chia sẻ trong khoảng 5 giây sau cú chạm (iPhone quá cũ thì ngắn hơn), nên hiệu ứng gói trong 2,7 giây. Quá giờ, bị chặn, hoặc học sinh đóng bảng chia sẻ: ảnh vẫn nằm đó, dưới ảnh có nút Gửi cho thầy Khánh và Kết bạn với thầy. */
  const chupGui=async()=>{if(dangChup)return;dangChup=true;const d=$("#di"),ish=$("#ish"),kb=$("#ikb");d.classList.add("chay");nhayDen();let A;
   try{A=await anhKQ(r,g,r.thi);ish.hidden=false;ish.className="btn zl xanh";ish.innerHTML=ZLOGO+"Gửi cho thầy Khánh";kb.hidden=!MO;if(MO){kb.href=zaloUrl();kb.onclick=quaZalo(0)}
    const gui=tuDong=>{const u=navigator.userActivation;if(tuDong&&u&&!u.isActive)return;moShare(boAnh?{text:tin()}:{files:[A.file],text:tin()},()=>d.close()).catch(e=>{if(thoi(e))return;if(e.name!=="NotAllowedError")boAnh=true;if(!tuDong)hongShare()})};
