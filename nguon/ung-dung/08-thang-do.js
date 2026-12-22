@@ -30,14 +30,14 @@ const THANGDO=(()=>{
   buoc:g=>[...Array(g.lv+1).keys()].map(k=>[cotX(k)+22,CK-10-cotH(k)])},
  IELTS:{nen:["#F8385A","#7C0419"],nut:"#D9112F",chu:"#fff",day:"#8E0620",
   /* một điểm chính xác: kim chỉ đúng điểm đó, cung tô tới đó, đoạn cuối sáng vàng. Không còn tia hào quang phía sau. Chữ "IELTS ước tính" và điểm đặt thấp xuống đáy khung cho kín chỗ trống. */
-  ve:g=>{const d=diemIELTS(g),R=IR(),y=IC(),w=R>100?30:24,nho=CK<330;let o=`<path d="${cung(0,9,R)}" fill="none" stroke="#4A0210" stroke-opacity=".45" stroke-width="${w+12}" stroke-linecap="round"/>`,m=0;
+  ve:g=>{const d=diemIELTS(g),C=g.lv===5,/* 7.0+: tô kín tới 7, cả đoạn 7 đến 9 sáng vàng */R=IR(),y=IC(),w=R>100?30:24,nho=CK<330;let o=`<path d="${cung(0,9,R)}" fill="none" stroke="#4A0210" stroke-opacity=".45" stroke-width="${w+12}" stroke-linecap="round"/>`,m=0;
    IS.forEach(([p,q],k)=>{const e=p<4?.095:.028;o+=`<path class="gc0" stroke-width="${w}" d="${cung(p+(p<4?.095:.0275),q-(p<4?.095:.0275),R)}"/>`;
-    if(q<d-.01){m=k+1;o+=`<path class="gc1" data-b="${k}" stroke-width="${w}" d="${cung(p+e,q-e,R)}" style="stroke:rgb(255,${Math.round(168+k*7)},${Math.round(178+k*6)})"/>`}
-    else if(p<d-.01)o+=`<path class="gc2 cu" stroke-width="${w+7}" style="--i:0" d="${cung(p+(p<4?.06:.012),Math.min(q,d)-(p<4?.06:.012),R)}"/>`});
+    if(q<d-.01||C&&q<=d){m=k+1;o+=`<path class="gc1" data-b="${k}" stroke-width="${w}" d="${cung(p+e,q-e,R)}" style="stroke:rgb(255,${Math.round(168+k*7)},${Math.round(178+k*6)})"/>`}
+    else if(p<d-.01||C)o+=`<path class="gc2 cu" stroke-width="${w+7}" style="--i:0" d="${cung(p+(p<4?.06:.012),(C?q:Math.min(q,d))-(p<4?.06:.012),R)}"/>`});
    o+=`<path d="${cung(.08,8.92,R+w/2-5)}" fill="none" stroke="#fff" stroke-opacity=".28" stroke-width="4" stroke-linecap="round"/>`;
    for(let k=0;k<=9;k+=k<4?1:.5){const n=k%1===0,p=go(k,R-w/2-(R>100?17:14)),tr=Math.abs(k-d)<.01;o+=chu(p[0].toFixed(1),(p[1]+(n?5.5:4)).toFixed(1),n?k:k.toFixed(1),(n?(R>100?17:14):(R>100?11.5:9.5))*(tr?1.25:1),`text-anchor="middle" fill="${tr?"#FFE27A":"#fff"}" ${n||tr?"":'opacity=".9"'}`)}
    const L=R-(R>100?56:44);o+=`<g class="kim" data-l="${L}" data-y="${y}"><path d="M${160-7} ${y}L160 ${y-L}L${160+7} ${y}z" fill="#4A0210" opacity=".35" transform="translate(3,5)"/><path d="M153 ${y}L160 ${y-L}L167 ${y}z" fill="url(#vang)"/></g>`;
-   const v=d.toFixed(1),z=nho?58:86*IV(),day=CK-8-z*.27,vy=Math.max(y+R*.5+(nho?30:44*IV())+z,day),ny=vy-z*.86-(nho?7:12);
+   const v=ielts(g),z=nho?58:86*IV(),day=CK-8-z*.27,vy=Math.max(y+R*.5+(nho?30:44*IV())+z,day),ny=vy-z*.86-(nho?7:12);
    return o+`<g class="gia">${chu(160,ny.toFixed(1),"IELTS ước tính",nho?14:18,'text-anchor="middle" fill="#fff" font-weight="700"')}${so3(160,+vy.toFixed(1),v,z,"#FFD23F","middle","#FFF7D6","#A8480C")}${lap([[84,vy-z*.6,11],[238,vy-z*.75,9],[66,vy-z*.05,7],[256,vy-z*.1,10]])}</g>`},
   tren:()=>{const y=IC();return`<circle cx="160" cy="${y+3}" r="17" fill="#4A0210" opacity=".4"/><circle cx="160" cy="${y}" r="16" fill="url(#vang)"/><circle cx="160" cy="${y}" r="7" fill="#B00C2A"/>`},
   goc:g=>IF(diemIELTS(g))*240-120,
@@ -75,7 +75,7 @@ function tachLop(hopt,v,k,g){const nv=hopt.querySelector(".nv"),o=oThang(hopt),t
   theo=(e,d,lop,ruot,css)=>{const b=e.getBBox();them(veMieng(hopt,lop,b.x-d,b.y-d,b.width+2*d,b.height+2*d,ruot||e.outerHTML,css))};
  if(k==="CEFR"){const h=cotCao(g.lv),t=hopt.querySelector(".nac");t.insertAdjacentHTML("beforebegin",`<i class="lop quang" style="left:${px1(o.ox+(10+g.lv*51)*o.s)};top:${px1(o.oy+(CK-10-h)*o.s)};width:${px1(44*o.s)};height:${px1(h*o.s)};--lc:${LC[g.lv]};border-radius:${px1(11*o.s)}"></i>`)}
  v.querySelectorAll(".gc2").forEach(e=>theo(e,+e.getAttribute("stroke-width")/2+2,"tvang",`<path d="${e.getAttribute("d")}" fill="none" stroke="#FFF8D8" stroke-width="${e.getAttribute("stroke-width")}"/>`));
- v.querySelectorAll(".khoang").forEach(e=>{const q=n=>e.getAttribute(n);theo(e,7,"tho",`<rect x="${q("x")}" y="${q("y")}" width="${q("width")}" height="${q("height")}" rx="9" fill="none" stroke="#fff" stroke-width="9"/>`)});
+ v.querySelectorAll(".khoang").forEach(e=>{const q=n=>e.getAttribute(n);const khung=n=>`<rect x="${q("x")}" y="${q("y")}" width="${q("width")}" height="${q("height")}" rx="9" fill="none" stroke="#fff" stroke-width="${n}"/>`;/* khung và quầng sáng nằm TRƯỚC các tầng màu */theo(e,5,"khoangl",khung(5));theo(e,7,"tho",khung(9));});
  const sao=v.querySelector(".dich .dang1");if(sao)theo(sao,4,"saol",sao.innerHTML);
  theo(v.querySelector(".so3"),9,"so3l");v.querySelectorAll(".lap").forEach(e=>theo(e,1,"lapl",`<path d="${e.getAttribute("d")}" fill="#fff"/>`,e.getAttribute("style")))}
 

@@ -3,7 +3,7 @@ const $=s=>document.querySelector(s), esc=s=>String(s).replace(/[&<>"]/g,c=>({"&
 const store={get(k,d){try{const v=JSON.parse(localStorage.getItem(k));return v==null?d:v}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}},del(k){try{localStorage.removeItem(k)}catch(e){}}};
 const key=n=>n.trim().toLowerCase().replace(/\s+/g," ");
 const dstr=ms=>{const d=new Date(ms),p=x=>String(x).padStart(2,"0");return p(d.getDate())+"/"+p(d.getMonth()+1)+"/"+d.getFullYear()};
-function toast(t){const e=$("#toast");e.textContent=t;e.classList.add("on");clearTimeout(toast.t);toast.t=setTimeout(()=>e.classList.remove("on"),2600)}
+function toast(t){const e=$("#toast");(document.querySelector("dialog[open]")||document.body).append(e);/* cửa sổ đang mở nằm trên mọi thứ, lời báo phải nằm trong nó mới thấy */e.textContent=t;e.classList.add("on");clearTimeout(toast.t);toast.t=setTimeout(()=>e.classList.remove("on"),2600)}
 /* mở cửa sổ: không để viền chọn sẵn trên nút đầu tiên; đóng bằng dấu X hoặc chạm ra ngoài */
 function moHop(d){d.showModal();const h=d.querySelector("h2");if(h){h.tabIndex=-1;h.focus({preventScroll:true})}}
 document.addEventListener("click",e=>{const d=e.target.closest("dialog");if(d&&(e.target.closest(".dx")||e.target===d&&d.querySelector(".dx")&&e.detail))d.close()});

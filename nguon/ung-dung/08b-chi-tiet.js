@@ -26,8 +26,8 @@ function cauCT(i,c,TE){const q=BANK[i],k=q[4],ok=LADUNG(c),en=t=>`<span lang="en
  return`<li class="${ok?"d":"s"}"><i>${ok?"✓":"✗"}</i><div><p>${h}</p>${chon}${them?`<p class="ng">${esc(them)}</p>`:""}</div></li>`}
 function moChiTiet(ct,r,g,TEN,tg){const d=$("#dct"),TE=esc(TEN),D=THANGDO[r.thi],CC=r.thi==="CEFR"?"":r.thi+" ",yeu=yeuNhat(g);let dau="",than="";
  const dinhDau=(e,t,chip)=>`<span class="e">${e}</span><h2>${t}</h2>${chip?`<p>${chip}</p>`:""}`;
- if(ct==="bac"){const k=g.lv,L=["l","r","n","w"];dau=dinhDau("🌟",`${TE} ở bậc ${LV[k]}`);
-  than=`<ul class="ctk">${L.map(s=>dongCT(s,LAMDUOC[k][s])).join("")}</ul><p class="ctn">Nói và Viết là mức thường gặp ở bậc ${LV[k]}, bài test chưa đo.</p>${k<5?`<h3>Lên ${LV[k+1]}, ${TE} sẽ làm được</h3><ul class="ctk">${L.map(s=>dongCT(s,LAMDUOC[k+1][s])).join("")}</ul>`:""}`}
+ if(ct==="bac"){const k=g.lv,L=["l","r","n","w"];dau=dinhDau("🌟",`Bậc ${LV[k]} làm được gì?`);/* Nói, Viết bài test không đo, nên tiêu đề tả cái bậc, không khẳng định về học sinh */
+  than=`<ul class="ctk">${L.map(s=>dongCT(s,LAMDUOC[k][s])).join("")}</ul>${k<5?`<h3>Lên ${LV[k+1]}, ${TE} sẽ làm được</h3><ul class="ctk">${L.map(s=>dongCT(s,LAMDUOC[k+1][s])).join("")}</ul>`:""}`}
  else if(ct.startsWith("cd:")){const ten=ct.slice(3),A=r.ans.filter(a=>tenCD(BANK[a[0]])===ten),dg=A.filter(a=>LADUNG(a[1])).length,s=BANK[A[0][0]][0],loi=dg<A.length;dau=dinhDau(emo(ten,s),esc(ten),`${TE} đúng ${dg}/${A.length} câu`);
   const meo=s==="g"&&TIP[BANK[A[0][0]][3]];than=`<ul class="ctc">${A.map(a=>cauCT(a[0],a[1],TE)).join("")}</ul>${meo?`<div class="meo">💡 ${esc(meo)}</div>`:""}${loi?`<h3>${TE} ôn thế này</h3><ol class="ctb">${(r.thi==="IELTS"&&CACHON_IELTS[s]||CACHON[s]).map(x=>`<li>${esc(x)}</li>`).join("")}</ol>`:""}`}
  else{const N=nacCuaEm(r,g),x=ct==="nac:C1"?{v:6,ten:GIOI[1],gio:0,ch:GIOI}:N[+ct.slice(4)];if(!x)return;const ie=r.thi==="IELTS",vt=x.v===3.67?3.5:x.v===4.67?4.5:x.v,C={...CANHOC[vt],...(ie?CANHOC_IELTS[vt]:{})},T=ie?TENIELTS:TENKN,MN=ie?MOINGAY_IELTS:MOINGAY,de=DETHI[r.thi][x.v<=3?0:1],on=tg.w.filter(t=>r.ans.some(a=>tenCD(BANK[a[0]])===t&&BANK[a[0]][1]<=Math.ceil(x.v)));

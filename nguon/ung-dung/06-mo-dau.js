@@ -11,7 +11,13 @@ document.querySelectorAll(".hu").forEach((b,_,L)=>{const v=()=>L.forEach(x=>x.se
 press($("#st"),enterName);const named=()=>$("#st").disabled=!$("#nm").value.trim();["input","change","keyup","blur"].forEach(e=>$("#nm").addEventListener(e,named));addEventListener("pageshow",named);named();
 /* chọn mức, rồi chọn số câu: ô vừa chạm sáng lên một nhịp rồi mới sang màn sau */
 const chon=(b,fn)=>{if(chon.ban)return;chon.ban=true;keu("muc");b.classList.add("on");b.setAttribute("aria-checked","true");setTimeout(()=>{chon.ban=false;b.classList.remove("on");b.setAttribute("aria-checked","false");fn()},CALM?0:260)};
-[["Mới bắt đầu",1],["Biết cơ bản",2],["Giao tiếp được",3],["Khá tốt",4]].forEach(([t,v])=>{const b=document.createElement("button");b.className="op";b.innerHTML=`<span class="lvb" aria-hidden="true">${[1,2,3,4].map(x=>`<i class="${x<=v?"o":""}" style="height:${x*6}px"></i>`).join("")}</span><span>${t}</span>`;b.onclick=()=>chon(b,()=>{S.start=v;show("dai")});$("#pk").append(b)});
+/* chạm một mức: ô sáng lên, bảng hiện bong bóng tả mức đó, rồi nút giữ mới hiện ra. Bấm mức khác thì bong bóng đổi theo. */
+let MUC=1;
+function chonMuc(b,v){const w=$("#pick .bw"),go=$("#mucgo");MUC=v;keu("muc");document.querySelectorAll("#pk .op").forEach(x=>x.setAttribute("aria-checked",x===b));
+ mood(w,["hi","listen","yay","win"][v-1],"one");w.classList.add("noib");w.querySelector(".pap").innerHTML=`<div class="bong2" role="status">${MOTA[v-1].map(([e,t])=>`<p><span>${e}</span>${t}</p>`).join("")}</div>`;
+ go.hidden=false}
+[["Mới bắt đầu",1],["Biết cơ bản",2],["Giao tiếp được",3],["Khá tốt",4]].forEach(([t,v])=>{const b=document.createElement("button");b.className="op";b.innerHTML=`<span class="lvb" aria-hidden="true">${[1,2,3,4].map(x=>`<i class="${x<=v?"o":""}" style="height:${x*6}px"></i>`).join("")}</span><span>${t}</span>`;b.onclick=()=>chonMuc(b,v);$("#pk").append(b)});
+giuNut($("#mucgo"),()=>{S.start=MUC;keu("canh");show("dai")});
 document.querySelectorAll(".len button").forEach(b=>b.onclick=()=>chon(b,()=>{S.total=+b.dataset.n;leave("dai",begin)}));
 
 /* ---------- màn chào: chữ ký, bàn tay mời chạm, bảng ngủ rồi tỉnh dậy nháy mắt, hỏi tên ----------

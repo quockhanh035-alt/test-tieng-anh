@@ -12,7 +12,7 @@ def dung(ten,ok,them=''):
 GIUA="s=>{const r=document.querySelector(s).getBoundingClientRect();return[r.left+r.width/2,r.top+r.height/2]}"
 async def lam(b,vai,ten,suc,khai,so,may):
     w,h=MAY[may];er=[];p=await mo(b,w,h,loi=er);V=p.evaluate;rd=random.Random(ten+str(so));cham=lambda s:p.tap(s,timeout=4000)
-    await cham('#nm');await p.keyboard.type(ten);await cham('#st');await cham(f'#pk .op:nth-child({khai})');await cham(f'.len button:nth-child({2 if so==40 else 1})');await p.wait_for_timeout(3900)
+    await cham('#nm');await p.keyboard.type(ten);await cham('#st');await cham(f'#pk .op:nth-child({khai})');await p.evaluate("$('#mucgo').click()");await cham(f'.len button:nth-child({2 if so==40 else 1})');await p.wait_for_timeout(3900)
     L=[await V("mucKho(S.ans,S.start,N())")];D=[];chuoi=sai=moc=mo_gt=0;kq='';LEN=.3 if so==40 else .5
     for n in range(so):
         await p.wait_for_timeout(300);q=await V("BANK[cur.i]");k=q[4];ok=rd.random()<await V("t=>pOK(t,diff(BANK[cur.i]),GUESS[BANK[cur.i][4]])",suc);D.append(q[1]+q[2])
