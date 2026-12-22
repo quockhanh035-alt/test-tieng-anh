@@ -68,7 +68,7 @@ function result(r,g,tu){
  <section class="card cho">${skillRows(g)}</section>
  <div class="st"><div class="cho">Đúng<b>0</b></div><div class="cho">Combo<b>x0</b></div><div class="cho">Thời gian<b>0:00</b></div></div>
  ${noL?`<p class="note cho">${TE} chưa làm phần nghe.</p>`:""}</div>
- <div class="chan cho"><div class="g1">${SHR||!MO?`<button class="btn zl xanh" id="zs1">${ZLOGO}Share cho thầy Khánh</button>`:`<a class="btn zl xanh" id="zl1" href="${esc(zaloUrl())}" target="_blank" rel="noopener">${ZLOGO}Share cho thầy Khánh</a>`}<button class="btn sec" id="im1" aria-label="Lưu ảnh kết quả">📸</button></div><button class="btn wide vangn giu" id="t2" style="${motDong("Xem báo cáo của "+TEN)}"><i></i><span>Xem báo cáo của ${TE}</span></button></div></section>
+ <div class="chan cho"><div class="g1">${SHR||!MO?`<button class="btn zl xanh" id="zs1">${ZLOGO}Share cho thầy Khánh</button>`:`<a class="btn zl xanh" id="zl1" href="${esc(zaloUrl())}" target="_blank" rel="noopener">${ZLOGO}Share cho thầy Khánh</a>`}</div><button class="btn wide vangn giu" id="t2" style="${motDong("Xem báo cáo của "+TEN)}"><i></i><span>Xem báo cáo của ${TE}</span></button></div></section>
  <section class="trg" id="r2" hidden><div class="top">${VE}<h1 class="an">Thang đo trình độ</h1></div>
  <div class="khung"></div>
  <div class="loc" role="radiogroup" aria-label="Chọn chứng chỉ">${Object.keys(THANGDO).map(k=>`<button type="button" role="radio" data-k="${k}" style="--nut:${THANGDO[k].nut};--chu:${THANGDO[k].chu}">${k}</button>`).join("")}</div>
@@ -107,7 +107,7 @@ function result(r,g,tu){
  /* bảng chia sẻ mở với tin đã soạn sẵn; chép tin chỉ là đường lùi khi máy không có bảng chia sẻ */
  const chiaSe=m=>()=>{giu(m);if(!SHR){copy(tin(),"Đã chép kết quả, mở Zalo rồi dán gửi thầy").then(daGui);return}const c=copyOld(tin());navigator.share({text:tin()}).then(daGui).catch(e=>{if(e.name==="AbortError"||e.name==="InvalidStateError")return;toast(c?"Máy chưa mở được chia sẻ. Đã chép sẵn tin, dán vào Zalo nhé":"Không mở được, hãy dùng nút Lưu ảnh kết quả");if(c)daGui()})};
  if($("#zs"))$("#zs").onclick=chiaSe(4);if($("#zs1"))$("#zs1").onclick=chiaSe(1);
- $("#im").onclick=$("#im1").onclick=()=>{keu("chup");rung(20);const f=$("#flash");f.classList.remove("go");void f.offsetWidth;f.classList.add("go");picture(r,g,r.thi)};giuNut($("#again"),()=>{try{sessionStorage.removeItem("kb_res")}catch(_){}location.reload()})}
+ $("#im").onclick=()=>{keu("chup");rung(20);const f=$("#flash");f.classList.remove("go");void f.offsetWidth;f.classList.add("go");picture(r,g,r.thi)};giuNut($("#again"),()=>{try{sessionStorage.removeItem("kb_res")}catch(_){}location.reload()})}
 const zaloUrl=()=>/^https:/.test(ZALO)?ZALO:"https://zalo.me/"+ZALO.replace(/\D/g,"");
 function copyOld(t){let ok=false;const a=document.createElement("textarea");a.value=t;a.readOnly=true;a.style.cssText="position:fixed;top:0;left:0;opacity:0;font-size:16px";document.body.append(a);a.select();a.setSelectionRange(0,t.length);try{ok=document.execCommand("copy")}catch(_){}a.remove();return ok}
 /* chép ngay trong cú chạm, không chờ, để trình duyệt vẫn cho mở Zalo */
