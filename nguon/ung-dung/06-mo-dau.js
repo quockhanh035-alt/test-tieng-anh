@@ -31,6 +31,7 @@ const nghi=ms=>new Promise(r=>setTimeout(r,ms));
 /* nháy mắt kèm tiếng "tinh" */
 function nhayMat(w){mood(w,"nhay","up");keu("nhay");const r=w.querySelector(".face").getBoundingClientRect();emit(r.left+r.width*.74,r.top+r.height*.4,9,{a0:3.6,a1:6.6,v:95,T:620,c:PAL[1],s:11,star:true});setTimeout(()=>{if(w.isConnected)mood(w,"hi","one")},620)}
 (async()=>{const m=$("#start"),w=m.querySelector(".bw"),pha=p=>{m.classList.remove("ky","ngu","day");if(p)m.classList.add(p)},hoi=()=>{pha();mood(w,"hi","one")};
+ if(TRONGAPP)await xinRa();   // mở trong Zalo, Messenger thì xin sang Safari, Chrome trước
  let cu=false;try{cu=sessionStorage.getItem("kb_vao")==="1";sessionStorage.setItem("kb_vao","1")}catch(e){}
  if(cu||location.hash||!$("#resume").hidden||!$("#xemkq").hidden){hoi();return}   // có bài để quay lại thì bỏ màn chào, thấy nút ngay
  w.insertAdjacentHTML("beforeend",'<div class="zz" aria-hidden="true"><i>z</i><i>z</i><i>z</i></div>');
