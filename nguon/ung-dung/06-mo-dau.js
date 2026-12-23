@@ -1,7 +1,11 @@
 /* ---------- mở đầu ---------- */
 let S=null, cur=null, t0=0;
 const saved=store.get("kb_cur",null);
-if(saved&&Array.isArray(saved.ans)&&saved.ans.length&&saved.ans.every(x=>BANK[x[0]])&&Date.now()-saved.at<864e5){const b=$("#resume");b.hidden=false;b.textContent=`Làm tiếp bài của ${saved.name} (câu ${saved.ans.length+1}/${saved.total||TOTAL})`;b.onclick=()=>{S=saved;keu("bam");if(S.cur&&S.cur.v!==3)S.cur=null;try{if(S.ans.length>=N()){t0=Date.now();finish()}else leave("start",begin)}catch(e){store.del("kb_cur");location.reload()}}}
+if(saved&&Array.isArray(saved.ans)&&saved.ans.length&&saved.ans.every(x=>BANK[x[0]])&&Date.now()-saved.at<864e5){const b=$("#resume");b.hidden=false;b.textContent=`Làm tiếp bài của ${tenGoi(String(saved.name))} (câu ${saved.ans.length+1}/${saved.total||TOTAL})`;b.onclick=()=>{S=saved;keu("bam");if(S.cur&&S.cur.v!==3)S.cur=null;try{if(S.ans.length>=N()){t0=Date.now();finish()}else leave("start",begin)}catch(e){store.del("kb_cur");location.reload()}}}
+/* kết quả bài vừa xong nằm lại trong máy 7 ngày (22/12): lỡ thoát trình duyệt của Messenger, Zalo thì mở lại link là xem được. Trước đó làm xong mà chưa bấm Share rồi thoát là mất. */
+const daXong=store.get("kb_kq",null);
+if(daXong&&daXong.r&&Array.isArray(daXong.r.ans)&&daXong.r.ans.length&&daXong.r.ans.every(x=>BANK[x[0]])&&Date.now()-daXong.at<6048e5){const b=$("#xemkq");b.hidden=false;b.textContent=`Xem lại kết quả của ${tenGoi(String(daXong.r.name))}`;b.onclick=()=>{keu("bam");try{result(daXong.r,grade(daXong.r.ans),daXong.tu)}catch(e){store.del("kb_kq");location.reload()}}}
+else store.del("kb_kq");
 /* ô tên luôn trống khi mở link (thầy dặn 22/12): máy không nhớ tên người làm trước, xóa cả tên bản cũ đã lưu */
 store.del("kb_name");$("#nm").value="";
 $("#nm").onkeydown=e=>{if(e.key==="Enter"&&!e.isComposing){e.preventDefault();enterName()}};
@@ -28,7 +32,7 @@ const nghi=ms=>new Promise(r=>setTimeout(r,ms));
 function nhayMat(w){mood(w,"nhay","up");keu("nhay");const r=w.querySelector(".face").getBoundingClientRect();emit(r.left+r.width*.74,r.top+r.height*.4,9,{a0:3.6,a1:6.6,v:95,T:620,c:PAL[1],s:11,star:true});setTimeout(()=>{if(w.isConnected)mood(w,"hi","one")},620)}
 (async()=>{const m=$("#start"),w=m.querySelector(".bw"),pha=p=>{m.classList.remove("ky","ngu","day");if(p)m.classList.add(p)},hoi=()=>{pha();mood(w,"hi","one")};
  let cu=false;try{cu=sessionStorage.getItem("kb_vao")==="1";sessionStorage.setItem("kb_vao","1")}catch(e){}
- if(cu||location.hash){hoi();return}
+ if(cu||location.hash||!$("#resume").hidden||!$("#xemkq").hidden){hoi();return}   // có bài để quay lại thì bỏ màn chào, thấy nút ngay
  w.insertAdjacentHTML("beforeend",'<div class="zz" aria-hidden="true"><i>z</i><i>z</i><i>z</i></div>');
  const ve=m.querySelector(".ck");
  if(CALM)await nghi(900);else{let qua;const cham=new Promise(r=>qua=r),T=["touchend","click","keydown"];T.forEach(t=>addEventListener(t,qua));

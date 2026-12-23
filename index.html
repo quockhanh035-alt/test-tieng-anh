@@ -132,7 +132,7 @@ button{cursor:pointer;touch-action:manipulation}
 #start.ngu .bd{animation:tho 2.4s ease-in-out infinite;transform-origin:50% 100%}@keyframes tho{50%{transform:scale(1.015,.965)}}
 .zz{display:none}#start.ngu .zz{display:block}.zz i{position:absolute;right:21%;top:34%;font-style:normal;font-weight:800;font-size:22px;line-height:1;color:var(--yel);opacity:0;animation:zz 2.4s ease-out infinite}.zz i:nth-child(2){animation-delay:.5s;font-size:29px}.zz i:nth-child(3){animation-delay:1s;font-size:37px}
 @keyframes zz{0%{opacity:0;transform:none}25%{opacity:1}100%{opacity:0;transform:translate(46px,-62px) rotate(14deg)}}
-#fs{display:grid;gap:14px}
+#fs{display:grid;gap:14px;grid-template-columns:minmax(0,1fr)}#xemkq{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}#rango{display:grid;place-items:center;text-decoration:none}#rango[hidden]{display:none}
 #st{font-size:21px;min-height:62px;position:relative;background:var(--yel);color:var(--ink);box-shadow:0 6px 0 var(--wood-d)}
 #st:active{box-shadow:0 1px 0 var(--wood-d);transform:translateY(5px)}#st:disabled{background:var(--aqua-d);color:#1d4f53;box-shadow:0 6px 0 #4a9a9e;transform:none}
 #st:not(:disabled):after{content:"";position:absolute;inset:0 0 -6px;border-radius:inherit;pointer-events:none;animation:ring 1.6s ease-out infinite}#st:active:after{bottom:-1px}
@@ -406,7 +406,7 @@ html.sq .opts{grid-template-columns:1fr 1fr;gap:8px}html.sq .opts .op:not(.pic){
 .bd.side .face{top:9px;left:14px;margin-left:0;transform:scale(.84);transform-origin:0 50%}@media(max-width:425px){.bd.side .face{left:8px;transform:scale(.7)}}
 @media(max-width:400px){.hear{gap:12px}.hear .spk{width:62px;height:62px}.bd.side .face{left:4px;transform:scale(.6)}.in.dic .hear{gap:8px}}
 html.hs .bd .face{top:11px}html.hs .in{inset:66px 20px 13px}html:not(.lb) .pap.nf .in:not(.dic){inset:15px 20px}html.lb #quiz.intro .pap.nf .in{inset:58px 20px 15px}html:not(.lb) .bd.nf .face{display:none}html.hs .in.dic{inset:13px 20px 13px}html.hs .hear .spk{width:62px;height:62px}html.hs .in.dic .spk{width:42px;height:42px}html.hs .bd.side .face{left:0;transform:scale(.5)}html.hs .in.dic .hear{height:50px}html.hs .op{font-size:16px}
-html.sm #start{padding-bottom:10px}html.sm #fs{gap:12px}html.sm #nm{min-height:46px;padding:8px 16px}html.sm .len b{font-size:46px}html.sm .len button{padding:14px 8px 12px}html.sm #st{min-height:54px}html.sm #resume{min-height:46px;padding:8px}
+html.sm #start{padding-bottom:10px}html.sm #fs{gap:10px}html.sm #nm{min-height:46px;padding:8px 16px}html.sm .len b{font-size:46px}html.sm .len button{padding:14px 8px 12px}html.sm #st{min-height:54px}html.sm :is(#resume,#xemkq,#rango){min-height:46px;padding:8px}
 /* vào bài: bảng đứng yên, thanh trên và thanh dưới trượt vào sau */
 #quiz>.col .top,#quiz .ti,.foot,#work{transition:transform .45s cubic-bezier(.2,.9,.3,1),opacity .3s}
 #quiz.intro>.col .top{transform:translateY(-70px);opacity:0}#quiz.intro .ti{opacity:0}#quiz.intro .foot{transform:translateY(130%);opacity:0;visibility:hidden}#quiz.intro #work{opacity:0}
@@ -570,6 +570,8 @@ setTimeout(function(){if(!window.__ok)oops("Mạng đang chậm, trang chưa t�
     <input type="text" id="nm" maxlength="40" autocomplete="off" enterkeyhint="go" placeholder="Ghi tên của bạn" aria-label="Tên của bạn">
     <button class="btn wide" type="button" id="st" disabled>Tiếp tục</button>
     <button class="btn sec wide" type="button" id="resume" hidden></button>
+    <button class="btn sec wide" type="button" id="xemkq" hidden></button>
+    <a class="btn sec wide" id="rango" hidden></a>
   </div>
 </main>
 
@@ -1249,6 +1251,8 @@ const AUDIO={"check": "SUQzBAAAAAAAI1RTU0UAAAAPAAADTGF2ZjYwLjE2LjEwMAAAAAAAAAAAA
 const $=s=>document.querySelector(s), esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 const store={get(k,d){try{const v=JSON.parse(localStorage.getItem(k));return v==null?d:v}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}},del(k){try{localStorage.removeItem(k)}catch(e){}}};
 const key=n=>n.trim().toLowerCase().replace(/\s+/g," ");
+/* tên gọi ngắn để dùng khắp trang kết quả và hai nút quay lại bài ở trang đầu: tên dài thì lấy hai chữ cuối (Nguyễn Thị Lan Anh thành Lan Anh), viết hoa chữ đầu */
+const tenGoi=n=>{const w=n.trim().split(/\s+/).map(x=>x.charAt(0).toLocaleUpperCase("vi")+x.slice(1));let t=w.join(" ");if([...t].length>12)t=w.slice(-2).join(" ");if([...t].length>12)t=w[w.length-1];return[...t].length>13?[...t].slice(0,12).join("")+"…":t};
 const dstr=ms=>{const d=new Date(ms),p=x=>String(x).padStart(2,"0");return p(d.getDate())+"/"+p(d.getMonth()+1)+"/"+d.getFullYear()};
 function toast(t){const e=$("#toast");(document.querySelector("dialog[open]")||document.body).append(e);/* cửa sổ đang mở nằm trên mọi thứ, lời báo phải nằm trong nó mới thấy */e.textContent=t;e.classList.add("on");clearTimeout(toast.t);toast.t=setTimeout(()=>e.classList.remove("on"),2600)}
 /* mở cửa sổ: không để viền chọn sẵn trên nút đầu tiên; đóng bằng dấu X hoặc chạm ra ngoài */
@@ -1543,7 +1547,11 @@ function bigText(t,c){if(CALM)return;const b=$("#big");b.textContent=t;b.dataset
 /* ---------- mở đầu ---------- */
 let S=null, cur=null, t0=0;
 const saved=store.get("kb_cur",null);
-if(saved&&Array.isArray(saved.ans)&&saved.ans.length&&saved.ans.every(x=>BANK[x[0]])&&Date.now()-saved.at<864e5){const b=$("#resume");b.hidden=false;b.textContent=`Làm tiếp bài của ${saved.name} (câu ${saved.ans.length+1}/${saved.total||TOTAL})`;b.onclick=()=>{S=saved;keu("bam");if(S.cur&&S.cur.v!==3)S.cur=null;try{if(S.ans.length>=N()){t0=Date.now();finish()}else leave("start",begin)}catch(e){store.del("kb_cur");location.reload()}}}
+if(saved&&Array.isArray(saved.ans)&&saved.ans.length&&saved.ans.every(x=>BANK[x[0]])&&Date.now()-saved.at<864e5){const b=$("#resume");b.hidden=false;b.textContent=`Làm tiếp bài của ${tenGoi(String(saved.name))} (câu ${saved.ans.length+1}/${saved.total||TOTAL})`;b.onclick=()=>{S=saved;keu("bam");if(S.cur&&S.cur.v!==3)S.cur=null;try{if(S.ans.length>=N()){t0=Date.now();finish()}else leave("start",begin)}catch(e){store.del("kb_cur");location.reload()}}}
+/* kết quả bài vừa xong nằm lại trong máy 7 ngày (22/12): lỡ thoát trình duyệt của Messenger, Zalo thì mở lại link là xem được. Trước đó làm xong mà chưa bấm Share rồi thoát là mất. */
+const daXong=store.get("kb_kq",null);
+if(daXong&&daXong.r&&Array.isArray(daXong.r.ans)&&daXong.r.ans.length&&daXong.r.ans.every(x=>BANK[x[0]])&&Date.now()-daXong.at<6048e5){const b=$("#xemkq");b.hidden=false;b.textContent=`Xem lại kết quả của ${tenGoi(String(daXong.r.name))}`;b.onclick=()=>{keu("bam");try{result(daXong.r,grade(daXong.r.ans),daXong.tu)}catch(e){store.del("kb_kq");location.reload()}}}
+else store.del("kb_kq");
 /* ô tên luôn trống khi mở link (thầy dặn 22/12): máy không nhớ tên người làm trước, xóa cả tên bản cũ đã lưu */
 store.del("kb_name");$("#nm").value="";
 $("#nm").onkeydown=e=>{if(e.key==="Enter"&&!e.isComposing){e.preventDefault();enterName()}};
@@ -1570,7 +1578,7 @@ const nghi=ms=>new Promise(r=>setTimeout(r,ms));
 function nhayMat(w){mood(w,"nhay","up");keu("nhay");const r=w.querySelector(".face").getBoundingClientRect();emit(r.left+r.width*.74,r.top+r.height*.4,9,{a0:3.6,a1:6.6,v:95,T:620,c:PAL[1],s:11,star:true});setTimeout(()=>{if(w.isConnected)mood(w,"hi","one")},620)}
 (async()=>{const m=$("#start"),w=m.querySelector(".bw"),pha=p=>{m.classList.remove("ky","ngu","day");if(p)m.classList.add(p)},hoi=()=>{pha();mood(w,"hi","one")};
  let cu=false;try{cu=sessionStorage.getItem("kb_vao")==="1";sessionStorage.setItem("kb_vao","1")}catch(e){}
- if(cu||location.hash){hoi();return}
+ if(cu||location.hash||!$("#resume").hidden||!$("#xemkq").hidden){hoi();return}   // có bài để quay lại thì bỏ màn chào, thấy nút ngay
  w.insertAdjacentHTML("beforeend",'<div class="zz" aria-hidden="true"><i>z</i><i>z</i><i>z</i></div>');
  const ve=m.querySelector(".ck");
  if(CALM)await nghi(900);else{let qua;const cham=new Promise(r=>qua=r),T=["touchend","click","keydown"];T.forEach(t=>addEventListener(t,qua));
@@ -1821,17 +1829,15 @@ const posText=(t,lv)=>{if(lv===0)return"";const f=t-CUT-lv;return lv===5?"":f<.3
 const fullLv=g=>{const p=posText(g.t,g.lv);return p?`${LV[g.lv]}, ${p}`:g.lv===5?"C1 trở lên":"A0"};
 function finish(){
  const r={name:S.name,date:Date.now(),ms:S.ms,ans:S.ans},g=grade(S.ans),k=key(S.name);
- const sn=store.get("kb_seen",{});sn[k]=[...new Set([...(sn[k]||[]),...S.ans.map(a=>a[0])])];if(sn[k].length>230)sn[k]=sn[k].slice(-150);store.set("kb_seen",sn);store.del("kb_cur");
+ const sn=store.get("kb_seen",{});sn[k]=[...new Set([...(sn[k]||[]),...S.ans.map(a=>a[0])])];if(sn[k].length>230)sn[k]=sn[k].slice(-150);store.set("kb_seen",sn);if(!SAMPLE)store.set("kb_kq",{at:Date.now(),r});store.del("kb_cur");
 
  /* làm cho có: từ 40% câu trở lên vừa sai vừa bấm quá nhanh, hoặc trung bình dưới 3,5 giây một câu mà đúng chưa tới nửa. Làm nhanh mà đúng thì không sao, làm sai mà chậm cũng không sao. */
  const n=S.ans.length,dung=S.ans.filter(a=>LADUNG(a[1])).length;if((S.voi||0)>=n*.4||S.ms/n<3500&&dung<n/2)khoan(r,g);else result(r,g)}
-/* tên gọi ngắn để dùng khắp trang kết quả: tên dài thì lấy hai chữ cuối (Nguyễn Thị Lan Anh thành Lan Anh), viết hoa chữ đầu */
-const tenGoi=n=>{const w=n.trim().split(/\s+/).map(x=>x.charAt(0).toLocaleUpperCase("vi")+x.slice(1));let t=w.join(" ");if([...t].length>12)t=w.slice(-2).join(" ");if([...t].length>12)t=w[w.length-1];return[...t].length>13?[...t].slice(0,12).join("")+"…":t};
 /* chữ trên nút luôn nằm một dòng: tên dài hoặc máy hẹp thì chữ nhỏ lại */
 const motDong=t=>`font-size:min(19px,calc((100vw - 2*var(--pad) - 36px)/${em(t,800).toFixed(1)}));white-space:nowrap`;
 /* mời làm lại cho đàng hoàng. Vẫn để lối xem kết quả, phòng khi đoán nhầm một em làm thật. */
 function khoan(r,g){const TEN=esc(tenGoi(r.name));$("#res").innerHTML=`<section class="trg" id="r0"><h1 class="an">${TEN} làm hơi vội</h1><div class="bw"></div><section class="card"><h2>${TEN} làm hơi vội rồi 🙈</h2><p>Làm lại thật tập trung<br>để thầy chấm đúng nhất nhé!</p><button class="btn wide vangn" id="lai0">Làm lại nghiêm túc 💪</button></section><button class="link" id="van0">Vẫn xem kết quả</button></section>`;
- show("res");const w=$("#r0 .bw");board(w,"gap","one",'<div class="tx"></div>',"54,44");lay(w,words("Khoan đã!"),1.3,800);w.classList.add("nhe");keu("nham");rung([30,60,30]);$("#lai0").onclick=()=>{keu("bam");setTimeout(()=>location.reload(),260)};$("#van0").onclick=()=>result(r,g)}
+ show("res");const w=$("#r0 .bw");board(w,"gap","one",'<div class="tx"></div>',"54,44");lay(w,words("Khoan đã!"),1.3,800);w.classList.add("nhe");keu("nham");rung([30,60,30]);$("#lai0").onclick=()=>{store.del("kb_kq");keu("bam");setTimeout(()=>location.reload(),260)};$("#van0").onclick=()=>result(r,g)}
 /* Bạn làm tốt: chỉ khen chủ điểm làm đúng hết và vừa sức (không quá nửa bậc trên trình độ), để không khen nhầm câu đoán trúng. Ưu tiên ngữ pháp, rồi tới mỗi kỹ năng một ý. Nên ôn lại: chủ điểm vừa sức mà còn sai, dễ trước. */
 const tenCD=q=>q[0]==="v"&&!/^(Cụm|Từ|Kết hợp|Tính từ|Danh từ|Động từ|Tiền tố|Dạng|Cặp)/.test(q[3])?"Từ vựng "+q[3].charAt(0).toLowerCase()+q[3].slice(1):q[3];
 function tags(r,g){const M={},S0={};r.ans.forEach(([i,c])=>{const q=BANK[i],ten=tenCD(q),m=M[ten]||(M[ten]={ten,s:q[0],sai:9,B:0});S0[ten]=q[0];if(LADUNG(c))m.B=Math.max(m.B,diff(q));else m.sai=Math.min(m.sai,diff(q))});
@@ -1875,7 +1881,7 @@ function result(r,g,tu){
  show("res");board($("#r1 .bw"),"win","up",`<div class="cua" style="font-size:min(1em,calc((100vw - 112px)/${em("Trình độ ước tính của "+r.name,600).toFixed(1)}))">Trình độ ước tính của ${esc(r.name)}</div><div class="lvl">${LV[g.lv]}</div>`,"21,18");$("#r1 .bw").classList.add("mua");tachMat($("#r1 .bw"));
  const w4=$("#r4 .bw");board(w4,"hi","one",'<div class="tx"></div>',"44,36");let cau="";const noi=t=>{cau=t;lay(w4,[[[esc(t),undefined,t]]],1.3,700);const x=w4.querySelector(".tx");if(!CALM)x.animate([{opacity:0,transform:"scale(.8)"},{opacity:1,transform:"none"}],{duration:260,easing:"cubic-bezier(.3,1.6,.5,1)"})};noi(`Cảm ơn ${TEN}!`);w4.classList.add("nhe");
  /* nhớ bài để quay lại từ Zalo không mất kết quả. tu: màn mở lại (gửi ở màn đầu thì về màn đầu, đi tiếp được) */
- const giu=(tu=4)=>{try{sessionStorage.setItem("kb_res",JSON.stringify({at:Date.now(),r,tu}))}catch(_){}};
+ const giu=(tu=4)=>{store.set("kb_kq",{at:Date.now(),r,tu});try{sessionStorage.setItem("kb_res",JSON.stringify({at:Date.now(),r,tu}))}catch(_){}};
  /* gửi xong thì hộp quà mở khóa. Chưa gửi mà chạm quà: lần đầu bảng nhắc gửi thầy, lần sau vẫn mở, không giữ học sinh lại. */
  const qua=$("#qua"),nhan=qua.querySelector("b");let gui=!!tu,lan=0;/* lời nhắc dưới hộp quà chỉ hiện sau khi học sinh chạm thử vào hộp lúc còn khóa */nhan.textContent=gui?"Mở quà 🎁":`${TEN} share với thầy Khánh để nhận quà!!!`;nhan.hidden=!gui;if(gui)qua.classList.remove("khoa");
  const daGui=()=>{if(gui)return;gui=true;qua.classList.remove("khoa");nhan.textContent="Mở quà 🎁";nhan.hidden=false;noi(`${TEN} ơi, mở quà nào!`);mood(w4,"win","up");keu("cap",5);rung([20,40,40])};
@@ -2229,6 +2235,14 @@ if(location.hash==="#tieng"){const d=document.createElement("dialog");d.id="kt";
   stopAudio();const me=turn,t=Date.now();try{await PHAT[k]("check",me,()=>{});ghi((k==="the"?"Cách 1":"Cách 2")+": máy báo đang phát ("+(Date.now()-t)+" ms)")}catch(x){ghi((k==="the"?"Cách 1":"Cách 2")+": hỏng, "+x.name+" "+x.message)}};
  ghi("Sẵn sàng");moHop(d)}
 
+/* ---------- mở bằng trình duyệt của máy khi link bị mở trong Zalo, Messenger ----------
+   CHỈ chạy ở bản thử (ONEFILE), chờ thầy thử trên máy thật: các app này có thể chặn, và không có cách thử trên máy tính.
+   Phải là thẻ a để cú chạm của học sinh đi thẳng tới app; tự chuyển bằng mã thì Messenger trên iPhone bỏ qua hoặc treo. */
+const TRONGAPP=/Zalo|FBAN|FBAV|FB_IAB|Messenger|Orca|Instagram|Barcelona|Line\/|TikTok|musical_ly|Bytedance|; wv\)/i.test(navigator.userAgent);
+/* đang có bài dở hoặc kết quả nằm trong app này thì không mời ra ngoài: sang Safari là không thấy nữa */
+if(ONEFILE&&TRONGAPP&&$("#resume").hidden&&$("#xemkq").hidden){const a=$("#rango"),u=location.href.split("#")[0];a.hidden=false;a.textContent=IOS?"Mở bằng Safari ↗":"Mở bằng trình duyệt ↗";
+ a.href=IOS?u.replace(/^http/,"x-safari-http"):"intent://"+u.replace(/^https?:\/\//,"")+"#Intent;scheme="+location.protocol.slice(0,-1)+";action=android.intent.action.VIEW;category=android.intent.category.BROWSABLE;end";
+ a.onclick=()=>{let di=false;const x=()=>{di=true};["pagehide","blur"].forEach(t=>addEventListener(t,x,{once:true}));document.addEventListener("visibilitychange",x,{once:true});setTimeout(()=>{if(!di&&!document.hidden)toast("Bấm ⋯ ở góc màn hình, chọn Mở bằng trình duyệt")},2000)}}
 window.__ok=1;
 })();
 </script>

@@ -35,17 +35,15 @@ const posText=(t,lv)=>{if(lv===0)return"";const f=t-CUT-lv;return lv===5?"":f<.3
 const fullLv=g=>{const p=posText(g.t,g.lv);return p?`${LV[g.lv]}, ${p}`:g.lv===5?"C1 trở lên":"A0"};
 function finish(){
  const r={name:S.name,date:Date.now(),ms:S.ms,ans:S.ans},g=grade(S.ans),k=key(S.name);
- const sn=store.get("kb_seen",{});sn[k]=[...new Set([...(sn[k]||[]),...S.ans.map(a=>a[0])])];if(sn[k].length>230)sn[k]=sn[k].slice(-150);store.set("kb_seen",sn);store.del("kb_cur");
+ const sn=store.get("kb_seen",{});sn[k]=[...new Set([...(sn[k]||[]),...S.ans.map(a=>a[0])])];if(sn[k].length>230)sn[k]=sn[k].slice(-150);store.set("kb_seen",sn);if(!SAMPLE)store.set("kb_kq",{at:Date.now(),r});store.del("kb_cur");
 
  /* làm cho có: từ 40% câu trở lên vừa sai vừa bấm quá nhanh, hoặc trung bình dưới 3,5 giây một câu mà đúng chưa tới nửa. Làm nhanh mà đúng thì không sao, làm sai mà chậm cũng không sao. */
  const n=S.ans.length,dung=S.ans.filter(a=>LADUNG(a[1])).length;if((S.voi||0)>=n*.4||S.ms/n<3500&&dung<n/2)khoan(r,g);else result(r,g)}
-/* tên gọi ngắn để dùng khắp trang kết quả: tên dài thì lấy hai chữ cuối (Nguyễn Thị Lan Anh thành Lan Anh), viết hoa chữ đầu */
-const tenGoi=n=>{const w=n.trim().split(/\s+/).map(x=>x.charAt(0).toLocaleUpperCase("vi")+x.slice(1));let t=w.join(" ");if([...t].length>12)t=w.slice(-2).join(" ");if([...t].length>12)t=w[w.length-1];return[...t].length>13?[...t].slice(0,12).join("")+"…":t};
 /* chữ trên nút luôn nằm một dòng: tên dài hoặc máy hẹp thì chữ nhỏ lại */
 const motDong=t=>`font-size:min(19px,calc((100vw - 2*var(--pad) - 36px)/${em(t,800).toFixed(1)}));white-space:nowrap`;
 /* mời làm lại cho đàng hoàng. Vẫn để lối xem kết quả, phòng khi đoán nhầm một em làm thật. */
 function khoan(r,g){const TEN=esc(tenGoi(r.name));$("#res").innerHTML=`<section class="trg" id="r0"><h1 class="an">${TEN} làm hơi vội</h1><div class="bw"></div><section class="card"><h2>${TEN} làm hơi vội rồi 🙈</h2><p>Làm lại thật tập trung<br>để thầy chấm đúng nhất nhé!</p><button class="btn wide vangn" id="lai0">Làm lại nghiêm túc 💪</button></section><button class="link" id="van0">Vẫn xem kết quả</button></section>`;
- show("res");const w=$("#r0 .bw");board(w,"gap","one",'<div class="tx"></div>',"54,44");lay(w,words("Khoan đã!"),1.3,800);w.classList.add("nhe");keu("nham");rung([30,60,30]);$("#lai0").onclick=()=>{keu("bam");setTimeout(()=>location.reload(),260)};$("#van0").onclick=()=>result(r,g)}
+ show("res");const w=$("#r0 .bw");board(w,"gap","one",'<div class="tx"></div>',"54,44");lay(w,words("Khoan đã!"),1.3,800);w.classList.add("nhe");keu("nham");rung([30,60,30]);$("#lai0").onclick=()=>{store.del("kb_kq");keu("bam");setTimeout(()=>location.reload(),260)};$("#van0").onclick=()=>result(r,g)}
 /* Bạn làm tốt: chỉ khen chủ điểm làm đúng hết và vừa sức (không quá nửa bậc trên trình độ), để không khen nhầm câu đoán trúng. Ưu tiên ngữ pháp, rồi tới mỗi kỹ năng một ý. Nên ôn lại: chủ điểm vừa sức mà còn sai, dễ trước. */
 const tenCD=q=>q[0]==="v"&&!/^(Cụm|Từ|Kết hợp|Tính từ|Danh từ|Động từ|Tiền tố|Dạng|Cặp)/.test(q[3])?"Từ vựng "+q[3].charAt(0).toLowerCase()+q[3].slice(1):q[3];
 function tags(r,g){const M={},S0={};r.ans.forEach(([i,c])=>{const q=BANK[i],ten=tenCD(q),m=M[ten]||(M[ten]={ten,s:q[0],sai:9,B:0});S0[ten]=q[0];if(LADUNG(c))m.B=Math.max(m.B,diff(q));else m.sai=Math.min(m.sai,diff(q))});
@@ -89,7 +87,7 @@ function result(r,g,tu){
  show("res");board($("#r1 .bw"),"win","up",`<div class="cua" style="font-size:min(1em,calc((100vw - 112px)/${em("Trình độ ước tính của "+r.name,600).toFixed(1)}))">Trình độ ước tính của ${esc(r.name)}</div><div class="lvl">${LV[g.lv]}</div>`,"21,18");$("#r1 .bw").classList.add("mua");tachMat($("#r1 .bw"));
  const w4=$("#r4 .bw");board(w4,"hi","one",'<div class="tx"></div>',"44,36");let cau="";const noi=t=>{cau=t;lay(w4,[[[esc(t),undefined,t]]],1.3,700);const x=w4.querySelector(".tx");if(!CALM)x.animate([{opacity:0,transform:"scale(.8)"},{opacity:1,transform:"none"}],{duration:260,easing:"cubic-bezier(.3,1.6,.5,1)"})};noi(`Cảm ơn ${TEN}!`);w4.classList.add("nhe");
  /* nhớ bài để quay lại từ Zalo không mất kết quả. tu: màn mở lại (gửi ở màn đầu thì về màn đầu, đi tiếp được) */
- const giu=(tu=4)=>{try{sessionStorage.setItem("kb_res",JSON.stringify({at:Date.now(),r,tu}))}catch(_){}};
+ const giu=(tu=4)=>{store.set("kb_kq",{at:Date.now(),r,tu});try{sessionStorage.setItem("kb_res",JSON.stringify({at:Date.now(),r,tu}))}catch(_){}};
  /* gửi xong thì hộp quà mở khóa. Chưa gửi mà chạm quà: lần đầu bảng nhắc gửi thầy, lần sau vẫn mở, không giữ học sinh lại. */
  const qua=$("#qua"),nhan=qua.querySelector("b");let gui=!!tu,lan=0;/* lời nhắc dưới hộp quà chỉ hiện sau khi học sinh chạm thử vào hộp lúc còn khóa */nhan.textContent=gui?"Mở quà 🎁":`${TEN} share với thầy Khánh để nhận quà!!!`;nhan.hidden=!gui;if(gui)qua.classList.remove("khoa");
  const daGui=()=>{if(gui)return;gui=true;qua.classList.remove("khoa");nhan.textContent="Mở quà 🎁";nhan.hidden=false;noi(`${TEN} ơi, mở quà nào!`);mood(w4,"win","up");keu("cap",5);rung([20,40,40])};
