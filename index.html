@@ -134,11 +134,10 @@ button{cursor:pointer;touch-action:manipulation}
 @keyframes zz{0%{opacity:0;transform:none}25%{opacity:1}100%{opacity:0;transform:translate(46px,-62px) rotate(14deg)}}
 #fs{display:grid;gap:14px;grid-template-columns:minmax(0,1fr)}#xemkq{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 #st{font-size:21px;min-height:62px;position:relative;background:var(--yel);color:var(--ink);box-shadow:0 6px 0 var(--wood-d)}
-/* màn xin mở Safari, Chrome */
-#xin .ti{height:clamp(8px,6vh,56px)}#mora{display:grid;place-items:center;text-decoration:none;font-size:21px;min-height:62px;background:var(--yel);color:var(--ink);box-shadow:0 6px 0 var(--wood-d);margin-top:14px}#mora:active{box-shadow:0 1px 0 var(--wood-d);transform:translateY(5px)}#chepl{margin-top:16px}
-#olai{display:block;margin:20px auto 0;padding:12px 20px;border:0;background:none;color:var(--ink);font-weight:700;font-size:16px;text-decoration:underline;text-underline-offset:4px}
-#duong{list-style:none;margin:14px 0 0;padding:0;display:grid;gap:10px}#duong[hidden]{display:none}#duong li{display:flex;align-items:center;gap:12px;background:#fff;border-radius:16px;padding:12px 14px;font-weight:700;font-size:18px;box-shadow:0 5px 0 #CFE3E4}#duong b{flex:none;width:32px;height:32px;border-radius:50%;display:grid;place-items:center;background:var(--ink);color:#fff}
-html.sm #mora{min-height:54px;margin-top:12px}html.sm #duong{gap:8px;margin-top:8px}html.sm #duong li{padding:8px 12px;font-size:16px}html.sm #duong b{width:26px;height:26px}html.sm #chepl{margin-top:12px;min-height:46px;padding:8px}html.sm #olai{margin-top:12px;padding:8px}
+/* màn mở Safari, Chrome: trơn, chạm đâu cũng mở (thầy dặn 24/12) */
+#xin{position:fixed;inset:0;z-index:40;background:#fff;color:var(--ink);display:flex;flex-direction:column;text-align:center}#xin[hidden]{display:none}
+#mora{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:22px;padding:24px;color:inherit;text-decoration:none;-webkit-tap-highlight-color:transparent}#xinc{font-size:20px;font-weight:600}#xinn{font-size:19px;font-weight:700;background:var(--ink);color:#fff;border-radius:14px;padding:16px 44px}#mora:active #xinn{opacity:.7}
+.xd{padding:0 24px calc(28px + env(safe-area-inset-bottom));font-size:16px}.xd p{margin:0 0 10px;line-height:1.5;text-wrap:balance}.xd button{border:0;background:none;color:var(--ink);font-weight:600;font-size:16px;padding:12px 14px;text-decoration:underline;text-underline-offset:4px}
 #st:active{box-shadow:0 1px 0 var(--wood-d);transform:translateY(5px)}#st:disabled{background:var(--aqua-d);color:#1d4f53;box-shadow:0 6px 0 #4a9a9e;transform:none}
 #st:not(:disabled):after{content:"";position:absolute;inset:0 0 -6px;border-radius:inherit;pointer-events:none;animation:ring 1.6s ease-out infinite}#st:active:after{bottom:-1px}
 @keyframes ring{0%{box-shadow:0 0 0 0 rgba(255,255,255,.75)}70%,100%{box-shadow:0 0 0 9px rgba(255,255,255,0)}}
@@ -579,13 +578,9 @@ setTimeout(function(){if(!window.__ok)oops("Mạng đang chậm, trang chưa t�
   </div>
 </main>
 
-<main id="xin" class="scr col" hidden><div class="sky" aria-hidden="true"></div>
-  <div class="ti"><h1 class="an">Mở bằng trình duyệt</h1></div>
-  <div class="bw" data-m="hi" data-a="one" data-f="46,36">Mình sang trình duyệt nhé?</div>
-  <ol id="duong" hidden><li><b>1</b><span id="bmenu"></span></li><li><b>2</b><span id="bchon"></span></li></ol>
-  <a class="btn wide" id="mora"></a>
-  <button class="btn sec wide" type="button" id="chepl" hidden>Chép link</button>
-  <button type="button" id="olai"></button>
+<main id="xin" hidden>
+  <a id="mora"><span id="xinc"></span><b id="xinn"></b></a>
+  <div class="xd"><p id="duong" hidden></p><button type="button" id="chepl" hidden>Chép link</button><button type="button" id="olai" hidden></button></div>
 </main>
 
 <main id="pick" class="scr col" hidden><div class="sky" aria-hidden="true"></div>
@@ -1558,25 +1553,24 @@ function tachMat(w){const f=w.querySelector(".face"),m=f&&f.querySelector(".lam"
 const MOC=1450;
 function bigText(t,c){if(CALM)return;const b=$("#big");b.textContent=t;b.dataset.t=t;b.style.setProperty("--bc",c);[b,$("#veil")].forEach(e=>{e.classList.remove("go");void e.offsetWidth;e.classList.add("go")});const v=$("#veil");v.classList.add("chan");clearTimeout(bigText.t);bigText.t=setTimeout(()=>v.classList.remove("chan"),MOC)}
 /* ---------- màn xin mở Safari hoặc Chrome (thầy dặn 23/12) ----------
-   Link bấm trong Zalo, Messenger mở ra trình duyệt riêng của app đó. Màn này hiện TRƯỚC màn chào, xin một cú chạm để chuyển sang trình duyệt của máy.
-   Nút chính phải là thẻ a để cú chạm đi thẳng tới app; tự chuyển bằng mã thì Messenger trên iPhone bỏ qua hoặc treo.
-   App chặn thì sau 1,6 giây màn đổi sang chỉ đường bằng menu của app, có nút Chép link và Thử lại. "Thử lại" trên iPhone đi đường khác: gọi một phím tắt không tồn tại, báo lỗi của nó mở link bằng trình duyệt của máy.
+   Link bấm trong Zalo, Messenger mở ra trình duyệt riêng của app đó. Màn này hiện TRƯỚC màn chào: nền trắng, một câu, một nút, chạm chỗ nào cũng sang trình duyệt của máy (thầy dặn 24/12: tối giản, gần như bắt buộc).
+   Đã thử trên iPhone của thầy: ra được Safari. Nút phải là thẻ a để cú chạm đi thẳng tới app; tự chuyển bằng mã thì Messenger trên iPhone bỏ qua hoặc treo.
+   Không có nút từ chối. Chỉ khi app chặn (2,5 giây sau cú chạm trang vẫn còn đó) mới hiện cách mở bằng menu, Chép link và Làm ở đây, để không ai bị kẹt. Đã có bài ở đây thì luôn có đường xem bài cũ. Lần chạm sau trên iPhone đi đường khác: gọi một phím tắt không tồn tại, báo lỗi của nó mở link bằng trình duyệt của máy.
    Nhận ra app: theo tên, và trên iPhone thì trang nào không khai "Safari/" đều là trình duyệt của app. */
 const TRONGAPP=(()=>{const u=navigator.userAgent;try{if(self!==top)return false}catch(e){return false}
  return!navigator.standalone&&(/Zalo|FBAN|FBAV|FB_IAB|Messenger|Orca|Instagram|Barcelona|Line\/|TikTok|musical_ly|Bytedance|; wv\)/i.test(u)||IOS&&!/Safari\//.test(u))})();
 function xinRa(){return new Promise(xong=>{
  let bo=false;try{bo=sessionStorage.getItem("kb_olai")==="1"||!!sessionStorage.getItem("kb_res")}catch(e){}
  if(!TRONGAPP||bo||location.hash)return xong();
- const u=location.href.split("#")[0],ten=IOS?"Safari":"trình duyệt",w=$("#xin .bw"),a=$("#mora"),coBai=!$("#resume").hidden||!$("#xemkq").hidden;let lan=0;
- const noi=(t,m,tay)=>{board(w,m,tay,'<div class="tx"></div>',w.dataset.f);lay(w,words(t),1.4,600);fit(w)};
+ const u=location.href.split("#")[0],zalo=/Zalo/i.test(navigator.userAgent),ten=IOS?"Safari":"trình duyệt",a=$("#mora"),o=$("#olai"),coBai=!$("#resume").hidden||!$("#xemkq").hidden;
  a.href=IOS?u.replace(/^http/,"x-safari-http"):"intent://"+u.replace(/^https?:\/\//,"")+"#Intent;scheme="+location.protocol.slice(0,-1)+";action=android.intent.action.VIEW;category=android.intent.category.BROWSABLE;end";
- a.textContent=`Mở ${ten}`;$("#olai").textContent=coBai?"Ở lại xem bài cũ":"Không, làm ở đây";
- $("#bmenu").textContent=/Zalo/i.test(navigator.userAgent)?"Bấm ⋯ ở góc trên":"Bấm ⋯ hoặc nút chia sẻ";$("#bchon").textContent=IOS&&!/Zalo/i.test(navigator.userAgent)?"Chọn Mở bằng Safari":"Chọn Mở bằng trình duyệt";
- const chiTay=()=>{if(document.hidden||$("#xin").hidden||!$("#duong").hidden)return;$("#duong").hidden=$("#chepl").hidden=false;a.textContent="Thử lại";if(IOS)a.href="shortcuts://x-callback-url/run-shortcut?name=mo-link-"+Date.now()+"&x-error="+encodeURIComponent(u);noi("App này chặn, bạn làm 2 bước nhé","hi","one")};
- a.onclick=()=>{keu("bam");if(++lan>1)setTimeout(chiTay,300);else setTimeout(chiTay,1600)};
+ $("#xinc").textContent=`Làm bài trên ${ten}`;$("#xinn").textContent=`Mở ${ten}`;o.hidden=!coBai;o.textContent=coBai?"Xem bài cũ":"Làm ở đây";
+ $("#duong").textContent=`Chưa mở được? Bấm ⋯${zalo?"":" hoặc nút chia sẻ"}, chọn Mở bằng ${IOS&&!zalo?"Safari":"trình duyệt"}.`;
+ const chiTay=()=>{if(document.hidden||$("#xin").hidden)return;$("#duong").hidden=$("#chepl").hidden=o.hidden=false;if(IOS)a.href="shortcuts://x-callback-url/run-shortcut?name=mo-link-"+Date.now()+"&x-error="+encodeURIComponent(u)};
+ a.onclick=()=>{setTimeout(chiTay,2500)};
  $("#chepl").onclick=()=>{const ok=copyOld(u);if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(u).catch(()=>{});toast(ok?`Đã chép, mở ${IOS?"Safari":"Chrome"} rồi dán`:"Chưa chép được, bạn thử lại nhé")};
- $("#olai").onclick=()=>{keu("bam");try{sessionStorage.setItem("kb_olai","1")}catch(e){}show("start");xong()};
- noi(`Sang ${ten} để khỏi mất bài nhé!`,"hi","one");show("xin")})}
+ o.onclick=()=>{try{sessionStorage.setItem("kb_olai","1")}catch(e){}show("start");xong()};
+ show("xin")})}
 /* ---------- mở đầu ---------- */
 let S=null, cur=null, t0=0;
 const saved=store.get("kb_cur",null);
