@@ -1566,11 +1566,14 @@ function xinRa(){return new Promise(xong=>{
  a.href=IOS?u.replace(/^http/,"x-safari-http"):"intent://"+u.replace(/^https?:\/\//,"")+"#Intent;scheme="+location.protocol.slice(0,-1)+";action=android.intent.action.VIEW;category=android.intent.category.BROWSABLE;end";
  $("#xinc").textContent=`Làm bài trên ${ten}`;$("#xinn").textContent=`Mở ${ten}`;o.hidden=!coBai;o.textContent=coBai?"Xem bài cũ":"Làm ở đây";
  $("#duong").textContent=`Chưa mở được? Bấm ⋯${zalo?"":" hoặc nút chia sẻ"}, chọn Mở bằng ${IOS&&!zalo?"Safari":"trình duyệt"}.`;
- const chiTay=()=>{if(document.hidden||$("#xin").hidden)return;$("#duong").hidden=$("#chepl").hidden=o.hidden=false;if(IOS)a.href="shortcuts://x-callback-url/run-shortcut?name=mo-link-"+Date.now()+"&x-error="+encodeURIComponent(u)};
- a.onclick=()=>{setTimeout(chiTay,2500)};
+ let di=false;document.addEventListener("visibilitychange",()=>{if(document.hidden)di=true});   // đã sang được trình duyệt rồi quay lại thì đừng báo "Chưa mở được"
+ const chiTay=()=>{if(di||document.hidden||$("#xin").hidden)return;$("#duong").hidden=$("#chepl").hidden=o.hidden=false;if(IOS)a.href="shortcuts://x-callback-url/run-shortcut?name=mo-link-"+Date.now()+"&x-error="+encodeURIComponent(u)};
+ a.onclick=()=>{di=false;try{sessionStorage.setItem("kb_mora","1")}catch(e){}setTimeout(chiTay,2500)};
  $("#chepl").onclick=()=>{const ok=copyOld(u);if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(u).catch(()=>{});toast(ok?`Đã chép, mở ${IOS?"Safari":"Chrome"} rồi dán`:"Chưa chép được, bạn thử lại nhé")};
- o.onclick=()=>{try{sessionStorage.setItem("kb_olai","1")}catch(e){}show("start");xong()};
- show("xin")})}
+ o.onclick=()=>{try{sessionStorage.setItem("kb_olai","1")}catch(e){}show("start");setTimeout(xong)};   // chờ cú bấm này xong hẳn, không thì màn chào tưởng là cú chạm TAP
+ show("xin");
+ /* Android: app không hiểu lệnh mở thì ra trang lỗi, học sinh bấm quay lại là trang tải lại: hiện luôn đường ở lại, không thì vòng mãi */
+ try{if(!IOS&&sessionStorage.getItem("kb_mora"))chiTay()}catch(e){}})}
 /* ---------- mở đầu ---------- */
 let S=null, cur=null, t0=0;
 const saved=store.get("kb_cur",null);
