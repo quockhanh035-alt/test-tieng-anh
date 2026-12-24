@@ -1,0 +1,18 @@
+name: Xem man mo trinh duyet
+on: {push: {branches: [thu-man-mo]}}
+permissions: {contents: write}
+jobs:
+  a:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.12'}
+      - run: pip install -q playwright segno pillow numpy soundfile && playwright install --with-deps webkit
+      - run: python3 xay.py >/dev/null; python3 kiem-tra/ra-ngoai.py webkit 2>&1 | tee kq.txt
+      - if: always()
+        run: |
+          mkdir -p wk && cp /tmp/anh/webkit-zalo-ip_16-pro-max.png /tmp/anh/webkit-mess-ip_15.png /tmp/anh/webkit-fb-ip_se.png /tmp/anh/webkit-zalo-ip_ngang-15.png /tmp/anh/webkit-zalo-ipad_doc.png wk/ || true
+          cp kq.txt wk/; git config user.name t; git config user.email t@users.noreply.github.com
+          git add -f wk; git commit -qm "kq webkit"; git push -q origin HEAD:refs/heads/thu-man-mo-kq --force
